@@ -38,6 +38,23 @@ BUILD_LINE = re.compile(r"^\s*//\s*build:(.*)$")  # first line of a compiled ent
 # Highest Homebrew g++-NN, so next December's GCC bump needs no edit here.
 GXX = max(glob.glob("/opt/homebrew/bin/g++-[0-9]*"), key=lambda p: int(p.rsplit("-", 1)[1]), default="g++")
 
+# The golfing languages' one-byte code pages: Source bytes counts their characters.
+VYXAL_CP = (
+    'λƛ¬∧⟑∨⟇÷×«\n»°•ß†€½∆ø↔¢⌐æʀʁɾɽÞƈ∞¨ !"#$%&\'()*+,-./0123456789:;<=>?'
+    '@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~↑'
+    '↓∴∵›‹∷¤ð→←βτȧḃċḋėḟġḣḭŀṁṅȯṗṙṡṫẇẋẏż√⟨⟩‛₀₁₂₃₄₅₆₇₈¶⁋§ε¡∑¦≈µȦḂĊḊĖḞĠḢİ'
+    'ĿṀṄȮṖṘṠṪẆẊẎŻ₌₍⁰¹²∇⌈⌊¯±₴…□↳↲⋏⋎꘍ꜝ℅≤≥≠⁼ƒɖ∪∩⊍£¥⇧⇩ǍǎǏǐǑǒǓǔ⁽‡≬⁺↵⅛¼¾Π„‟')
+JELLY_CP = (
+    '¡¢£¤¥¦©¬®µ½¿€ÆÇÐÑ×ØŒÞßæçðıȷñ÷øœþ !"#$%&\'()*+,-./0123456789:;<=>?'
+    '@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~¶'
+    '°¹²³⁴⁵⁶⁷⁸⁹⁺⁻⁼⁽⁾ƁƇƊƑƓƘⱮƝƤƬƲȤɓƈɗƒɠɦƙɱɲƥʠɼʂƭʋȥẠḄḌẸḤỊḲḶṂṆỌṚṢṬỤṾẈỴẒȦḂ'
+    'ĊḊĖḞĠḢİĿṀṄȮṖṘṠṪẆẊẎŻạḅḍẹḥịḳḷṃṇọṛṣṭ§Äẉỵẓȧḃċḋėḟġḣŀṁṅȯṗṙṡṫẇẋẏż«»‘’“”')
+OSABIE_CP = (
+    'ǝʒαβγδεζηθ\nвимнтΓΔΘιΣΩ≠∊∍∞₁₂₃₄₅₆ !"#$%&\'()*+,-./0123456789:;<=>?'
+    '@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~Ƶ'
+    '€Λ‚ƒ„…†‡ˆ‰Š‹ŒĆŽƶĀ‘’“”•–—˜™š›œćžŸā¡¢£¤¥¦§¨©ª«¬λ®¯°±²³´µ¶·¸¹º»¼½¾¿'
+    'ÀÁÂÃÄÅÆÇÈÉÊËÌÍÎÏÐÑÒÓÔÕÖ×ØÙÚÛÜÝÞßàáâãäåæçèéêëìíîïðñòóôõö÷øùúûüýþÿ')
+
 LANGS = {
     # A random hash seed alone moves a Python run's instruction count by ~10%.
     "py": {"name": "Python", "run": ["python3", "{src}"], "version": ["python3", "--version"],
@@ -56,6 +73,18 @@ LANGS = {
            "vfmt": lambda s: "bash " + s.split()[3].split("(")[0]},
     "pl": {"name": "Perl", "run": ["/usr/bin/perl", "{src}"], "version": ["/usr/bin/perl", "-e", "print $^V"],
            "vfmt": lambda s: "perl " + s.lstrip("v")},
+    # Golfing languages, Bytes only. Files are UTF-8, and Source bytes counts one byte per character:
+    # the size in the language's own code page, as golf sites score them.
+    # Installed with `uv tool install vyxal`, `uv tool install git+https://github.com/DennisMitchell/jellylanguage.git`
+    # and 05AB1E built from source into ~/.local/share/05AB1E (see the README).
+    "vy": {"name": "Vyxal", "boards": ["bytes"], "codepage": VYXAL_CP, "run": ["vyxal", "{src}", "□a"],  # □a: stdin lines as one list
+           "version": ["sh", "-c", "uv tool list | grep '^vyxal '"], "vfmt": lambda s: s.replace(" v", " ")},
+    # Jelly reads its input from an argument and runs eval() on it, so stdin is handed over as a string literal.
+    "jelly": {"name": "Jelly", "boards": ["bytes"], "codepage": JELLY_CP,
+              "run": ["python3", "-c", "import os,sys;os.execvp('jelly',['jelly','fu',sys.argv[1],repr(sys.stdin.read())])", "{src}"],
+              "version": ["sh", "-c", "uv tool list | grep '^jellylanguage '"], "vfmt": lambda s: "jelly " + s.split()[1].lstrip("v")},
+    "05ab1e": {"name": "05AB1E", "boards": ["bytes"], "codepage": OSABIE_CP, "run": ["osabie", "{src}"],
+               "version": ["sh", "-c", "git -C ~/.local/share/05AB1E rev-parse --short HEAD"], "vfmt": lambda s: "05ab1e " + s},
     # Free track: checked, never measured (the numbers would describe our interpreter).
     "bf": {"name": "Brainfuck", "free": True, "version": "score.py bf 1",
            "interp": lambda path, stdin: run_bf(path.read_text(errors="replace"), stdin)},
@@ -70,7 +99,8 @@ METRICS = [
     ("bytes", "Source bytes", []),
     ("binary", "Binary size (bytes)", ["flags", "version"]),
 ]
-BOARDS = [m for m, _, _ in METRICS]  # also the name words that pick boards: a/me/golf_bytes.py
+BOARDS = [m for m, _, _ in METRICS]
+CODE_SHOWN = 1000  # the website shows the source of Bytes entries shorter than this  # also the name words that pick boards: a/me/golf_bytes.py
 
 
 def entry_parts(key):
@@ -426,6 +456,16 @@ def measure(cmd, stdin_path, cwd, env=None):
     }
 
 
+def source_bytes(src, ext):
+    cp = LANGS[ext].get("codepage")
+    if not cp:
+        return src.stat().st_size
+    text = src.read_text(encoding="utf-8")
+    if bad := "".join(sorted(set(text) - set(cp))):
+        raise EntryError(f"{bad!r} not in the {LANGS[ext]['name']} code page")
+    return len(text)
+
+
 def run_entry(src, ext, stdin_path, work):
     """Copy the entry into work/ and run it from there, so `input` isn't reachable by a relative path."""
     if "interp" in LANGS[ext]:  # free track: our own interpreter, nothing measured
@@ -440,7 +480,7 @@ def run_entry(src, ext, stdin_path, work):
         raise EntryError("output differs between runs")
     out = runs[0][0]
     rec = {k: min(r[k] for _, r in runs) for k in ("instructions", "memory", "wall")}
-    rec["bytes"] = src.stat().st_size
+    rec["bytes"] = source_bytes(src, ext)
     if binary:
         rec["binary"] = binary.stat().st_size
         rec["flags"] = flags
@@ -609,6 +649,10 @@ def render_free(year_dir, keys):
     return ["**Solved, free track:** " + " · ".join(items), ""] + ([" ".join(images), ""] if images else [])
 
 
+def source_text(path):
+    return path.read_bytes().decode("utf-8", "replace")
+
+
 def site_data(root):
     """boards.json for the website (index.html): every year's boards, already ranked."""
     years = {}
@@ -625,7 +669,8 @@ def site_data(root):
                 board = [kr for kr in rows if metric in kr[1] and metric in boards_of(kr[0])]
                 if board:
                     boards[metric] = [{**entry(key), "rank": rank, "in_lang": in_lang, "value": rec[metric],
-                                       **{c: rec[c] for c in extras if c in rec}}
+                                       **{c: rec[c] for c in extras if c in rec},
+                                       **({"code": source_text(d / key)} if metric == "bytes" and rec[metric] < CODE_SHOWN else {})}
                                       for key, rec, rank, in_lang in ranked(metric, board)]
             free = sorted(k for k, _ in rows if LANGS[parse_key(k)[3]].get("free"))
             if free:

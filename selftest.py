@@ -267,13 +267,18 @@ write("06/answers", "arena-a-2\n")
 write("06/a/me/baseline.py", "print('arena-a-2')\n")
 write("06/a/me/golf_bytes.py", "print('arena-a-2')")
 write("06/a/me/small_binary.py", "print('arena-a-2')\n")
+write("06/a/me/long_bytes.py", "print('arena-a-2')\n" + "#" * 1000)
 code, out = score("2000", "6")
 check(code == 0 and "06/a/me/small_binary.py  warning: a Python entry can't enter binary" in out,
       "naming a board the language can't enter warns", out)
 day6 = json.loads((TMP / "boards.json").read_text())["years"]["2000"]["06"]["a"]
-check([r["name"] for r in day6["bytes"]] == ["golf", "baseline"] and
+check([r["name"] for r in day6["bytes"]] == ["golf", "baseline", "long"] and
       [r["entry"] for r in day6["instructions"]] == ["a/me/baseline.py"] and "binary" not in day6,
       "entries appear only on the boards they picked", day6)
+check(day6["bytes"][0]["code"] == "print('arena-a-2')" and "code" not in day6["bytes"][2]
+      and not any("code" in r for r in day6["instructions"]), "Bytes rows carry their code when under 1000 bytes", day6)
+(Y / "06/a/me/cp.vy").write_text("λƛ")
+check(arena.source_bytes(Y / "06/a/me/cp.vy", "vy") == 2, "a golfing language counts one byte per character")
 check("a/me/golf_bytes.py" not in board().split("## Day 06")[1].split("**Source bytes**")[0],
       "RESULTS.md follows the same boards", board())
 

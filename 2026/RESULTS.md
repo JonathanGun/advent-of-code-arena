@@ -35,14 +35,17 @@ Apple silicon) through `/usr/bin/time -l`, on the maintainer's puzzle input.
 
 | # | in lang | entry | author | lang | source bytes |
 |--:|--:|---|---|---|--:|
-| 1 | 1 | [a/ai/golf_bytes.sh](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/01/a/ai/golf_bytes.sh) | [joegun](https://github.com/JonathanGun) (ai) | Bash | 36 |
-| 2 | 1 | [a/ai/golf_bytes.pl](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/01/a/ai/golf_bytes.pl) | [joegun](https://github.com/JonathanGun) (ai) | Perl | 68 |
-| 3 | 1 | [a/ai/golf_bytes.py](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/01/a/ai/golf_bytes.py) | [joegun](https://github.com/JonathanGun) (ai) | Python | 79 |
-| 4 | 1 | [a/ai/golf_bytes.cpp](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/01/a/ai/golf_bytes.cpp) | [joegun](https://github.com/JonathanGun) (ai) | C++ | 167 |
-| 5 | 1 | [a/ai/golf_bytes.sql](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/01/a/ai/golf_bytes.sql) | [joegun](https://github.com/JonathanGun) (ai) | SQL | 199 |
-| 6 | 1 | [a/ai/golf_bytes.go](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/01/a/ai/golf_bytes.go) | [joegun](https://github.com/JonathanGun) (ai) | Go | 209 |
-| 7 | 2 | [a/me/baseline.py](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/01/a/me/baseline.py) | [joegun](https://github.com/JonathanGun) | Python | 228 |
-| 8 | 1 | [a/ai/golf_bytes.rs](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/01/a/ai/golf_bytes.rs) | [joegun](https://github.com/JonathanGun) (ai) | Rust | 266 |
+| 1 | 1 | [a/ai/golf_bytes.05ab1e](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/01/a/ai/golf_bytes.05ab1e) | [joegun](https://github.com/JonathanGun) (ai) | 05AB1E | 10 |
+| 1 | 1 | [a/ai/golf_bytes.vy](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/01/a/ai/golf_bytes.vy) | [joegun](https://github.com/JonathanGun) (ai) | Vyxal | 10 |
+| 3 | 1 | [a/ai/golf_bytes.jelly](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/01/a/ai/golf_bytes.jelly) | [joegun](https://github.com/JonathanGun) (ai) | Jelly | 14 |
+| 4 | 1 | [a/ai/golf_bytes.sh](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/01/a/ai/golf_bytes.sh) | [joegun](https://github.com/JonathanGun) (ai) | Bash | 36 |
+| 5 | 1 | [a/ai/golf_bytes.pl](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/01/a/ai/golf_bytes.pl) | [joegun](https://github.com/JonathanGun) (ai) | Perl | 68 |
+| 6 | 1 | [a/ai/golf_bytes.py](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/01/a/ai/golf_bytes.py) | [joegun](https://github.com/JonathanGun) (ai) | Python | 79 |
+| 7 | 1 | [a/ai/golf_bytes.cpp](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/01/a/ai/golf_bytes.cpp) | [joegun](https://github.com/JonathanGun) (ai) | C++ | 167 |
+| 8 | 1 | [a/ai/golf_bytes.sql](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/01/a/ai/golf_bytes.sql) | [joegun](https://github.com/JonathanGun) (ai) | SQL | 199 |
+| 9 | 1 | [a/ai/golf_bytes.go](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/01/a/ai/golf_bytes.go) | [joegun](https://github.com/JonathanGun) (ai) | Go | 209 |
+| 10 | 2 | [a/me/baseline.py](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/01/a/me/baseline.py) | [joegun](https://github.com/JonathanGun) | Python | 228 |
+| 11 | 1 | [a/ai/golf_bytes.rs](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/01/a/ai/golf_bytes.rs) | [joegun](https://github.com/JonathanGun) (ai) | Rust | 266 |
 
 **Binary size (bytes)**
 
@@ -84,14 +87,17 @@ Apple silicon) through `/usr/bin/time -l`, on the maintainer's puzzle input.
 
 | # | in lang | entry | author | lang | source bytes |
 |--:|--:|---|---|---|--:|
-| 1 | 1 | [b/ai/golf_bytes.sh](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/01/b/ai/golf_bytes.sh) | [joegun](https://github.com/JonathanGun) (ai) | Bash | 33 |
-| 2 | 1 | [b/ai/golf_bytes.pl](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/01/b/ai/golf_bytes.pl) | [joegun](https://github.com/JonathanGun) (ai) | Perl | 68 |
-| 3 | 1 | [b/ai/golf_bytes.py](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/01/b/ai/golf_bytes.py) | [joegun](https://github.com/JonathanGun) (ai) | Python | 78 |
-| 4 | 1 | [b/ai/golf_bytes.cpp](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/01/b/ai/golf_bytes.cpp) | [joegun](https://github.com/JonathanGun) (ai) | C++ | 182 |
-| 5 | 1 | [b/ai/golf_bytes.sql](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/01/b/ai/golf_bytes.sql) | [joegun](https://github.com/JonathanGun) (ai) | SQL | 195 |
-| 6 | 1 | [b/ai/golf_bytes.go](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/01/b/ai/golf_bytes.go) | [joegun](https://github.com/JonathanGun) (ai) | Go | 218 |
-| 7 | 2 | [b/me/baseline.py](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/01/b/me/baseline.py) | [joegun](https://github.com/JonathanGun) | Python | 229 |
-| 8 | 1 | [b/ai/golf_bytes.rs](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/01/b/ai/golf_bytes.rs) | [joegun](https://github.com/JonathanGun) (ai) | Rust | 280 |
+| 1 | 1 | [b/ai/golf_bytes.05ab1e](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/01/b/ai/golf_bytes.05ab1e) | [joegun](https://github.com/JonathanGun) (ai) | 05AB1E | 9 |
+| 1 | 1 | [b/ai/golf_bytes.vy](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/01/b/ai/golf_bytes.vy) | [joegun](https://github.com/JonathanGun) (ai) | Vyxal | 9 |
+| 3 | 1 | [b/ai/golf_bytes.jelly](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/01/b/ai/golf_bytes.jelly) | [joegun](https://github.com/JonathanGun) (ai) | Jelly | 13 |
+| 4 | 1 | [b/ai/golf_bytes.sh](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/01/b/ai/golf_bytes.sh) | [joegun](https://github.com/JonathanGun) (ai) | Bash | 33 |
+| 5 | 1 | [b/ai/golf_bytes.pl](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/01/b/ai/golf_bytes.pl) | [joegun](https://github.com/JonathanGun) (ai) | Perl | 68 |
+| 6 | 1 | [b/ai/golf_bytes.py](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/01/b/ai/golf_bytes.py) | [joegun](https://github.com/JonathanGun) (ai) | Python | 78 |
+| 7 | 1 | [b/ai/golf_bytes.cpp](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/01/b/ai/golf_bytes.cpp) | [joegun](https://github.com/JonathanGun) (ai) | C++ | 182 |
+| 8 | 1 | [b/ai/golf_bytes.sql](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/01/b/ai/golf_bytes.sql) | [joegun](https://github.com/JonathanGun) (ai) | SQL | 195 |
+| 9 | 1 | [b/ai/golf_bytes.go](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/01/b/ai/golf_bytes.go) | [joegun](https://github.com/JonathanGun) (ai) | Go | 218 |
+| 10 | 2 | [b/me/baseline.py](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/01/b/me/baseline.py) | [joegun](https://github.com/JonathanGun) | Python | 229 |
+| 11 | 1 | [b/ai/golf_bytes.rs](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/01/b/ai/golf_bytes.rs) | [joegun](https://github.com/JonathanGun) (ai) | Rust | 280 |
 
 **Binary size (bytes)**
 

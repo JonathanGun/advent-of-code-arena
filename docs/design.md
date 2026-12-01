@@ -171,6 +171,14 @@ advent-of-code-arena/
   ship with macOS. Bash enters Bytes only, because `/usr/bin/time -l` doesn't count the
   instructions of a pipeline's other processes (measured: 51M counted for a pipeline
   whose Python stage alone retires 1.7B).
+- Golfing languages (added 2026-12-01 at Jonathan's request, after the Bash golf reached
+  36/33 bytes): Vyxal, Jelly and 05AB1E, Source bytes only. Files are UTF-8 (readable on
+  GitHub, pasteable in the submit form), and Source bytes counts characters, i.e. the size in
+  the language's one-byte code page, as golf sites score them. `score.py` holds the three code
+  pages and fails a character outside them. Jelly takes input from an argument it passes
+  to `eval()`, so the runner hands it stdin as a Python string literal. The website shows the
+  code of every Source bytes entry under 1000 bytes on the board, so padded or suspicious
+  golf entries are visible at a glance (Jonathan's request).
 - His 2026 day 1 (`Competitive-Programming-Archive/adventofcode/2026/1.py`, untracked
   there) moves to the new repo as `2026/01/a/me/baseline.py` / `b/me/baseline.py`, converted to the
   stdin/stdout contract.

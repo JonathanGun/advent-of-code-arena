@@ -56,5 +56,6 @@ boards.json              generated: every year's ranked boards
 
 python3, Homebrew GCC (`g++-NN`, Apple clang lacks `<bits/stdc++.h>`), rustc, go,
 hyperfine, sqlite3 (bundled with macOS, runs `.sql` entries), /bin/bash 3.2 and /usr/bin/perl
-(bundled, run `.sh` and `.pl` entries; Bash enters Bytes only). No Brainfuck or Piet interpreter is installed. Brainfuck is interpreted inside
+(bundled, run `.sh` and `.pl` entries; Bash enters Bytes only), and the golfing languages
+Vyxal and Jelly (`uv tool`) and 05AB1E (`~/.local/bin/osabie`, built from source; Bytes only). No Brainfuck or Piet interpreter is installed. Brainfuck is interpreted inside
 `score.py`. For Piet, see "Left to the builder" in the design.

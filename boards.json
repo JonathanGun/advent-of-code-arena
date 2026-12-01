@@ -83,6 +83,27 @@
     "bytes"
    ]
   },
+  "vy": {
+   "name": "Vyxal",
+   "free": false,
+   "boards": [
+    "bytes"
+   ]
+  },
+  "jelly": {
+   "name": "Jelly",
+   "free": false,
+   "boards": [
+    "bytes"
+   ]
+  },
+  "05ab1e": {
+   "name": "05AB1E",
+   "free": false,
+   "boards": [
+    "bytes"
+   ]
+  },
   "bf": {
    "name": "Brainfuck",
    "free": true,
@@ -269,6 +290,45 @@
      ],
      "bytes": [
       {
+       "entry": "a/ai/golf_bytes.05ab1e",
+       "name": "golf",
+       "path": "2026/01/a/ai/golf_bytes.05ab1e",
+       "lang": "05ab1e",
+       "author": "joegun",
+       "author_url": "https://github.com/JonathanGun",
+       "ai": true,
+       "rank": 1,
+       "in_lang": 1,
+       "value": 10,
+       "code": "|{\u03b3\u00e93.\u00a3\u20ac\u043dP"
+      },
+      {
+       "entry": "a/ai/golf_bytes.vy",
+       "name": "golf",
+       "path": "2026/01/a/ai/golf_bytes.vy",
+       "lang": "vy",
+       "author": "joegun",
+       "author_url": "https://github.com/JonathanGun",
+       "ai": true,
+       "rank": 1,
+       "in_lang": 1,
+       "value": 10,
+       "code": "\u010a\u00b5tN;3\u1e8evh\u03a0"
+      },
+      {
+       "entry": "a/ai/golf_bytes.jelly",
+       "name": "golf",
+       "path": "2026/01/a/ai/golf_bytes.jelly",
+       "lang": "jelly",
+       "author": "joegun",
+       "author_url": "https://github.com/JonathanGun",
+       "ai": true,
+       "rank": 3,
+       "in_lang": 1,
+       "value": 14,
+       "code": "\u1ef4V\u20ac\u1e62\u0152r\u1e6a\u00de\u1e6b-2\u1e22\u20acP"
+      },
+      {
        "entry": "a/ai/golf_bytes.sh",
        "name": "golf",
        "path": "2026/01/a/ai/golf_bytes.sh",
@@ -276,9 +336,10 @@
        "author": "joegun",
        "author_url": "https://github.com/JonathanGun",
        "ai": true,
-       "rank": 1,
+       "rank": 4,
        "in_lang": 1,
-       "value": 36
+       "value": 36,
+       "code": "sort|uniq -c|sort -r|dc -e???rR*rR*p"
       },
       {
        "entry": "a/ai/golf_bytes.pl",
@@ -288,9 +349,10 @@
        "author": "joegun",
        "author_url": "https://github.com/JonathanGun",
        "ai": true,
-       "rank": 2,
+       "rank": 5,
        "in_lang": 1,
-       "value": 68
+       "value": 68,
+       "code": "$c{0+$_}++for<>;($a,$b,$c)=sort{$c{$b}<=>$c{$a}}keys%c;print$a*$b*$c"
       },
       {
        "entry": "a/ai/golf_bytes.py",
@@ -300,9 +362,10 @@
        "author": "joegun",
        "author_url": "https://github.com/JonathanGun",
        "ai": true,
-       "rank": 3,
+       "rank": 6,
        "in_lang": 1,
-       "value": 79
+       "value": 79,
+       "code": "t=open(0).read().split();print(eval('*'.join(sorted(set(t),key=t.count)[-3:])))"
       },
       {
        "entry": "a/ai/golf_bytes.cpp",
@@ -312,9 +375,10 @@
        "author": "joegun",
        "author_url": "https://github.com/JonathanGun",
        "ai": true,
-       "rank": 4,
+       "rank": 7,
        "in_lang": 1,
-       "value": 167
+       "value": 167,
+       "code": "#include<bits/stdc++.h>\nint c[1000],n,p=1;int main(){while(std::cin>>n)c[n]++;for(int k=3;k--;){int b=0;for(n=0;n<1000;n++)if(c[n]>c[b])b=n;p*=b;c[b]=0;}std::cout<<p;}"
       },
       {
        "entry": "a/ai/golf_bytes.sql",
@@ -324,9 +388,10 @@
        "author": "joegun",
        "author_url": "https://github.com/JonathanGun",
        "ai": true,
-       "rank": 5,
+       "rank": 8,
        "in_lang": 1,
-       "value": 199
+       "value": 199,
+       "code": "with t as(select value v from json_each('['||replace(readfile('/dev/stdin'),char(10),',')||']')group by 1 order by count(*)desc,1 limit 3)select a.v*b.v*c.v from t a,t b,t c where a.v<b.v and b.v<c.v"
       },
       {
        "entry": "a/ai/golf_bytes.go",
@@ -336,9 +401,10 @@
        "author": "joegun",
        "author_url": "https://github.com/JonathanGun",
        "ai": true,
-       "rank": 6,
+       "rank": 9,
        "in_lang": 1,
-       "value": 209
+       "value": 209,
+       "code": "package main\nimport.\"fmt\"\nfunc main(){c:=map[int]int{};for{var n int;if _,e:=Scan(&n);e!=nil{break};c[n]++};p:=1;for k:=0;k<3;k++{b:=0;for n,v:=range c{if v>c[b]||v==c[b]&&n<b{b=n}};p*=b;delete(c,b)};Print(p)}"
       },
       {
        "entry": "a/me/baseline.py",
@@ -348,9 +414,10 @@
        "author": "joegun",
        "author_url": "https://github.com/JonathanGun",
        "ai": false,
-       "rank": 7,
+       "rank": 10,
        "in_lang": 2,
-       "value": 228
+       "value": 228,
+       "code": "import math\nimport sys\nfrom collections import Counter\n\nN = 3\n\nids = [int(line) for line in sys.stdin]\nsorted_ids = sorted(Counter(ids).items(), key=lambda x: x[1], reverse=True)\nprint(math.prod([x[0] for x in sorted_ids[:N]]))\n"
       },
       {
        "entry": "a/ai/golf_bytes.rs",
@@ -360,9 +427,10 @@
        "author": "joegun",
        "author_url": "https://github.com/JonathanGun",
        "ai": true,
-       "rank": 8,
+       "rank": 11,
        "in_lang": 1,
-       "value": 266
+       "value": 266,
+       "code": "use std::io::*;fn main(){let mut s=String::new();stdin().read_to_string(&mut s);let mut c=[0;1000];for w in s.split_whitespace(){c[w.parse::<usize>().unwrap()]+=1}let mut p=1;for _ in 0..3{let b=(0..1000).max_by_key(|&i|(c[i],!i)).unwrap();p*=b;c[b]=0}print!(\"{p}\")}"
       }
      ],
      "binary": [
@@ -602,6 +670,45 @@
      ],
      "bytes": [
       {
+       "entry": "b/ai/golf_bytes.05ab1e",
+       "name": "golf",
+       "path": "2026/01/b/ai/golf_bytes.05ab1e",
+       "lang": "05ab1e",
+       "author": "joegun",
+       "author_url": "https://github.com/JonathanGun",
+       "ai": true,
+       "rank": 1,
+       "in_lang": 1,
+       "value": 9,
+       "code": "|{\u03b3\u00e93\u00a3\u20ac\u043dP"
+      },
+      {
+       "entry": "b/ai/golf_bytes.vy",
+       "name": "golf",
+       "path": "2026/01/b/ai/golf_bytes.vy",
+       "lang": "vy",
+       "author": "joegun",
+       "author_url": "https://github.com/JonathanGun",
+       "ai": true,
+       "rank": 1,
+       "in_lang": 1,
+       "value": 9,
+       "code": "\u010a\u00b5t;3\u1e8evh\u03a0"
+      },
+      {
+       "entry": "b/ai/golf_bytes.jelly",
+       "name": "golf",
+       "path": "2026/01/b/ai/golf_bytes.jelly",
+       "lang": "jelly",
+       "author": "joegun",
+       "author_url": "https://github.com/JonathanGun",
+       "ai": true,
+       "rank": 3,
+       "in_lang": 1,
+       "value": 13,
+       "code": "\u1ef4V\u20ac\u1e62\u0152r\u1e6a\u00de\u1e233\u1e22\u20acP"
+      },
+      {
        "entry": "b/ai/golf_bytes.sh",
        "name": "golf",
        "path": "2026/01/b/ai/golf_bytes.sh",
@@ -609,9 +716,10 @@
        "author": "joegun",
        "author_url": "https://github.com/JonathanGun",
        "ai": true,
-       "rank": 1,
+       "rank": 4,
        "in_lang": 1,
-       "value": 33
+       "value": 33,
+       "code": "sort|uniq -c|sort|dc -e???rR*rR*p"
       },
       {
        "entry": "b/ai/golf_bytes.pl",
@@ -621,9 +729,10 @@
        "author": "joegun",
        "author_url": "https://github.com/JonathanGun",
        "ai": true,
-       "rank": 2,
+       "rank": 5,
        "in_lang": 1,
-       "value": 68
+       "value": 68,
+       "code": "$c{0+$_}++for<>;($a,$b,$c)=sort{$c{$a}<=>$c{$b}}keys%c;print$a*$b*$c"
       },
       {
        "entry": "b/ai/golf_bytes.py",
@@ -633,9 +742,10 @@
        "author": "joegun",
        "author_url": "https://github.com/JonathanGun",
        "ai": true,
-       "rank": 3,
+       "rank": 6,
        "in_lang": 1,
-       "value": 78
+       "value": 78,
+       "code": "t=open(0).read().split();print(eval('*'.join(sorted(set(t),key=t.count)[:3])))"
       },
       {
        "entry": "b/ai/golf_bytes.cpp",
@@ -645,9 +755,10 @@
        "author": "joegun",
        "author_url": "https://github.com/JonathanGun",
        "ai": true,
-       "rank": 4,
+       "rank": 7,
        "in_lang": 1,
-       "value": 182
+       "value": 182,
+       "code": "#include<bits/stdc++.h>\nint c[1000],n,p=1;int main(){while(std::cin>>n)c[n]++;for(int k=3;k--;){int b=0;for(n=1;n<1000;n++)if(c[n]&&(!c[b]||c[n]<c[b]))b=n;p*=b;c[b]=0;}std::cout<<p;}"
       },
       {
        "entry": "b/ai/golf_bytes.sql",
@@ -657,9 +768,10 @@
        "author": "joegun",
        "author_url": "https://github.com/JonathanGun",
        "ai": true,
-       "rank": 5,
+       "rank": 8,
        "in_lang": 1,
-       "value": 195
+       "value": 195,
+       "code": "with t as(select value v from json_each('['||replace(readfile('/dev/stdin'),char(10),',')||']')group by 1 order by count(*),1 limit 3)select a.v*b.v*c.v from t a,t b,t c where a.v<b.v and b.v<c.v"
       },
       {
        "entry": "b/ai/golf_bytes.go",
@@ -669,9 +781,10 @@
        "author": "joegun",
        "author_url": "https://github.com/JonathanGun",
        "ai": true,
-       "rank": 6,
+       "rank": 9,
        "in_lang": 1,
-       "value": 218
+       "value": 218,
+       "code": "package main\nimport.\"fmt\"\nfunc main(){c:=map[int]int{};for{var n int;if _,e:=Scan(&n);e!=nil{break};c[n]++};p:=1;for k:=0;k<3;k++{b:=0;for n,v:=range c{if c[b]==0||v<c[b]||v==c[b]&&n<b{b=n}};p*=b;delete(c,b)};Print(p)}"
       },
       {
        "entry": "b/me/baseline.py",
@@ -681,9 +794,10 @@
        "author": "joegun",
        "author_url": "https://github.com/JonathanGun",
        "ai": false,
-       "rank": 7,
+       "rank": 10,
        "in_lang": 2,
-       "value": 229
+       "value": 229,
+       "code": "import math\nimport sys\nfrom collections import Counter\n\nN = 3\n\nids = [int(line) for line in sys.stdin]\nsorted_ids = sorted(Counter(ids).items(), key=lambda x: x[1], reverse=False)\nprint(math.prod([x[0] for x in sorted_ids[:N]]))\n"
       },
       {
        "entry": "b/ai/golf_bytes.rs",
@@ -693,9 +807,10 @@
        "author": "joegun",
        "author_url": "https://github.com/JonathanGun",
        "ai": true,
-       "rank": 8,
+       "rank": 11,
        "in_lang": 1,
-       "value": 280
+       "value": 280,
+       "code": "use std::io::*;fn main(){let mut s=String::new();stdin().read_to_string(&mut s);let mut c=[0;1000];for w in s.split_whitespace(){c[w.parse::<usize>().unwrap()]+=1}let mut p=1;for _ in 0..3{let b=(1..1000).filter(|&i|c[i]>0).min_by_key(|&i|c[i]).unwrap();p*=b;c[b]=0}print!(\"{p}\")}"
       }
      ],
      "binary": [

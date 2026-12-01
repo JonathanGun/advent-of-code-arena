@@ -18,13 +18,17 @@ off Instructions. An entry that picks none is a baseline and appears on every bo
 
 | Board | What is measured | Applies to |
 |---|---|---|
-| Instructions | "instructions retired" from macOS `/usr/bin/time -l` | every scored entry except Bash |
-| Peak memory | "maximum resident set size" from the same run | every scored entry except Bash |
+| Instructions | "instructions retired" from macOS `/usr/bin/time -l` | every scored entry except Bash and the golfing languages |
+| Peak memory | "maximum resident set size" from the same run | every scored entry except Bash and the golfing languages |
 | Source bytes | exact file size, nothing trimmed | every scored entry |
 | Binary size | size of the binary from the entry's build, after `strip` | C++, Rust, Go |
 
 Bash competes on Source bytes only: `/usr/bin/time -l` doesn't count the instructions of the
-other programs in a pipeline, so a script could hide its work in them.
+other programs in a pipeline, so a script could hide its work in them. The golfing languages
+(Vyxal, Jelly, 05AB1E) are Source bytes only too: they exist to be short, not fast.
+
+The website shows the code of every Source bytes entry under 1000 bytes right on the board,
+so a golf entry can be read without leaving the page.
 
 Wall time is shown next to instructions but decides nothing, because it changes from run
 to run. Instruction counts are far steadier, so speed is judged by those.
@@ -54,11 +58,31 @@ every solved Piet image.
 | `.sql` | SQL on SQLite (the `sqlite3` that ships with macOS) | (not compiled) | `sqlite3 :memory: ".read entry.sql"` |
 | `.sh` | Bash 3.2 (`/bin/bash`, ships with macOS), may call the macOS command-line tools; Source bytes only | (not compiled) | `bash entry.sh` |
 | `.pl` | Perl 5 (`/usr/bin/perl`, ships with macOS) | (not compiled) | `perl entry.pl` |
+| `.vy` | [Vyxal](https://github.com/Vyxal/Vyxal) 2, golfing; Source bytes only | (not compiled) | `vyxal entry.vy □a` (stdin lines as one list) |
+| `.jelly` | [Jelly](https://github.com/DennisMitchell/jellylanguage), golfing; Source bytes only | (not compiled) | `jelly fu entry.jelly '<stdin as a string>'` |
+| `.05ab1e` | [05AB1E](https://github.com/Adriandmen/05AB1E), golfing; Source bytes only | (not compiled) | `osabie entry.05ab1e` |
 | `.bf` | Brainfuck, free track | (not compiled) | interpreter inside `score.py` |
 | `.png` | [Piet](https://www.dangermouse.net/esoteric/piet.html), free track | (not compiled) | interpreter inside `score.py` |
 
 SQL is the "wrong tool" language: no install, plain-text source, 64-bit integers, and
 recursive CTEs make it a full programming language.
+
+Golfing-language files are plain UTF-8, so they read fine on GitHub and can be pasted into
+the website's submit form. Their Source bytes is the character count: the file's size in the
+language's own one-byte code page, as golf sites score them. A character outside that code
+page fails the entry. They need installing (everything else ships with macOS or Homebrew):
+
+```sh
+uv tool install vyxal
+uv tool install git+https://github.com/DennisMitchell/jellylanguage.git
+brew install elixir   # 05AB1E, built from source:
+git clone https://github.com/Adriandmen/05AB1E ~/.local/share/05AB1E && cd ~/.local/share/05AB1E
+MIX_ENV=prod mix escript.build && ln -s "$PWD/osabie" ~/.local/bin/osabie
+```
+
+05AB1E needed three local fixes to build on Elixir 1.20: `{:mock, ..., only: :test}` in
+`mix.exs`, `mix deps.update hackney ssl_verify_fun`, and `File.read!(file_path)` in place of
+the `:file.open` + `IO.binread(file, :all)` pair in `lib/reading/reader.ex`.
 
 ## Quick start
 
