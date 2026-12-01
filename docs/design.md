@@ -18,7 +18,7 @@ December means a new year folder and nothing else.
   username), language, day and part.
 - An entry only counts if its output matches the accepted answer.
 - Two tracks (changed 2026-12-01 at Jonathan's request):
-  - **Scored track:** Python, C++, Rust, Go, SQL. Boards per day and part, per metric: one
+  - **Scored track:** Python, C, C++, Rust, Go, SQL. Boards per day and part, per metric: one
     global (all languages) and one per language. `me` and `ai` entries share the same
     boards, with an author column.
   - **Esoteric** (first called the free track): Brainfuck, Brainloller, Piet, 🅿🅸🅴🆃, Befunge, Shakespeare. No metric and no board: a correct entry is listed
@@ -32,7 +32,7 @@ December means a new year folder and nothing else.
 | Peak memory | `/usr/bin/time -l` → "maximum resident set size" | lower | same as above |
 | Wall time | `/usr/bin/time -l` → "real" | shown only, not ranked (too noisy) | same as above |
 | Source bytes | exact file size, no trimming | lower | text entries |
-| Binary size | size of the binary from the entry's build, after a final `strip` | lower | compiled languages (C++, Rust, Go) |
+| Binary size | size of the binary from the entry's build, after a final `strip` | lower | compiled languages (C, C++, Rust, Go) |
 
 Instruction counts turned out less steady than assumed (measured 2026-12-01). An empty
 program varies by a few million instructions run to run, the first run after a build is

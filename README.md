@@ -52,7 +52,7 @@ and open http://localhost:8000.
 | Instructions | "instructions retired" from `/usr/bin/time -l` | every scored entry except Bash and the golfing languages |
 | Memory | "maximum resident set size" from the same run | same as Instructions |
 | Bytes | the file's exact size | every scored entry |
-| Binary | the stripped binary's size | C++, Rust, Go |
+| Binary | the stripped binary's size | C, C++, Rust, Go |
 | All-rounder | ∛(instructions/best × memory/best × bytes/best)<br>1.00× is the best of the part on all three | every entry with all three numbers |
 
 Wall time is shown on Instructions but does not order the board. It moves from run to run.

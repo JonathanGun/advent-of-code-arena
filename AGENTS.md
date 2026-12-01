@@ -54,7 +54,8 @@ boards.json              generated: every year's ranked boards
 
 ## Toolchain on this machine
 
-python3, Homebrew GCC (`g++-NN`, Apple clang lacks `<bits/stdc++.h>`), rustc, go,
+python3, Homebrew GCC (`g++-NN`, Apple clang lacks `<bits/stdc++.h>`), Apple clang (`/usr/bin/cc`, runs `.c`
+entries, and can build x86_64 binaries that run under Rosetta 2), rustc, go,
 hyperfine, sqlite3 (bundled with macOS, runs `.sql` entries), /bin/bash 3.2 and /usr/bin/perl
 (bundled, run `.sh` and `.pl` entries; Bash enters Bytes only), and the golfing languages
 Vyxal and Jelly (`uv tool`) and 05AB1E (`~/.local/bin/osabie`, built from source; Bytes only),

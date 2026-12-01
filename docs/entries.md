@@ -34,7 +34,7 @@ Entries are copied to `build/` and built and run from there, so reading `input` 
 
 ### Build flags
 
-Flags are part of the challenge. A C++, Rust or Go entry can replace the default flags
+Flags are part of the challenge. A C, C++, Rust or Go entry can replace the default flags
 with its first line:
 
 ```cpp
@@ -136,6 +136,7 @@ so read the first character of a line with `Open your mind` to see whether input
 | Extension | Language | Default build flags | Run |
 |---|---|---|---|
 | `.py` | Python 3 | (not compiled) | `python3 entry.py` |
+| `.c` | C, Apple clang (`/usr/bin/cc`); `-arch x86_64` builds run under Rosetta 2 | `-O2` | the binary |
 | `.cpp` | C++, newest Homebrew `g++-NN` | `-std=c++23 -O2` | the binary |
 | `.rs` | Rust | `--edition 2024 -C opt-level=3` | the binary |
 | `.go` | Go | `-trimpath "-ldflags=-s -w"` | the binary |

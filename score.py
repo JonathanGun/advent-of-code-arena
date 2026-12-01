@@ -62,6 +62,8 @@ LANGS = {
            "env": {"PYTHONHASHSEED": "0"}},
     "cpp": {"name": "C++", "build": [GXX, "{flags}", "{src}", "-o", "{bin}"], "flags": "-std=c++23 -O2",
             "run": ["{bin}"], "version": [GXX, "--version"]},
+    "c": {"name": "C", "build": ["/usr/bin/cc", "{flags}", "{src}", "-o", "{bin}"], "flags": "-O2",
+          "run": ["{bin}"], "version": ["/usr/bin/cc", "--version"]},
     "rs": {"name": "Rust", "build": ["rustc", "--crate-name", "entry", "{flags}", "{src}", "-o", "{bin}"],
            "flags": "--edition 2024 -C opt-level=3", "run": ["{bin}"], "version": ["rustc", "--version"]},
     "go": {"name": "Go", "build": ["go", "build", "{flags}", "-o", "{bin}", "{src}"],
