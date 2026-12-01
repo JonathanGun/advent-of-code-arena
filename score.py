@@ -30,7 +30,8 @@ BUILD_TIMEOUT = 300  # compile time is never measured, only bounded
 # Instruction counts wobble a few percent run to run (startup, page faults), and noise only
 # ever adds. ponytail: min of 3 runs; raise RUNS if close ranks flip between re-measures.
 RUNS = 3
-OWNER = "JonathanGun"  # the GitHub user behind the `me` author
+OWNER = "JonathanGun"  # the GitHub user behind the `me` and `ai` authors
+OWNER_NAME = "joegun"  # how the boards name him
 REPO_URL = f"https://github.com/{OWNER}/advent-of-code-arena"  # entry names link to their source here
 ENTRY = re.compile(r"^([ab])\.([A-Za-z0-9-]+)(?:\.(.+))?\.([^.]+)$")
 BUILD_LINE = re.compile(r"^\s*//\s*build:(.*)$")  # first line of a compiled entry
@@ -49,6 +50,12 @@ LANGS = {
            "flags": '-trimpath "-ldflags=-s -w"', "run": ["{bin}"], "version": ["go", "version"]},
     "sql": {"name": "SQL", "run": ["sqlite3", "-init", "/dev/null", ":memory:", ".read '{src}'"],
             "version": ["sqlite3", "--version"], "vfmt": lambda s: "sqlite3 " + s.split()[0]},
+    # Bash scripts may call the macOS command-line tools (sort, uniq, dc, ...). Bytes only: time -l
+    # doesn't count the instructions of a pipeline's other processes.
+    "sh": {"name": "Bash", "boards": ["bytes"], "run": ["/bin/bash", "{src}"], "version": ["/bin/bash", "--version"],
+           "vfmt": lambda s: "bash " + s.split()[3].split("(")[0]},
+    "pl": {"name": "Perl", "run": ["/usr/bin/perl", "{src}"], "version": ["/usr/bin/perl", "-e", "print $^V"],
+           "vfmt": lambda s: "perl " + s.lstrip("v")},
     # Free track: checked, never measured (the numbers would describe our interpreter).
     "bf": {"name": "Brainfuck", "free": True, "version": "score.py bf 1",
            "interp": lambda path, stdin: run_bf(path.read_text(errors="replace"), stdin)},
@@ -71,9 +78,16 @@ def tag_words(name):
     return [w for w in re.split(r"[._]", ENTRY.match(name.split("/")[-1])[3] or "") if w]
 
 
+def lang_boards(ext):
+    """The boards a language can enter."""
+    lang = LANGS[ext]
+    return [] if lang.get("free") else [b for b in lang.get("boards", BOARDS) if b != "binary" or "build" in lang]
+
+
 def boards_of(name):
     """The boards an entry enters: those its tag names, or every board if it names none (a baseline)."""
-    return {w for w in tag_words(name) if w in BOARDS} or set(BOARDS)
+    ext = ENTRY.match(name.split("/")[-1])[4]
+    return ({w for w in tag_words(name) if w in BOARDS} or set(BOARDS)) & set(lang_boards(ext))
 
 
 def label_of(name):
@@ -452,7 +466,7 @@ def score_day(year_dir, day, results, force=False, only=None):
                   f" with ext one of: {' '.join(LANGS)}")
             continue
         lang = LANGS[m[4]]
-        can = set() if lang.get("free") else {b for b in BOARDS if b != "binary" or "build" in lang}
+        can = set(lang_boards(m[4]))
         cant = {w for w in tag_words(name) if w in BOARDS} - can
         if cant:
             print(f"{day}/{name}  warning: a {lang['name']} entry can't enter {' '.join(sorted(cant))}")
@@ -501,16 +515,15 @@ def entry_cell(year, key):
 
 
 def author_link(author):
-    """(display name, profile URL or None). `me` is the repo owner, `ai` has no profile."""
-    if author == "ai":
-        return "ai", None
-    user = OWNER if author == "me" else author
-    return user, f"https://github.com/{user}"
+    """(display name, GitHub URL). `me` and `ai` are both the owner; ai entries get a mark beside the name."""
+    if author in ("me", "ai"):
+        return OWNER_NAME, f"https://github.com/{OWNER}"
+    return author, f"https://github.com/{author}"
 
 
 def author_cell(author):
     name, url = author_link(author)
-    return f"[{name}]({url})" if url else name
+    return f"[{name}]({url})" + (" (ai)" if author == "ai" else "")
 
 
 def ranked(metric, board):
@@ -602,7 +615,7 @@ def site_data(root):
                 _, _, author, ext = parse_key(key)
                 name, url = author_link(author)
                 return {"entry": key.split("/")[1], "name": label_of(key), "path": f"{d.name}/{key}", "lang": ext,
-                        "author": name, "author_url": url}
+                        "author": name, "author_url": url, "ai": author == "ai"}
             boards = {}
             for metric, _, extras in METRICS:
                 board = [kr for kr in rows if metric in kr[1] and metric in boards_of(kr[0])]
@@ -616,7 +629,8 @@ def site_data(root):
             year.setdefault(day, {})[part] = boards
     return {"repo": REPO_URL,
             "metrics": [{"key": m, "title": t.split(" (")[0]} for m, t, _ in METRICS],
-            "langs": {ext: {"name": lang["name"], "free": bool(lang.get("free"))} for ext, lang in LANGS.items()},
+            "langs": {ext: {"name": lang["name"], "free": bool(lang.get("free")), "boards": lang_boards(ext)}
+                      for ext, lang in LANGS.items()},
             "years": years}
 
 

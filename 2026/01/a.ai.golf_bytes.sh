@@ -1,0 +1,1 @@
+sort|uniq -c|sort|tail -3|dc -e?rR?rR*?rR*p

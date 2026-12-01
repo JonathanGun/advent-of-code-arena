@@ -79,7 +79,7 @@ check("01/a.me.hang.py  FAIL: timed out" in out, "hang killed at TIMEOUT", out)
 check("01/a.me.js  warning" in out, "misnamed file warned", out)
 check("02/b.me.py  pending" in out, "missing answer is pending", out)
 check("a.me.py" in board() and "a.ai.py" not in board(), "board shows passing entries only", board())
-check("[JonathanGun](https://github.com/JonathanGun)" in board(), "author credited", board())
+check("[joegun](https://github.com/JonathanGun)" in board(), "author credited", board())
 for text in (board(), (Y / "results.json").read_text()):
     check("arena-" not in text, "an answer leaked into a committed file", text)
 (Y / "01/a.me.hang.py").unlink()  # it costs TIMEOUT on every run
@@ -142,6 +142,10 @@ check(cpp_ranks == ["1", "2"], f"in-lang ranks for C++: {cpp_ranks}", board())
 # ---------------------------------------------------------------- c: Brainfuck (free track)
 sys.path.insert(0, str(TMP))
 import score as arena  # noqa: E402  (the copy, with TIMEOUT = 2)
+check(arena.boards_of("01/a.me.sh") == {"bytes"} and arena.boards_of("01/a.me.fast_instructions.sh") == set()
+      and arena.boards_of("01/a.me.png") == set(), "Bash enters Bytes only, the free track no board")
+check(arena.author_cell("ai") == "[joegun](https://github.com/JonathanGun) (ai)"
+      and arena.author_cell("octocat") == "[octocat](https://github.com/octocat)", "ai entries are the owner's, marked")
 
 check(arena.run_bf("-.", b"") == b"\xff", "cells wrap at 8 bits")
 check(arena.run_bf(",.", b"") == b"\x00", "`,` at EOF reads 0")
@@ -167,7 +171,7 @@ code, out = score("2000", "4")
 check(code == 0 and "04/a.me.bf  ok  solved" in out, "BF entry solves", out)
 check(set(results()["04/a.me.bf"]) == {"sha256", "version"}, "free-track record holds no numbers", out)
 day4 = board().split("## Day 04")[1]
-check("**Solved, free track:** [a.me.bf](" in day4 and "(Brainfuck, [JonathanGun]" in day4, "Solved line", board())
+check("**Solved, free track:** [a.me.bf](" in day4 and "(Brainfuck, [joegun]" in day4, "Solved line", board())
 check(not any(s.startswith("|") and "a.me.bf" in s for s in board().splitlines()), "BF never on a board", board())
 
 # ---------------------------------------------------------------- d: Piet (free track)
@@ -243,7 +247,7 @@ check([r["rank"] for r in binary] == [1, 2, 3, 4] and [r["in_lang"] for r in bin
       and [r["value"] for r in binary] == sorted(r["value"] for r in binary), "boards.json ranks the binary board", binary)
 check("sql" not in [r["lang"] for r in binary] and binary[0]["flags"], "boards.json rows carry their extras", binary)
 check(site["years"]["2000"]["04"]["a"]["free"][0] == {"entry": "a.me.bf", "name": "baseline", "path": "2000/04/a.me.bf", "lang": "bf",
-                                                      "author": "JonathanGun", "author_url": "https://github.com/JonathanGun"},
+                                                      "author": "joegun", "author_url": "https://github.com/JonathanGun", "ai": False},
       "boards.json lists the free track with its author", site["years"]["2000"]["04"])
 check("a.me.png" in [r["entry"] for r in site["years"]["2000"]["05"]["a"]["free"]], "Piet entry on the free track")
 check("[a.me.cpp](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2000/03/a.me.cpp)" in board(),
@@ -252,7 +256,7 @@ check("[a.me.cpp](https://github.com/JonathanGun/advent-of-code-arena/blob/main/
 # ---------------------------------------------------------------- tags pick boards and name entries
 check(arena.boards_of("a.me.golf_bytes.py") == {"bytes"} and arena.label_of("a.me.golf_bytes.py") == "golf",
       "a board word in the tag picks the board; the rest names the entry")
-check(arena.boards_of("06/a.me.py") == set(arena.BOARDS) and arena.label_of("a.me.py") == "baseline",
+check(arena.boards_of("06/a.me.py") == {"instructions", "memory", "bytes"} and arena.boards_of("06/a.me.cpp") == set(arena.BOARDS) and arena.label_of("a.me.py") == "baseline",
       "no board word: a baseline on every board")
 write("06/input", "1\n2\n")
 write("06/answers", "arena-a-2\n")

@@ -31,6 +31,14 @@
   "version": "go version go1.27.1 darwin/arm64",
   "wall": 0.01
  },
+ "01/a.ai.golf_bytes.pl": {
+  "bytes": 68,
+  "instructions": 43025211,
+  "memory": 3997696,
+  "sha256": "e6796ef56e85957da7fbd3a6e09ee4ccd48c68ea8c778f7c4e6eb11d409cd9e0",
+  "version": "perl 5.34.1",
+  "wall": 0.01
+ },
  "01/a.ai.golf_bytes.py": {
   "bytes": 79,
   "instructions": 314849681,
@@ -48,6 +56,14 @@
   "sha256": "38b2c9cbb277fd470292146b2c1f472206b8ed63e9900ad9501efe833126a3f2",
   "version": "rustc 1.99.0 (b940084d7 2026-09-28) (Homebrew)",
   "wall": 0.01
+ },
+ "01/a.ai.golf_bytes.sh": {
+  "bytes": 43,
+  "instructions": 24118231,
+  "memory": 2080768,
+  "sha256": "f18385d5882edddbac83d5daeb301522d348686e4873e90a77c3f827dec8ceba",
+  "version": "bash 3.2.57",
+  "wall": 0.05
  },
  "01/a.ai.golf_bytes.sql": {
   "bytes": 199,
@@ -139,6 +155,14 @@
   "version": "go version go1.27.1 darwin/arm64",
   "wall": 0.02
  },
+ "01/b.ai.golf_bytes.pl": {
+  "bytes": 68,
+  "instructions": 42848095,
+  "memory": 4030464,
+  "sha256": "adc0bd1f3cc0a2aabb573729f325d127c2f6e9a997d947818e454a3233ee4bc9",
+  "version": "perl 5.34.1",
+  "wall": 0.01
+ },
  "01/b.ai.golf_bytes.py": {
   "bytes": 78,
   "instructions": 314213911,
@@ -156,6 +180,14 @@
   "sha256": "c6ebb1e76e52c3d1b2f957c3fe22dc07656fbbf7b9f7ed6578b992fc9ffa7346",
   "version": "rustc 1.99.0 (b940084d7 2026-09-28) (Homebrew)",
   "wall": 0.01
+ },
+ "01/b.ai.golf_bytes.sh": {
+  "bytes": 43,
+  "instructions": 24357790,
+  "memory": 2080768,
+  "sha256": "a0489ec282cb02d8710a07cbbed9690121e5d9c60289729b37bf1719d505e27d",
+  "version": "bash 3.2.57",
+  "wall": 0.04
  },
  "01/b.ai.golf_bytes.sql": {
   "bytes": 195,

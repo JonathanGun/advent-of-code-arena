@@ -1,0 +1,1 @@
+$c{0+$_}++for<>;($a,$b,$c)=sort{$c{$b}<=>$c{$a}}keys%c;print$a*$b*$c
