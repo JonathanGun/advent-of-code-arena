@@ -22,13 +22,18 @@ off Instructions. An entry that picks none is a baseline and appears on every bo
 | Peak memory | "maximum resident set size" from the same run | every scored entry except Bash and the golfing languages |
 | Source bytes | exact file size, nothing trimmed | every scored entry |
 | Binary size | size of the binary from the entry's build, after `strip` | C++, Rust, Go |
+| All-rounder | geometric mean of instructions, memory and source bytes, each divided by the best on that part | every entry that has all three |
+
+The All-rounder ranks every entry that has all three numbers, whichever boards its name picks,
+because it scores the balance between them. 1.00× means best on all three; a 10% cut in any one
+of them moves the score by the same amount. Binary is left out so interpreted languages can enter.
 
 Bash competes on Source bytes only: `/usr/bin/time -l` doesn't count the instructions of the
 other programs in a pipeline, so a script could hide its work in them. The golfing languages
 (Vyxal, Jelly, 05AB1E) are Source bytes only too: they exist to be short, not fast.
 
-The website shows the code of every Source bytes entry under 1000 bytes right on the board,
-so a golf entry can be read without leaving the page.
+The website shows Source bytes as cards with the code on them, so a golf entry can be read
+without leaving the page. Click any card (Bytes or Esoteric) to see the whole entry.
 
 Wall time is shown next to instructions but decides nothing, because it changes from run
 to run. Instruction counts are far steadier, so speed is judged by those.

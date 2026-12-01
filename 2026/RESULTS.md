@@ -55,6 +55,23 @@ Apple silicon) through `/usr/bin/time -l`, on the maintainer's puzzle input.
 | 2 | 1 | [a/ai/tiny_instructions_memory_binary.rs](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/01/a/ai/tiny_instructions_memory_binary.rs) | [joegun](https://github.com/JonathanGun) (ai) | Rust | 286,072 | `--edition 2024 -C opt-level=z -C panic=abort -C lto -C codegen-units=1 -C strip=symbols` | rustc 1.99.0 (b940084d7 2026-09-28) (Homebrew) |
 | 3 | 1 | [a/ai/tiny_instructions_memory_binary.go](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/01/a/ai/tiny_instructions_memory_binary.go) | [joegun](https://github.com/JonathanGun) (ai) | Go | 1,213,640 | `-trimpath "-ldflags=-s -w"` | go version go1.27.1 darwin/arm64 |
 
+**All-rounder (geometric mean of instructions, memory and bytes over the best)**
+
+| # | in lang | entry | author | lang | all-rounder |
+|--:|--:|---|---|---|--:|
+| 1 | 1 | [a/ai/golf_bytes.rs](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/01/a/ai/golf_bytes.rs) | [joegun](https://github.com/JonathanGun) (ai) | Rust | 1.784 |
+| 2 | 1 | [a/ai/golf_bytes.pl](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/01/a/ai/golf_bytes.pl) | [joegun](https://github.com/JonathanGun) (ai) | Perl | 2.082 |
+| 3 | 1 | [a/ai/golf_bytes.sql](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/01/a/ai/golf_bytes.sql) | [joegun](https://github.com/JonathanGun) (ai) | SQL | 2.253 |
+| 4 | 1 | [a/ai/tiny_instructions_memory_binary.cpp](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/01/a/ai/tiny_instructions_memory_binary.cpp) | [joegun](https://github.com/JonathanGun) (ai) | C++ | 2.429 |
+| 5 | 2 | [a/ai/json_instructions_memory.sql](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/01/a/ai/json_instructions_memory.sql) | [joegun](https://github.com/JonathanGun) (ai) | SQL | 2.609 |
+| 6 | 2 | [a/ai/tiny_instructions_memory_binary.rs](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/01/a/ai/tiny_instructions_memory_binary.rs) | [joegun](https://github.com/JonathanGun) (ai) | Rust | 2.722 |
+| 7 | 1 | [a/ai/tiny_instructions_memory_binary.go](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/01/a/ai/tiny_instructions_memory_binary.go) | [joegun](https://github.com/JonathanGun) (ai) | Go | 3.499 |
+| 8 | 2 | [a/ai/golf_bytes.go](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/01/a/ai/golf_bytes.go) | [joegun](https://github.com/JonathanGun) (ai) | Go | 3.658 |
+| 9 | 2 | [a/ai/golf_bytes.cpp](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/01/a/ai/golf_bytes.cpp) | [joegun](https://github.com/JonathanGun) (ai) | C++ | 5.483 |
+| 10 | 1 | [a/ai/golf_bytes.py](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/01/a/ai/golf_bytes.py) | [joegun](https://github.com/JonathanGun) (ai) | Python | 6.5 |
+| 11 | 2 | [a/ai/fast_instructions_memory.py](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/01/a/ai/fast_instructions_memory.py) | [joegun](https://github.com/JonathanGun) (ai) | Python | 6.971 |
+| 12 | 3 | [a/me/baseline.py](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/01/a/me/baseline.py) | [joegun](https://github.com/JonathanGun) | Python | 7.617 |
+
 **Solved, esoteric:** [a/ai/baseline.b93](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/01/a/ai/baseline.b93) (Befunge, [joegun](https://github.com/JonathanGun) (ai)) · [a/ai/baseline.bf](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/01/a/ai/baseline.bf) (Brainfuck, [joegun](https://github.com/JonathanGun) (ai)) · [a/ai/baseline.piet](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/01/a/ai/baseline.piet) (🅿🅸🅴🆃, [joegun](https://github.com/JonathanGun) (ai)) · [a/ai/baseline.png](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/01/a/ai/baseline.png) (Piet, [joegun](https://github.com/JonathanGun) (ai)) · [a/ai/baseline.spl](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/01/a/ai/baseline.spl) (Shakespeare, [joegun](https://github.com/JonathanGun) (ai))
 
 <img src="01/a/ai/baseline.png" alt="a/ai/baseline.png" width="410" style="image-rendering: pixelated">
@@ -106,6 +123,23 @@ Apple silicon) through `/usr/bin/time -l`, on the maintainer's puzzle input.
 | 1 | 1 | [b/ai/tiny_instructions_memory_binary.cpp](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/01/b/ai/tiny_instructions_memory_binary.cpp) | [joegun](https://github.com/JonathanGun) (ai) | C++ | 33,520 | `-std=c++23 -Os -nostdlib++ -fno-exceptions -fno-asynchronous-unwind-tables -Wl,-dead_strip` | g++-16 (Homebrew GCC 16.2.0) 16.2.0 |
 | 2 | 1 | [b/ai/tiny_instructions_memory_binary.rs](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/01/b/ai/tiny_instructions_memory_binary.rs) | [joegun](https://github.com/JonathanGun) (ai) | Rust | 286,072 | `--edition 2024 -C opt-level=z -C panic=abort -C lto -C codegen-units=1 -C strip=symbols` | rustc 1.99.0 (b940084d7 2026-09-28) (Homebrew) |
 | 3 | 1 | [b/ai/tiny_instructions_memory_binary.go](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/01/b/ai/tiny_instructions_memory_binary.go) | [joegun](https://github.com/JonathanGun) (ai) | Go | 1,213,640 | `-trimpath "-ldflags=-s -w"` | go version go1.27.1 darwin/arm64 |
+
+**All-rounder (geometric mean of instructions, memory and bytes over the best)**
+
+| # | in lang | entry | author | lang | all-rounder |
+|--:|--:|---|---|---|--:|
+| 1 | 1 | [b/ai/golf_bytes.rs](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/01/b/ai/golf_bytes.rs) | [joegun](https://github.com/JonathanGun) (ai) | Rust | 1.858 |
+| 2 | 1 | [b/ai/golf_bytes.pl](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/01/b/ai/golf_bytes.pl) | [joegun](https://github.com/JonathanGun) (ai) | Perl | 2.096 |
+| 3 | 1 | [b/ai/golf_bytes.sql](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/01/b/ai/golf_bytes.sql) | [joegun](https://github.com/JonathanGun) (ai) | SQL | 2.269 |
+| 4 | 1 | [b/ai/tiny_instructions_memory_binary.cpp](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/01/b/ai/tiny_instructions_memory_binary.cpp) | [joegun](https://github.com/JonathanGun) (ai) | C++ | 2.446 |
+| 5 | 2 | [b/ai/json_instructions_memory.sql](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/01/b/ai/json_instructions_memory.sql) | [joegun](https://github.com/JonathanGun) (ai) | SQL | 2.609 |
+| 6 | 2 | [b/ai/tiny_instructions_memory_binary.rs](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/01/b/ai/tiny_instructions_memory_binary.rs) | [joegun](https://github.com/JonathanGun) (ai) | Rust | 2.74 |
+| 7 | 1 | [b/ai/tiny_instructions_memory_binary.go](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/01/b/ai/tiny_instructions_memory_binary.go) | [joegun](https://github.com/JonathanGun) (ai) | Go | 3.561 |
+| 8 | 2 | [b/ai/golf_bytes.go](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/01/b/ai/golf_bytes.go) | [joegun](https://github.com/JonathanGun) (ai) | Go | 3.781 |
+| 9 | 2 | [b/ai/golf_bytes.cpp](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/01/b/ai/golf_bytes.cpp) | [joegun](https://github.com/JonathanGun) (ai) | C++ | 5.623 |
+| 10 | 1 | [b/ai/golf_bytes.py](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/01/b/ai/golf_bytes.py) | [joegun](https://github.com/JonathanGun) (ai) | Python | 6.506 |
+| 11 | 2 | [b/ai/fast_instructions_memory.py](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/01/b/ai/fast_instructions_memory.py) | [joegun](https://github.com/JonathanGun) (ai) | Python | 6.911 |
+| 12 | 3 | [b/me/baseline.py](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/01/b/me/baseline.py) | [joegun](https://github.com/JonathanGun) | Python | 7.629 |
 
 **Solved, esoteric:** [b/ai/baseline.b93](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/01/b/ai/baseline.b93) (Befunge, [joegun](https://github.com/JonathanGun) (ai)) · [b/ai/baseline.bf](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/01/b/ai/baseline.bf) (Brainfuck, [joegun](https://github.com/JonathanGun) (ai)) · [b/ai/baseline.piet](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/01/b/ai/baseline.piet) (🅿🅸🅴🆃, [joegun](https://github.com/JonathanGun) (ai)) · [b/ai/baseline.png](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/01/b/ai/baseline.png) (Piet, [joegun](https://github.com/JonathanGun) (ai)) · [b/ai/baseline.spl](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/01/b/ai/baseline.spl) (Shakespeare, [joegun](https://github.com/JonathanGun) (ai))
 

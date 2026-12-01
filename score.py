@@ -108,6 +108,9 @@ METRICS = [
     ("binary", "Binary size (bytes)", ["flags", "version"]),
 ]
 BOARDS = [m for m, _, _ in METRICS]
+# The All-rounder: every entry with these three numbers, scored by the geometric mean of value / the best value
+# among them. Binary is left out so interpreted languages can enter. Lower wins, 1.0 = best on all three.
+ALLROUND = ("instructions", "memory", "bytes")
 CODE_SHOWN = 1000  # the website shows the source of Bytes entries shorter than this  # also the name words that pick boards: a/me/golf_bytes.py
 
 
@@ -125,6 +128,13 @@ def lang_boards(ext):
     """The boards a language can enter."""
     lang = LANGS[ext]
     return [] if lang.get("free") else [b for b in lang.get("boards", BOARDS) if b != "binary" or "build" in lang]
+
+
+def allround(rows):
+    """[(key, rec with "all")] for the entries that can be scored on all three ALLROUND metrics."""
+    board = [(k, r) for k, r in rows if all(m in r and m in lang_boards(parse_key(k)[3]) for m in ALLROUND)]
+    best = {m: min(r[m] for _, r in board) for m in ALLROUND} if board else {}
+    return [(k, {**r, "all": round(math.prod(r[m] / best[m] for m in ALLROUND) ** (1 / 3), 3)}) for k, r in board]
 
 
 def boards_of(name):
@@ -732,6 +742,8 @@ def render(year_dir, results):
             board = [kr for kr in groups[day, part] if metric in kr[1] and metric in boards_of(kr[0])]
             if board:
                 lines += render_board(year_dir.name, metric, title, extras, board)
+        if board := allround(groups[day, part]):
+            lines += render_board(year_dir.name, "all", "All-rounder (geometric mean of instructions, memory and bytes over the best)", [], board)
         free = sorted(k for k, _ in groups[day, part] if LANGS[parse_key(k)[3]].get("free"))
         if free:
             lines += render_free(year_dir, free)
@@ -774,6 +786,9 @@ def site_data(root):
                                        **{c: rec[c] for c in extras if c in rec},
                                        **({"code": source_text(d / key)} if metric == "bytes" and rec[metric] < CODE_SHOWN else {})}
                                       for key, rec, rank, in_lang in ranked(metric, board)]
+            if board := allround(rows):
+                boards["all"] = [{**entry(key), "rank": rank, "in_lang": in_lang, "value": rec["all"], **{m: rec[m] for m in ALLROUND}}
+                                 for key, rec, rank, in_lang in ranked("all", board)]
             free = sorted(k for k, _ in rows if LANGS[parse_key(k)[3]].get("free"))
             if free:
                 boards["free"] = [entry(k) for k in free]

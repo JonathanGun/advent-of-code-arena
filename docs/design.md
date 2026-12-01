@@ -182,6 +182,15 @@ advent-of-code-arena/
 - Board rows (changed 2026-12-01 at Jonathan's request): rows start collapsed and a click
   expands them; the entry name no longer opens GitHub, an explicit "source ↗" link in the
   expanded row does.
+- All-rounder board (added 2026-12-01, Jonathan picked the formula from a table of 13): the
+  geometric mean of instructions, memory and source bytes, each divided by the best among the
+  eligible entries of that part. Scale-free, and a 10% cut in any metric counts the same, so it
+  keeps rewarding improvement. Binary is left out so interpreted languages enter. It lists every
+  entry with all three numbers, whatever boards its name picks. One formula for every day, not
+  one per puzzle, so it can't be tuned after seeing the entries.
+- Tabs (changed 2026-12-01 at Jonathan's request): Instructions, Memory, Binary, All-rounder,
+  Bytes, Esoteric. Bytes shows cards with the code on them, short code drawn big, to show off the
+  absurdity. Clicking a Bytes or Esoteric card opens a viewer with the whole entry.
 - Golfing languages (added 2026-12-01 at Jonathan's request, after the Bash golf reached
   36/33 bytes): Vyxal, Jelly and 05AB1E, Source bytes only. Files are UTF-8 (readable on
   GitHub, pasteable in the submit form), and Source bytes counts characters, i.e. the size in
