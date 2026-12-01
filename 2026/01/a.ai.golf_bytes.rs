@@ -1,0 +1,1 @@
+use std::io::*;fn main(){let mut s=String::new();stdin().read_to_string(&mut s);let mut c=[0;1000];for w in s.split_whitespace(){c[w.parse::<usize>().unwrap()]+=1}let mut p=1;for _ in 0..3{let b=(0..1000).max_by_key(|&i|(c[i],!i)).unwrap();p*=b;c[b]=0}print!("{p}")}

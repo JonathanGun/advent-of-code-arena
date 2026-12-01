@@ -1,0 +1,1 @@
+with t as(select value v from json_each('['||replace(readfile('/dev/stdin'),char(10),',')||']')group by 1 order by count(*),1 limit 3)select a.v*b.v*c.v from t a,t b,t c where a.v<b.v and b.v<c.v
