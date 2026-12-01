@@ -1,4 +1,14 @@
 {
+ "01/a/ai/allround.c": {
+  "binary": 50096,
+  "bytes": 182,
+  "flags": "-O2",
+  "instructions": 13635197,
+  "memory": 1409024,
+  "sha256": "78bff48e8ee3862dec99092383059d2d3d26f07c0c17a966ebf33591b42c79eb",
+  "version": "Apple clang version 21.0.0 (clang-2100.4.1.1)",
+  "wall": 0.01
+ },
  "01/a/ai/baseline.b93": {
   "sha256": "3319c57bdcc342cacb6d8f7b1c7e5cebf1599d9961b017d3adece668baeff913",
   "version": "score.py befunge 1"
@@ -202,6 +212,16 @@
   "sha256": "201061a4a63dd1a206951e60b206bb14c56e8c2e99a13e1ff8f66f53ea71aa46",
   "version": "Python 3.15.2",
   "wall": 0.03
+ },
+ "01/b/ai/allround.c": {
+  "binary": 50096,
+  "bytes": 196,
+  "flags": "-O2",
+  "instructions": 13282816,
+  "memory": 1409024,
+  "sha256": "3ba9775349e7ef5f3d63a89534bdc8225cde5e2daf957ffed2ab140ee21c8989",
+  "version": "Apple clang version 21.0.0 (clang-2100.4.1.1)",
+  "wall": 0.01
  },
  "01/b/ai/baseline.b93": {
   "sha256": "066ed5874fb5a25c12d6326c019ef483e2fbbd53f0c2755cfbf13c4777fb1162",
