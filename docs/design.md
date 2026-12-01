@@ -99,7 +99,8 @@ interpreter, not the entry. AI attempts was dropped as a metric on 2026-12-01.
 
 ```
 advent-of-code-arena/
-  README.md        rules for each track (what counts, how it is measured)
+  README.md        what the arena is, the boards and the quick start
+  docs/entries.md  rules for each language, how an entry is measured
   score.py         the runner, stdlib only
   index.html       the website: static, renders boards.json
   boards.json      generated: every year's ranked boards
