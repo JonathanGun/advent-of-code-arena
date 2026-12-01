@@ -97,7 +97,7 @@ h1 a:hover { text-decoration: none; }
 .entry { border-top: 1px solid var(--line); }
 .entry > summary { padding: 8px 0; list-style: none; cursor: pointer; }
 .entry > summary::-webkit-details-marker { display: none; }
-.entry > summary:hover { background: var(--soft); }
+.entry > summary:hover:not(:has(.codeblock:hover)) { background: var(--soft); }
 .rank { color: var(--muted); }
 .r1 .rank { color: var(--fg); }
 .name { overflow-wrap: anywhere; }
@@ -108,8 +108,12 @@ button.lang:hover { color: var(--fg); }
 .ai { margin-left: 6px; padding: 0 4px; border: 1px solid var(--line); border-radius: 3px; font-style: normal; font-size: 10px; color: var(--muted); }
 .num { text-align: right; font-variant-numeric: tabular-nums; }
 .r1 .val { font-weight: 700; }
-.entry .code { grid-column: 2 / -1; margin: 0; max-height: 12em; overflow: auto; font: inherit; font-size: 12px; color: var(--muted);
-  white-space: pre-wrap; overflow-wrap: anywhere; cursor: text; }
+.codeblock { grid-column: 2 / -1; position: relative; border: 1px solid var(--line); border-radius: 6px; background: var(--soft); cursor: auto; }
+.codeblock pre { margin: 0; padding: 8px 64px 8px 10px; max-height: 14em; overflow: auto; font: inherit; font-size: 12px;
+  white-space: pre-wrap; overflow-wrap: anywhere; }
+.copy { position: absolute; top: 5px; right: 5px; padding: 0 8px; border: 1px solid var(--line); border-radius: 4px;
+  background: var(--bg); color: var(--muted); font: inherit; font-size: 11px; cursor: pointer; }
+.copy:hover, .copy.done { color: var(--fg); border-color: var(--muted); }
 .more { padding: 0 0 12px calc(3ch + 12px); color: var(--muted); font-size: 12px; overflow-wrap: anywhere; }
 .more code { font: inherit; }
 .more code span { white-space: nowrap; }
@@ -334,7 +338,7 @@ function board(p) {
       <button type="button" class="lang" data-lang="${r.lang}" title="Show only ${esc(D.langs[r.lang].name)}">${icon(r.lang)}<span>${esc(D.langs[r.lang].name)}</span></button>
       <span class="who muted">${who(r)}</span>
       ${timed ? `<span class="num muted time">${Math.round(r.wall * 1000)} ms</span>` : ""}<span class="num val">${r.value.toLocaleString("en-US")}</span>
-      ${r.code != null ? `<pre class="code">${esc(r.code)}</pre>` : ""}
+      ${r.code != null ? `<div class="codeblock"><pre><code>${esc(r.code)}</code></pre><button type="button" class="copy" aria-label="Copy code">copy</button></div>` : ""}
     </summary><div class="more">${more.join(" · ")}</div></details>`;
   }).join("");
   const pager = pages < 2 ? "" : `<div class="pager"><button type="button" data-page="${p}:-1"${page ? "" : " disabled"}>←</button>
@@ -488,6 +492,13 @@ $("f-go").addEventListener("click", () => {
 
 document.addEventListener("click", e => {
   for (const m of document.querySelectorAll("details.menu[open]")) if (!m.contains(e.target)) m.open = false;
+  const cb = e.target.closest(".codeblock"), copy = e.target.closest(".copy");
+  if (cb) e.preventDefault();  // clicking or selecting code doesn't open the row
+  if (copy) navigator.clipboard?.writeText(cb.querySelector("code").textContent).then(() => {
+    copy.textContent = "copied"; copy.classList.add("done");
+    setTimeout(() => { copy.textContent = "copy"; copy.classList.remove("done"); }, 1200);
+  }, () => {});
+  if (cb) return;
   const b = e.target.closest("#submit-btn, button[data-day], button[data-tab], button[data-page], button[data-year], button[data-lang], button[data-setlang]");
   if (!b) return;
   if (b.id === "submit-btn") return openSubmit();
