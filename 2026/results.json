@@ -72,10 +72,10 @@
   "wall": 0.01
  },
  "01/a/ai/golf_bytes.py": {
-  "bytes": 79,
-  "instructions": 314849681,
-  "memory": 14303232,
-  "sha256": "94b5b6fd6e0301afa47ceb32701cba419ca30952b730585a92f6894244243079",
+  "bytes": 67,
+  "instructions": 287317820,
+  "memory": 14221312,
+  "sha256": "f6fbaf333a9af78679e5946c4d09a00ba50f8c2a87d81ad5764793384158acaf",
   "version": "Python 3.15.2",
   "wall": 0.04
  },
@@ -232,12 +232,12 @@
   "wall": 0.01
  },
  "01/b/ai/golf_bytes.py": {
-  "bytes": 78,
-  "instructions": 314213911,
-  "memory": 14336000,
-  "sha256": "076295a04e27003e4e4c84ce63f07f0e09b15edbda7827a5e6ab49dff3ad5161",
+  "bytes": 64,
+  "instructions": 717856277,
+  "memory": 14237696,
+  "sha256": "99f8db0dfa51648410aa596d7d63ab6f7e86fc48838d016e0df8a0f0d6ba360a",
   "version": "Python 3.15.2",
-  "wall": 0.04
+  "wall": 0.05
  },
  "01/b/ai/golf_bytes.rs": {
   "binary": 359672,

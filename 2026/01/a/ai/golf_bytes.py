@@ -1,1 +1,1 @@
-t=open(0).read().split();print(eval('*'.join(sorted(set(t),key=t.count)[-3:])))
+*t,=map(int,open(0));*_,a,b,c=sorted({*t},key=t.count);print(a*b*c)
