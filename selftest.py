@@ -139,5 +139,36 @@ check(len(table("03", "a", "Binary size (bytes)")) == 4, "binary board has the 4
 cpp_ranks = sorted(row[1] for row in table("03", "a", "Instructions") if row[4] == "C++")
 check(cpp_ranks == ["1", "2"], f"in-lang ranks for C++: {cpp_ranks}", board())
 
+# ---------------------------------------------------------------- c: Brainfuck (free track)
+sys.path.insert(0, str(TMP))
+import score as arena  # noqa: E402  (the copy, with TIMEOUT = 2)
+
+check(arena.run_bf("-.", b"") == b"\xff", "cells wrap at 8 bits")
+check(arena.run_bf(",.", b"") == b"\x00", "`,` at EOF reads 0")
+check(arena.run_bf(",[.,]", b"echo") == b"echo", "loops and input")
+check(arena.run_bf("+++[-].", b"") == b"\x00", "[-] clears the cell")
+check(arena.run_bf(">" * 70000 + "+.", b"") == b"\x01", "tape grows to the right")
+for bad in ("<", "[", "]"):
+    try:
+        arena.run_bf(bad, b"")
+        check(False, f"run_bf({bad!r}) should raise")
+    except arena.EntryError:
+        pass
+try:
+    arena.run_bf("+[]", b"")
+    check(False, "an endless BF loop should time out")
+except arena.EntryError as e:
+    check("timed out" in str(e), f"BF timeout message: {e}")
+
+write("04/input", "21\n")
+write("04/answers", "42\n")
+write("04/a.me.bf", "print 42\n++++++++[>++++++<-]>++++.--.")
+code, out = score("2000", "4")
+check(code == 0 and "04/a.me.bf  ok  solved" in out, "BF entry solves", out)
+check(set(results()["04/a.me.bf"]) == {"sha256", "version"}, "free-track record holds no numbers", out)
+day4 = board().split("## Day 04")[1]
+check("**Solved, free track:** a.me.bf (Brainfuck, [JonathanGun]" in day4, "Solved line", board())
+check("| a.me.bf |" not in board(), "BF never on a board", board())
+
 shutil.rmtree(TMP)
 print("selftest ok")

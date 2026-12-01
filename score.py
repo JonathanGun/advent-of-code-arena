@@ -18,6 +18,7 @@ import signal
 import subprocess
 import sys
 import tempfile
+import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -44,6 +45,9 @@ LANGS = {
            "flags": '-trimpath "-ldflags=-s -w"', "run": ["{bin}"], "version": ["go", "version"]},
     "sql": {"name": "SQL", "run": ["sqlite3", "-init", "/dev/null", ":memory:", ".read '{src}'"],
             "version": ["sqlite3", "--version"], "vfmt": lambda s: "sqlite3 " + s.split()[0]},
+    # Free track: checked, never measured (the numbers would describe our interpreter).
+    "bf": {"name": "Brainfuck", "free": True, "version": "score.py bf 1",
+           "interp": lambda path, stdin: run_bf(path.read_text(errors="replace"), stdin)},
 }
 
 # (record key, board title, extra columns shown when any row on the board has them)
@@ -57,6 +61,74 @@ METRICS = [
 
 class EntryError(Exception):
     pass
+
+
+# ---------------------------------------------------------------- free track interpreters
+
+def run_bf(code, stdin):
+    """Brainfuck: 8-bit wrapping cells, tape unbounded to the right, `,` at EOF reads 0.
+
+    ponytail: a plain Python loop with run-length folding, ~17M commands/s, so TIMEOUT
+    allows ~1 billion. If real entries time out, translate to C and compile instead.
+    """
+    ops, args, stack = [], [], []
+    for c in code:
+        if c in "+-<>":
+            op, d = ("+" if c in "+-" else ">"), (1 if c in "+>" else -1)
+            if ops and ops[-1] == op:
+                args[-1] += d
+            else:
+                ops.append(op)
+                args.append(d)
+        elif c == "[":
+            stack.append(len(ops))
+            ops.append("[")
+            args.append(0)
+        elif c == "]":
+            if not stack:
+                raise EntryError("unmatched ]")
+            j = stack.pop()
+            if len(ops) - j == 2 and ops[j + 1] == "+" and args[j + 1] in (1, -1):
+                ops[j:], args[j:] = ["0"], [0]  # [-] or [+]: clear the cell
+            else:
+                args[j] = len(ops)
+                ops.append("]")
+                args.append(j)
+        elif c in ".,":
+            ops.append(c)
+            args.append(0)
+    if stack:
+        raise EntryError("unmatched [")
+    tape, p, pc, n, pos, out = bytearray(1 << 16), 0, 0, len(ops), 0, bytearray()
+    deadline, ticks = time.monotonic() + TIMEOUT, 0
+    while pc < n:
+        op = ops[pc]
+        if op == "+":
+            tape[p] = (tape[p] + args[pc]) & 255
+        elif op == ">":
+            p += args[pc]
+            if p < 0:
+                raise EntryError("moved left of cell 0")
+            while p >= len(tape):
+                tape.extend(bytes(len(tape)))
+        elif op == "[":
+            if not tape[p]:
+                pc = args[pc]
+        elif op == "]":
+            if tape[p]:
+                pc = args[pc]
+            ticks += 1
+            if not ticks & 0xFFFFF and time.monotonic() > deadline:
+                raise EntryError(f"timed out after {TIMEOUT} s")
+        elif op == "0":
+            tape[p] = 0
+        elif op == ".":
+            out.append(tape[p])
+        else:  # ","
+            tape[p] = stdin[pos] if pos < len(stdin) else 0
+            pos += 1
+        pc += 1
+    return bytes(out)
 
 
 def expand(argv, **subs):
@@ -75,6 +147,8 @@ _versions = {}
 
 
 def version(ext):
+    if isinstance(LANGS[ext]["version"], str):
+        return LANGS[ext]["version"]
     if ext not in _versions:
         p = subprocess.run(LANGS[ext]["version"], capture_output=True, text=True, env=tool_env())
         line = (p.stdout or p.stderr).splitlines()[0].strip()
@@ -134,6 +208,8 @@ def measure(cmd, stdin_path, cwd, env=None):
 
 def run_entry(src, ext, stdin_path, work):
     """Copy the entry into work/ and run it from there, so `input` isn't reachable by a relative path."""
+    if "interp" in LANGS[ext]:  # free track: our own interpreter, nothing measured
+        return LANGS[ext]["interp"](src, stdin_path.read_bytes()).decode(errors="replace"), {}
     work.mkdir(parents=True, exist_ok=True)
     copy = work / src.name
     shutil.copyfile(src, copy)
@@ -266,7 +342,19 @@ def render(year, results):
             board = [kr for kr in groups[day, part] if metric in kr[1]]
             if board:
                 lines += render_board(metric, title, extras, board)
+        free = sorted(k for k, _ in groups[day, part] if LANGS[parse_key(k)[3]].get("free"))
+        if free:
+            lines += render_free(free)
     return "\n".join(lines).rstrip() + "\n"
+
+
+def render_free(keys):
+    """The free track has no board: one Solved line."""
+    items = []
+    for key in keys:
+        _, _, author, ext = parse_key(key)
+        items.append(f"{key.split('/')[1]} ({LANGS[ext]['name']}, {author_cell(author)})")
+    return ["**Solved, free track:** " + " · ".join(items), ""]
 
 
 # ---------------------------------------------------------------- main

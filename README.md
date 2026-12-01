@@ -30,6 +30,13 @@ every language on its own (`in lang`). An interpreted language carries its inter
 startup (an empty Python script already retires about 145 million instructions), so
 compare across languages with that in mind.
 
+## The free track
+
+Some languages turn every number into a measurement of the interpreter rather than the
+entry. Those get no board. An entry only has to print the right answer, and then it is
+listed as solved under its day and part. For Brainfuck, getting there is the whole
+challenge.
+
 ## Languages
 
 | Extension | Language | Default build flags | Run |
@@ -39,6 +46,7 @@ compare across languages with that in mind.
 | `.rs` | Rust | `--edition 2024 -C opt-level=3` | the binary |
 | `.go` | Go | `-trimpath "-ldflags=-s -w"` | the binary |
 | `.sql` | SQL on SQLite (the `sqlite3` that ships with macOS) | (not compiled) | `sqlite3 :memory: ".read entry.sql"` |
+| `.bf` | Brainfuck, free track | (not compiled) | interpreter inside `score.py` |
 
 SQL is the "wrong tool" language: no install, plain-text source, 64-bit integers, and
 recursive CTEs make it a full programming language.
@@ -110,6 +118,18 @@ WITH RECURSIVE lines(rest, total) AS (
 )
 SELECT max(total) FROM lines;
 ```
+
+### Brainfuck entries
+
+`score.py` interprets Brainfuck itself, with these rules:
+
+- Cells are 8 bits and wrap around (0 - 1 = 255).
+- The tape is unbounded to the right. Moving left of the first cell is an error.
+- `,` at the end of the input stores 0.
+- Every character other than the eight commands is a comment.
+
+The interpreter runs about 17 million commands per second, so the 60-second limit allows
+roughly a billion commands.
 
 ## How scoring works
 
