@@ -38,9 +38,12 @@ boards.json              generated: every year's ranked boards
 - Never commit `input` or `answers` files. AoC asks players not to share inputs.
 - An entry whose output doesn't match `answers` never appears on a board.
 - Wall time is recorded in RESULTS.md but kept off the site and never ranked, because it is
-  noisy. Speed is ranked by instructions retired.
-- Measurements come from macOS `/usr/bin/time -l` ("instructions retired",
-  "maximum resident set size", "real"). macOS only for now.
+  noisy. Speed is ranked by instructions executed (Cachegrind).
+- Measured entries build and run in one pinned arm64 Linux image, defined by `DOCKERFILE` in
+  `score.py`. Instructions are Valgrind Cachegrind's count; memory is the native run's peak
+  resident set (`VmHWM`), read by the image's `peak` launcher. Each record keeps the image tag,
+  so editing the image re-measures everything. Bash, the golfing languages and the esoteric
+  entries run on the host, unmeasured.
 - A compiled entry may set its own build flags on its first line (`// build: ...`);
   otherwise `score.py`'s defaults apply. The compiler is fixed per language. Compile
   time is never measured.
@@ -54,10 +57,9 @@ boards.json              generated: every year's ranked boards
 
 ## Toolchain on this machine
 
-python3, Homebrew GCC (`g++-NN`, Apple clang lacks `<bits/stdc++.h>`), Apple clang (`/usr/bin/cc`, runs `.c`
-and `.s` arm64 assembly entries, and can build x86_64 binaries that run under Rosetta 2), rustc, go,
-hyperfine, sqlite3 (bundled with macOS, runs `.sql` entries), /bin/bash 3.2 and /usr/bin/perl
-(bundled, run `.sh` and `.pl` entries; Bash enters Bytes only), and the golfing languages
+Docker (OrbStack) runs the scoring image: Debian trixie with gcc/g++ 14 (`.c`, `.cpp`, `.s` arm64
+assembly), rustc 1.85, go 1.24, python3 3.13, sqlite3 3.46, perl 5.40, and Valgrind 3.28 built from
+source with a patch so Go runs. On the host: python3, /bin/bash 3.2 (`.sh`, Bytes only), and the golfing languages
 Vyxal and Jelly (`uv tool`) and 05AB1E (`~/.local/bin/osabie`, built from source; Bytes only),
 and shakespearelang (`uv tool`, runs `.spl` entries). Brainfuck, Brainloller, ChromaCode, Piet, 🅿🅸🅴🆃, Befunge and Aheui are
 interpreted inside `score.py`.

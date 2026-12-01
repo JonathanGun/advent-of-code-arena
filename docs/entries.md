@@ -153,14 +153,14 @@ so read the first character of a line with `Open your mind` to see whether input
 | Extension | Language | Default build flags | Run |
 |---|---|---|---|
 | `.py` | Python 3 | (not compiled) | `python3 entry.py` |
-| `.c` | C, Apple clang (`/usr/bin/cc`); `-arch x86_64` builds run under Rosetta 2 | `-O2` | the binary |
-| `.s` | Assembly, arm64, through Apple clang's assembler (`/usr/bin/cc`) | `-nostdlib -lSystem` | the binary |
-| `.cpp` | C++, newest Homebrew `g++-NN` | `-std=c++23 -O2` | the binary |
-| `.rs` | Rust | `--edition 2024 -C opt-level=3` | the binary |
-| `.go` | Go | `-trimpath "-ldflags=-s -w"` | the binary |
-| `.sql` | SQL on SQLite (the `sqlite3` that ships with macOS) | (not compiled) | `sqlite3 :memory: ".read entry.sql"` |
-| `.sh` | Bash 3.2 (`/bin/bash`, ships with macOS), may call the macOS command-line tools; Source bytes only | (not compiled) | `bash entry.sh` |
-| `.pl` | Perl 5 (`/usr/bin/perl`, ships with macOS) | (not compiled) | `perl entry.pl` |
+| `.c` | C, `gcc` 14 | `-O2` | the binary |
+| `.s` | Assembly, arm64 Linux, through `gcc` and GNU as (enter at `_start`; syscall number in `x8`, `svc #0`) | `-static -nostdlib` | the binary |
+| `.cpp` | C++, `g++` 14 | `-std=c++23 -O2` | the binary |
+| `.rs` | Rust 1.85 | `--edition 2024 -C opt-level=3` | the binary |
+| `.go` | Go 1.24 | `-trimpath "-ldflags=-s -w"` | the binary |
+| `.sql` | SQL on SQLite 3.46 | (not compiled) | `sqlite3 :memory: ".read entry.sql"` |
+| `.sh` | Bash 3.2 (`/bin/bash` on the Mac), may call the macOS command-line tools; Source bytes only | (not compiled) | `bash entry.sh` |
+| `.pl` | Perl 5.40 | (not compiled) | `perl entry.pl` |
 | `.vy` | [Vyxal](https://github.com/Vyxal/Vyxal) 2, golfing; Source bytes only | (not compiled) | `vyxal entry.vy □a` (stdin lines as one list) |
 | `.jelly` | [Jelly](https://github.com/DennisMitchell/jellylanguage), golfing; Source bytes only | (not compiled) | `jelly fu entry.jelly '<stdin as a string>'` |
 | `.05ab1e` | [05AB1E](https://github.com/Adriandmen/05AB1E), golfing; Source bytes only | (not compiled) | `osabie entry.05ab1e` |
@@ -179,7 +179,7 @@ recursive CTEs make it a full programming language.
 Golfing-language files are plain UTF-8, so they read fine on GitHub and can be pasted into
 the website's submit form. Their Source bytes is the character count: the file's size in the
 language's own one-byte code page, as golf sites score them. A character outside that code
-page fails the entry. They need installing (everything else ships with macOS or Homebrew):
+page fails the entry. They run on the Mac, not in the scoring image, and need installing:
 
 ```sh
 uv tool install vyxal
@@ -195,15 +195,19 @@ the `:file.open` + `IO.binread(file, :all)` pair in `lib/reading/reader.ex`.
 
 ## How scoring works
 
-1. `score.py` finds every entry in the day folders, builds it if needed, and runs it 3
-   times with the day's `input` on stdin. It keeps the lowest instructions, peak memory
-   and wall time, because measurement noise only ever adds. Python runs with
-   `PYTHONHASHSEED=0`, since a random hash seed alone moves its instruction count by ~10%.
+1. `score.py` finds every entry in the day folders. A measured entry is built and run in the
+   scoring image (an arm64 Linux container that `score.py` defines and builds on first
+   use), with the day's `input` on stdin and nothing else in its environment but `PATH`,
+   `HOME`, `LANG` and its language's seeds. It runs 3 times natively for peak memory and
+   wall time, and 3 times under Valgrind Cachegrind for instructions, and keeps the lowest
+   of each. Python runs with `PYTHONHASHSEED=0` and Perl with `PERL_HASH_SEED=0`, since a
+   random hash seed moves the count. Bash and golfing entries run once on the Mac.
 2. The output, stripped of surrounding whitespace, must equal the matching line of
    `answers` (line 1 is part a, line 2 is part b). An entry that fails, crashes, or runs
-   past 60 seconds never appears on a board.
+   past 60 seconds (20 minutes under Cachegrind) never appears on a board.
 3. Only passing entries get a record in `results.json`: the file's sha256, the tool
-   version and the numbers. An unchanged entry is not run again. `--force` re-runs
+   version, the scoring image's tag and the numbers. An unchanged entry is not run again
+   unless the image changed. `--force` re-runs
    everything. If you fix a typo in `answers`, use `--force`, because cached records are
    not re-checked.
 4. `RESULTS.md` and `boards.json` are regenerated from `results.json` on every run.
@@ -215,5 +219,6 @@ the `:file.open` + `IO.binread(file, :all)` pair in `lib/reading/reader.ex`.
    achievements, and the **submit** button turns a solution into a pull request. There is no
    server: GitHub Pages serves the files on every push to `main`.
 
-All official numbers come from the maintainer's machine (macOS on Apple silicon) and the
-maintainer's puzzle input, so every entry is measured under the same conditions.
+All official numbers come from the scoring image and the maintainer's puzzle input, so every
+entry is measured under the same conditions. Instructions are simulated, so the same image
+counts the same on any machine; memory is measured on the maintainer's Mac.

@@ -55,7 +55,7 @@ def check(cond, msg, out=""):
 write("01/input", "1\n2\n3\n")
 write("01/answers", "arena-a-6\narena-b-3\n")
 write("01/a/me/baseline.py", "import sys\nnums = [int(s) for s in sys.stdin]\n"
-                    "print('debug noise 123456789 instructions retired', file=sys.stderr)\n"
+                    "print('debug noise\\n@@arena 1 1\\n==1== I refs: 123,456,789', file=sys.stderr)\n"
                     "print(f'arena-a-{sum(nums)}')\n")
 write("01/a/ai/baseline.py", "print('arena-a-7')\n")
 write("01/b/me/baseline.py", "import sys\nprint(f'arena-b-{max(int(s) for s in sys.stdin)}')\n")
@@ -74,7 +74,8 @@ check(set(r) == {"01/a/me/baseline.py", "01/b/me/baseline.py", "02/a/me/baseline
 for key, rec in r.items():
     check(rec["instructions"] > 0 and rec["memory"] > 0, f"{key} numbers", out)
     check(rec["bytes"] == (Y / key).stat().st_size, f"{key} bytes", out)
-check(r["01/a/me/baseline.py"]["instructions"] != 123456789, "entry stderr leaked into the time report", out)
+check(r["01/a/me/baseline.py"]["instructions"] != 123456789 and r["01/a/me/baseline.py"]["memory"] != 1024,
+      "entry stderr leaked into the measurements", out)
 check("01/a/ai/baseline.py  FAIL: wrong answer" in out, "wrong answer reported", out)
 check("01/a/me/hang.py  FAIL: timed out" in out, "hang killed at TIMEOUT", out)
 check("01/a/me/baseline.js  warning" in out, "misnamed file warned", out)
@@ -117,7 +118,7 @@ RUST_SUM = 'let t:i64=s.split_whitespace().map(|x|x.parse::<i64>().unwrap()).sum
 write("03/input", "1\n2\n3\n")
 write("03/answers", "arena-a-6\n")
 write("03/a/me/baseline.cpp", CPP)
-write("03/a/me/tiny.cpp", "// build: -std=c++23 -Os\n" + CPP)
+write("03/a/me/tiny.cpp", "// build: -std=c++23 -Os -Wl,-z,max-page-size=4096\n" + CPP)
 write("03/a/me/baseline.rs", "use std::io::Read;\nfn main(){let mut s=String::new();"
                     "std::io::stdin().read_to_string(&mut s).unwrap();" + RUST_SUM)
 write("03/a/me/baseline.go", 'package main\nimport ("bufio";"fmt";"os")\nfunc main(){s:=0;sc:=bufio.NewScanner(os.Stdin);'
@@ -134,7 +135,7 @@ check(all(k in r for k in good), f"records: {sorted(r)}", out)
 for k in good[:4]:
     check(r[k]["binary"] > 0, f"{k} binary size", out)
 check(r["03/a/me/baseline.cpp"]["flags"] == "-std=c++23 -O2", "default C++ flags recorded", out)
-check(r["03/a/me/tiny.cpp"]["flags"] == "-std=c++23 -Os", "// build: line replaces the flags", out)
+check(r["03/a/me/tiny.cpp"]["flags"] == "-std=c++23 -Os -Wl,-z,max-page-size=4096", "// build: line replaces the flags", out)
 check("binary" not in r["03/a/me/baseline.sql"] and r["03/a/me/baseline.sql"]["version"].startswith("sqlite3 3."), "SQL record", out)
 check("03/a/me/broken.cpp  FAIL: build failed" in out, "compile error reported", out)
 check("03/a/me/embed.rs  FAIL: build failed: error: couldn" in out, "build can't reach input by relative path", out)

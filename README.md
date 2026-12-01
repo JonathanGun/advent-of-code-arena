@@ -14,7 +14,8 @@ Scores Advent of Code solutions by CPU instructions, peak memory, source bytes a
 - Turns every puzzle part into five boards, each decided by one number where lower wins.
 - Lists solves in esoteric languages (Brainfuck, Brainloller, ChromaCode, Piet, 🅿🅸🅴🆃, Befunge, Aheui, Shakespeare) as solved. They have no board place.
 - Lets the file name pick the boards: `golf_bytes.py` enters Bytes only, `baseline.py` enters every board.
-- Measures every entry on one Mac with `/usr/bin/time -l`, three runs, lowest kept.
+- Builds and runs every measured entry in one pinned arm64 Linux image. Valgrind Cachegrind
+  counts the instructions and a native run gives peak memory, each the lowest of three runs.
 - Keeps any entry whose output doesn't match the accepted answer off every board.
 - Publishes a static site with:
   - a board per day and part
@@ -28,7 +29,9 @@ Scores Advent of Code solutions by CPU instructions, peak memory, source bytes a
 
 ## Quick start
 
-Requirements: macOS and Python 3. `score.py` is one file on the standard library, so there is nothing to install.
+Requirements: Python 3 and Docker (OrbStack or Docker Desktop on a Mac). `score.py` is one file on
+the standard library. Its first run builds the scoring image, which takes about 5 minutes. Bash and
+the golfing languages run on your machine instead, so they need macOS and their own tools.
 
 ```sh
 git clone https://github.com/JonathanGun/advent-of-code-arena && cd advent-of-code-arena
@@ -38,7 +41,7 @@ python3 score.py 2026/01/a/me/baseline.py
 ```
 
 ```
-01/a/me/baseline.py  ok  instructions 167,332,341 · memory 15,007,744 · bytes 228 · wall 0.04 s
+01/a/me/baseline.py  ok  instructions 46,133,464 · memory 9,375,744 · bytes 228 · wall 0.01 s
 ```
 
 `python3 score.py` with no arguments scores every day of the current year and rewrites
@@ -49,8 +52,8 @@ and open http://localhost:8000.
 
 | Board | Number | Who enters |
 |---|---|---|
-| Instructions | "instructions retired" from `/usr/bin/time -l` | every scored entry except Bash and the golfing languages |
-| Memory | "maximum resident set size" from the same run | same as Instructions |
+| Instructions | instructions executed, counted by Valgrind Cachegrind on a simulated arm64 CPU | every scored entry except Bash and the golfing languages |
+| Memory | peak resident set (`VmHWM`) of a native run in the same container | same as Instructions |
 | Bytes | the file's exact size | every scored entry |
 | Binary | the stripped binary's size | C, C++, Rust, Go, Assembly |
 | All-rounder | ∛(instructions/best × memory/best × bytes/best)<br>1.00× is the best of the part on all three | every entry with all three numbers |
@@ -97,15 +100,16 @@ GitHub Pages serves the repository as it is on every push to `main`.
 
 ## Limitations
 
-- Every number comes from the maintainer's Mac (Apple silicon) and puzzle input. Your
-  machine gives different numbers.
-- A native compiled entry can't go below process startup: about 12 million instructions and
-  1.4 MB, because every program links libSystem and dyld then sets up its ~550 dependent
-  libraries. A static x86_64 binary run by Rosetta 2 skips dyld and starts in about 3 million
-  and 0.3 MB. Runs vary by about ±1 million instructions, so near a floor the top ranks can
-  swap on a rerun.
+- Every number comes from one Docker image and the maintainer's puzzle input. `score.py`
+  defines the image, so anyone can rebuild the same machine, but your input gives different
+  numbers.
+- Instructions are counted on Valgrind's simulated CPU, from the first instruction after
+  `exec` to exit. The dynamic loader and runtime startup count; kernel work doesn't. The
+  count says nothing about cache misses or how long each instruction takes. It repeats
+  exactly for most entries, and Go's runtime threads move it by a few percent.
+- Memory is measured, not simulated, so it can move by a page or two between runs.
 - An interpreted language counts its interpreter's startup. An empty Python script already
-  retires about 145 million instructions.
+  executes about 34 million instructions, and an empty C program about 93,000.
 - Inputs and answers are never committed, because Advent of Code asks players not to share
   them. AI entries come only after the maintainer's own solve of that part.
 

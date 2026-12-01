@@ -28,9 +28,9 @@ December means a new year folder and nothing else.
 
 | Metric | How it is measured | Better | Applies to |
 |---|---|---|---|
-| Instructions | `/usr/bin/time -l` → "instructions retired" | lower | every scored-track entry |
-| Peak memory | `/usr/bin/time -l` → "maximum resident set size" | lower | same as above |
-| Wall time | `/usr/bin/time -l` → "real" | in RESULTS.md only: not on the site, not ranked (too noisy) | same as above |
+| Instructions | Valgrind Cachegrind's `I refs` (instructions executed on a simulated arm64 CPU) | lower | every scored-track entry |
+| Peak memory | `VmHWM` of a native run, read at exit by the image's `peak` launcher | lower | same as above |
+| Wall time | the same native run, timed by `peak` | in RESULTS.md only: not on the site, not ranked (too noisy) | same as above |
 | Source bytes | exact file size, no trimming | lower | text entries |
 | Binary size | size of the binary from the entry's build, after a final `strip` | lower | compiled languages (C, C++, Rust, Go, Assembly) |
 
@@ -39,6 +39,31 @@ program varies by a few million instructions run to run, the first run after a b
 higher, and Python's random hash seed alone moved a 6.6-billion-instruction run by 11%
 (0.6% with the seed fixed). So `score.py` fixes `PYTHONHASHSEED=0`, runs each entry
 3 times and keeps the lowest instructions, memory and wall time, since noise only adds.
+
+Changed 2026-12-02 at Jonathan's request, after the research in
+[measurement-research.md](measurement-research.md): macOS's counter includes kernel
+instructions, grows with run time and with the size of the environment, and charged every
+native program ~12M instructions of dyld startup. No hypervisor on Apple silicon exposes the
+CPU's counters, so Docker can't run `perf` either. Measured entries now build and run in one
+pinned `linux/arm64` image defined in `score.py` (base image by digest, apt from the Debian
+snapshot that image came from, Valgrind 3.28.0 by checksum):
+
+- Instructions are Cachegrind's count on a simulated CPU: the same on every run and every
+  machine for single-threaded code, with the loader counted and the kernel not. An empty C
+  program is ~93K, an empty Python ~34M.
+- Valgrind carries a two-line patch: Go on arm64 writes a new stack frame before it moves the
+  stack pointer (`runtime.getproccount`'s frame is 8 KB), and stock Valgrind grows the stack
+  only for faults at or above it, so every Go program crashed. A crashed run still prints a
+  count, so `score.py` trusts a count only with exit code 0 and the right answer.
+- Memory can't be simulated, so it stays a native run. Linux carries `ru_maxrss` across
+  `exec`, so `wait4` would report the launcher's own peak; `peak` reads the child's `VmHWM`
+  through ptrace as it exits instead. A static no-libc program reads 8 KiB.
+- Every run gets the same environment (`PATH`, `HOME`, `LANG` and the language's seeds), no
+  network, and stdin as an unlinked regular file.
+- Each record stores the image tag (a hash of the Dockerfile text), so changing the image
+  re-measures everything instead of mixing two machines on one board.
+- The x86_64 entries that skipped dyld under Rosetta were removed: their trick doesn't exist
+  on Linux, and x86 instruction counts would need their own image and board.
 
 Free-track entries are not measured: instructions and memory would measure the
 interpreter, not the entry. AI attempts was dropped as a metric on 2026-12-01.
@@ -49,8 +74,6 @@ interpreter, not the entry. AI attempts was dropped as a metric on 2026-12-01.
   pull request (added 2026-12-01): the maintainer reviews the code, scores it on his own
   machine and input, and commits the results. Each entry is credited by GitHub username
   in the author column.
-- Linux support. The runner parses macOS `/usr/bin/time -l` output.
-  Ceiling: on Linux, swap in `perf stat -e instructions` and `/usr/bin/time -v`.
 - Fetching inputs automatically. Paste them in by hand.
 - Migrating past years from Competitive-Programming-Archive.
 - A web framework or build step for the site. Changed 2026-12-01 at Jonathan's request:
@@ -76,11 +99,8 @@ interpreter, not the entry. AI attempts was dropped as a metric on 2026-12-01.
 
 ## Constraints
 
-- macOS on Apple silicon. `/usr/bin/time -l` reports instructions retired and max RSS
-  (verified on day 1: 279,896,127 instructions, 18.9 MB RSS for a trivial Python script,
-  almost all of it interpreter startup; this is why per-language boards matter).
-- Installed today: python3, Homebrew GCC (the CP archive Makefile needs it), rustc, go,
-  hyperfine, and sqlite3 (bundled with macOS). Not installed: any Brainfuck or Piet interpreter.
+- A Mac on Apple silicon running OrbStack. Measured entries run in the `linux/arm64` scoring
+  image; Bash, the golfing languages and Shakespeare run on the Mac, unmeasured.
 - Day count per year is not fixed (2025 had 12). The runner reads whatever day folders exist.
 
 ## Approaches considered
@@ -157,7 +177,7 @@ advent-of-code-arena/
   The interpreter lives in `score.py`.
 - Piet: any codel size. The interpreter works it out from the image.
 - SQL is the wrong-tool language (added 2026-12-01): plain-text `.sql` run by the
-  `sqlite3` CLI that ships with macOS, so nothing to install. The entry reads the input
+  `sqlite3` CLI, so nothing to install. The entry reads the input
   with `readfile('/dev/stdin')`. Integers are 64-bit, and recursive CTEs make it a full
   language. It runs natively, so it is measured like Python and sits on the scored
   boards. Picked over jq, whose math is in doubles and can silently round answers past
@@ -168,10 +188,10 @@ advent-of-code-arena/
 - Authors on the site (changed 2026-12-01 at Jonathan's request): `me` and `ai` both show as
   joegun and link to github.com/JonathanGun; AI entries keep a small `ai` mark. File names
   keep `me` and `ai`, and `joegun` is reserved for contributors.
-- Bash and Perl (added 2026-12-01 for the Bytes board): `/bin/bash` and `/usr/bin/perl`
-  ship with macOS. Bash enters Bytes only, because `/usr/bin/time -l` doesn't count the
-  instructions of a pipeline's other processes (measured: 51M counted for a pipeline
-  whose Python stage alone retires 1.7B).
+- Bash and Perl (added 2026-12-01 for the Bytes board). Bash enters Bytes only, because
+  a pipeline's work happens in other processes (measured on macOS: 51M counted for a
+  pipeline whose Python stage alone retires 1.7B). It still runs on the Mac's `/bin/bash`
+  with the Mac's command-line tools. Perl runs in the scoring image.
 - Esoteric (renamed from "free track" 2026-12-01 at Jonathan's request; the code keeps the
   `free` key). Added the same day, also at his request: Befunge-93 (interpreted in
   `score.py`, unbounded cells, `p`/`g` anywhere), 🅿🅸🅴🆃 (Piet in emoji, so a program can be

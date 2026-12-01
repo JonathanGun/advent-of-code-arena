@@ -4,10 +4,14 @@
     python3 score.py [year] [day] [--force]   score a year (default: this year), or one day
     python3 score.py <entry path>             re-measure one entry, e.g. 2026/01/a/me/baseline.py
 
-Python stdlib only. macOS only: the numbers come from `/usr/bin/time -l`.
+Python stdlib only. Needs Docker (OrbStack or Docker Desktop): every measured entry builds and runs
+in one pinned arm64 Linux image (DOCKERFILE below), built on first use. Instructions are Valgrind
+Cachegrind's count on a simulated CPU, the same on every run and every machine; memory is the peak
+resident set of a native run in the same container. Bytes-only and esoteric entries run on this
+machine, unmeasured.
 """
+import atexit
 import datetime
-import glob
 import hashlib
 import json
 import math
@@ -26,18 +30,91 @@ import zlib
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-TIMEOUT = 60  # seconds per entry
+TIMEOUT = 60  # seconds per native run
+CG_TIMEOUT = 20 * TIMEOUT  # Cachegrind runs 20-60x slower than native
 BUILD_TIMEOUT = 300  # compile time is never measured, only bounded
-# Instruction counts wobble a few percent run to run (startup, page faults), and noise only
-# ever adds. ponytail: min of 3 runs; raise RUNS if close ranks flip between re-measures.
+# Cachegrind's count repeats exactly for most entries. Threads (Go's runtime) and unseeded hashing
+# (Rust's HashMap) still move it a little, and peak memory moves by a page or two, so each is the
+# minimum of RUNS runs.
 RUNS = 3
 OWNER = "JonathanGun"  # the GitHub user behind the `me` and `ai` authors
 OWNER_NAME = "joegun"  # how the boards name him
 REPO_URL = f"https://github.com/{OWNER}/advent-of-code-arena"  # entry names link to their source here
 ENTRY = re.compile(r"^([ab])/([A-Za-z0-9-]+)/([^/.]+)\.([^/]+)$")  # inside a day folder: <part>/<author>/<name>.<ext>, ext may be chroma.png
 BUILD_LINE = re.compile(r"^\s*//\s*build:(.*)$")  # first line of a compiled entry
-# Highest Homebrew g++-NN, so next December's GCC bump needs no edit here.
-GXX = max(glob.glob("/opt/homebrew/bin/g++-[0-9]*"), key=lambda p: int(p.rsplit("-", 1)[1]), default="g++")
+PLATFORM = "linux/arm64"  # passed every time: a DOCKER_DEFAULT_PLATFORM in the shell must not pick amd64
+# The scoring machine. Its tag is a hash of this text, and every record keeps the tag it was measured
+# with, so editing anything here re-measures every entry instead of mixing two machines on one board.
+DOCKERFILE = r"""FROM debian:trixie-slim@sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0 AS base
+# apt reads the Debian snapshot this base image was built from, so a rebuild installs the same versions.
+RUN sed -i -e '/^URIs: http:\/\/deb\.debian\.org/d' -e 's|^# http://snapshot|URIs: http://snapshot|' /etc/apt/sources.list.d/debian.sources \
+ && echo 'Acquire::Check-Valid-Until "false";' > /etc/apt/apt.conf.d/snapshot
+
+FROM base AS valgrind
+RUN apt-get update && apt-get install -y --no-install-recommends gcc libc6-dev make bzip2
+ADD --checksum=sha256:9f7a18d128f05d3a80fea53e6953f34aad7200a425ceaee46099a8a798a7dd9c https://sourceware.org/pub/valgrind/valgrind-3.28.0.tar.bz2 /tmp/
+# Go on arm64 stores into a new stack frame before it moves SP (runtime.getproccount's frame is 8 KB),
+# and Valgrind grows the main stack only for faults at or above SP. Grow it for faults up to 64 KB below.
+RUN cd /tmp && tar xjf valgrind-3.28.0.tar.bz2 && cd valgrind-3.28.0 \
+ && sed -i '/^static Bool extend_stack_if_appropriate/,/^}/{s/&& fault >= fault_mask(esp - VG_STACK_REDZONE_SZB)) {/\&\& fault + 65536 >= fault_mask(esp - VG_STACK_REDZONE_SZB)) {/;s/Addr base = VG_PGROUNDDN(esp - VG_STACK_REDZONE_SZB);/Addr base = VG_PGROUNDDN(fault < esp - VG_STACK_REDZONE_SZB ? fault : esp - VG_STACK_REDZONE_SZB);/;}' coregrind/m_signals.c \
+ && grep -q 'fault + 65536' coregrind/m_signals.c && ./configure --prefix=/opt/valgrind && make -j8 && make install
+
+FROM base
+RUN apt-get update && apt-get install -y --no-install-recommends gcc g++ libc6-dev binutils rustc golang-go python3 sqlite3 perl \
+ && rm -rf /var/lib/apt/lists/*
+COPY --from=valgrind /opt/valgrind /opt/valgrind
+COPY <<'EOF' /usr/local/src/peak.c
+// Runs argv[1..] and prints "@@arena <peak RSS in KiB> <wall ns>" on stderr after it exits. The peak is
+// the child's VmHWM read at its exit through ptrace, so it covers only the program's own address
+// space after exec: Linux carries ru_maxrss across exec, so wait4 would report this launcher's.
+#include <signal.h>
+#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <sys/ptrace.h>
+#include <sys/wait.h>
+#include <time.h>
+#include <unistd.h>
+
+static long hwm(pid_t pid) {
+    char path[64], line[256];
+    long kb = -1;
+    snprintf(path, sizeof path, "/proc/%d/status", pid);
+    FILE *f = fopen(path, "r");
+    while (f && fgets(line, sizeof line, f))
+        if (!strncmp(line, "VmHWM:", 6)) kb = atol(line + 6);
+    if (f) fclose(f);
+    return kb;
+}
+
+int main(int argc, char **argv) {
+    struct timespec t0, t1;
+    clock_gettime(CLOCK_MONOTONIC, &t0);
+    pid_t pid = fork();
+    if (!pid) {
+        ptrace(PTRACE_TRACEME, 0, 0, 0);
+        execvp(argv[1], argv + 1);
+        _exit(127);
+    }
+    int st;
+    long kb = -1;
+    waitpid(pid, &st, 0);  // stopped at the exec
+    ptrace(PTRACE_SETOPTIONS, pid, 0, PTRACE_O_TRACEEXIT | PTRACE_O_EXITKILL);
+    for (; WIFSTOPPED(st); waitpid(pid, &st, 0)) {
+        if (st >> 8 == (SIGTRAP | PTRACE_EVENT_EXIT << 8)) kb = hwm(pid);
+        ptrace(PTRACE_CONT, pid, 0, WSTOPSIG(st) == SIGTRAP ? 0 : WSTOPSIG(st));
+    }
+    clock_gettime(CLOCK_MONOTONIC, &t1);
+    fprintf(stderr, "\n@@arena %ld %lld\n", kb, (t1.tv_sec - t0.tv_sec) * 1000000000LL + t1.tv_nsec - t0.tv_nsec);
+    return WIFEXITED(st) ? WEXITSTATUS(st) : 128 + WTERMSIG(st);
+}
+EOF
+RUN gcc -O2 -o /usr/local/bin/peak /usr/local/src/peak.c && ln -s /opt/valgrind/bin/valgrind /usr/local/bin/valgrind
+"""
+IMAGE = "aoc-arena:" + hashlib.sha256(DOCKERFILE.encode()).hexdigest()[:12]
+# The whole environment of a measured run, so counts don't depend on the shell that started score.py.
+BOX_ENV = {"PATH": "/usr/local/bin:/usr/bin:/bin", "HOME": "/tmp", "LANG": "C.UTF-8"}
+BUILD_ENV = {"GOCACHE": "/tmp/go-cache", "GOTOOLCHAIN": "local"}  # go build needs a cache and must not download
 
 # The golfing languages' one-byte code pages: Source bytes counts their characters.
 VYXAL_CP = (
@@ -57,28 +134,30 @@ OSABIE_CP = (
     'ÀÁÂÃÄÅÆÇÈÉÊËÌÍÎÏÐÑÒÓÔÕÖ×ØÙÚÛÜÝÞßàáâãäåæçèéêëìíîïðñòóôõö÷øùúûüýþÿ')
 
 LANGS = {
-    # A random hash seed alone moves a Python run's instruction count by ~10%.
+    # Measured languages build and run in the container. A random hash seed alone moves a Python
+    # run's instruction count by ~10%, and Perl's by ~0.4%.
     "py": {"name": "Python", "run": ["python3", "{src}"], "version": ["python3", "--version"],
            "env": {"PYTHONHASHSEED": "0"}},
-    "cpp": {"name": "C++", "build": [GXX, "{flags}", "{src}", "-o", "{bin}"], "flags": "-std=c++23 -O2",
-            "run": ["{bin}"], "version": [GXX, "--version"]},
-    "c": {"name": "C", "build": ["/usr/bin/cc", "{flags}", "{src}", "-o", "{bin}"], "flags": "-O2",
-          "run": ["{bin}"], "version": ["/usr/bin/cc", "--version"]},
-    "s": {"name": "Assembly", "build": ["/usr/bin/cc", "{flags}", "{src}", "-o", "{bin}"], "flags": "-nostdlib -lSystem",
-          "run": ["{bin}"], "version": ["/usr/bin/cc", "--version"]},  # arm64, via clang's assembler
+    "cpp": {"name": "C++", "build": ["g++", "{flags}", "{src}", "-o", "{bin}"], "flags": "-std=c++23 -O2",
+            "run": ["{bin}"], "version": ["g++", "--version"]},
+    "c": {"name": "C", "build": ["gcc", "{flags}", "{src}", "-o", "{bin}"], "flags": "-O2",
+          "run": ["{bin}"], "version": ["gcc", "--version"]},
+    # arm64 Linux assembly through GNU as: by default a static binary with no libc, entered at _start.
+    "s": {"name": "Assembly", "build": ["gcc", "{flags}", "{src}", "-o", "{bin}"], "flags": "-static -nostdlib",
+          "run": ["{bin}"], "version": ["as", "--version"], "vfmt": lambda s: "GNU as " + s.split()[-1]},
     "rs": {"name": "Rust", "build": ["rustc", "--crate-name", "entry", "{flags}", "{src}", "-o", "{bin}"],
            "flags": "--edition 2024 -C opt-level=3", "run": ["{bin}"], "version": ["rustc", "--version"]},
     "go": {"name": "Go", "build": ["go", "build", "{flags}", "-o", "{bin}", "{src}"],
            "flags": '-trimpath "-ldflags=-s -w"', "run": ["{bin}"], "version": ["go", "version"]},
     "sql": {"name": "SQL", "run": ["sqlite3", "-init", "/dev/null", ":memory:", ".read '{src}'"],
             "version": ["sqlite3", "--version"], "vfmt": lambda s: "sqlite3 " + s.split()[0]},
-    # Bash scripts may call the macOS command-line tools (sort, uniq, dc, ...). Bytes only: time -l
-    # doesn't count the instructions of a pipeline's other processes.
+    # Bash scripts run on this Mac and may call its command-line tools (sort, uniq, dc, ...). Bytes
+    # only: a pipeline's work is spread over other processes.
     "sh": {"name": "Bash", "boards": ["bytes"], "run": ["/bin/bash", "{src}"], "version": ["/bin/bash", "--version"],
            "vfmt": lambda s: "bash " + s.split()[3].split("(")[0]},
-    "pl": {"name": "Perl", "run": ["/usr/bin/perl", "{src}"], "version": ["/usr/bin/perl", "-e", "print $^V"],
-           "vfmt": lambda s: "perl " + s.lstrip("v")},
-    # Golfing languages, Bytes only. Files are UTF-8, and Source bytes counts one byte per character:
+    "pl": {"name": "Perl", "run": ["perl", "{src}"], "version": ["perl", "-e", "print $^V"],
+           "vfmt": lambda s: "perl " + s.lstrip("v"), "env": {"PERL_HASH_SEED": "0", "PERL_PERTURB_KEYS": "0"}},
+    # Golfing languages, Bytes only, run on this Mac. Files are UTF-8, and Source bytes counts one byte per character:
     # the size in the language's own code page, as golf sites score them.
     # Installed with `uv tool install vyxal`, `uv tool install git+https://github.com/DennisMitchell/jellylanguage.git`
     # and 05AB1E built from source into ~/.local/share/05AB1E (see the README).
@@ -514,6 +593,51 @@ def expand(argv, **subs):
     return out
 
 
+def measured(ext):
+    """Whether the language is measured, and so builds and runs in the container."""
+    return "instructions" in lang_boards(ext)
+
+
+_box = None
+
+
+def box():
+    """This run's container: the pinned image, started on first use with build/ mounted at /w and no
+    network, removed when score.py exits. The input never enters it except as an entry's stdin."""
+    global _box
+    if _box:
+        return _box
+    if not shutil.which("docker"):
+        sys.exit("score.py needs Docker (OrbStack or Docker Desktop) to build and measure entries")
+    if subprocess.run(["docker", "image", "inspect", IMAGE], capture_output=True).returncode:
+        print(f"building {IMAGE}, the scoring image (once, about 5 minutes)")
+        subprocess.run(["docker", "build", "--platform", PLATFORM, "-t", IMAGE, "-"], input=DOCKERFILE.encode(), check=True)
+    (ROOT / "build").mkdir(exist_ok=True)
+    _box = subprocess.run(["docker", "run", "-d", "--rm", "--platform", PLATFORM, "--network", "none",
+                           "-v", f"{ROOT / 'build'}:/w", IMAGE, "sleep", "infinity"],
+                          capture_output=True, text=True, check=True).stdout.strip()
+    atexit.register(subprocess.run, ["docker", "rm", "-f", _box], capture_output=True)
+    return _box
+
+
+def in_box(cmd, work, stdin_path=None, env=None, timeout=TIMEOUT):
+    """Run cmd in the container, in work's place under /w, with only BOX_ENV and env set."""
+    cwd = "/w/" + work.relative_to(ROOT / "build").as_posix()
+    envs = [f"{k}={v}" for k, v in {**BOX_ENV, **(env or {})}.items()]
+    if stdin_path:  # stdin as a regular file, as on the Mac (SQLite's readfile needs to seek), but with no path
+        cmd = ["sh", "-c", 'f=$(mktemp) && cat >"$f" && exec <"$f" && rm "$f" && exec "$@"', "sh", *cmd]
+    with open(stdin_path or os.devnull, "rb") as fin:
+        try:
+            p = subprocess.run(["docker", "exec", "-i", "-w", cwd, box(), "env", "-i", *envs,
+                                "timeout", "-s", "KILL", str(timeout), *cmd],
+                               stdin=fin, capture_output=True, timeout=timeout + 60)
+        except subprocess.TimeoutExpired:
+            p = None
+    if not p or p.returncode == 137:  # SIGKILL: the timeout, or out of memory
+        raise EntryError(f"timed out after {timeout} s")
+    return p
+
+
 _versions = {}
 
 
@@ -521,60 +645,73 @@ def version(ext):
     if isinstance(LANGS[ext]["version"], str):
         return LANGS[ext]["version"]
     if ext not in _versions:
-        p = subprocess.run(LANGS[ext]["version"], capture_output=True, text=True, env=tool_env())
-        line = (p.stdout or p.stderr).splitlines()[0].strip()
+        cmd = LANGS[ext]["version"]
+        p = in_box(cmd, ROOT / "build") if measured(ext) else subprocess.run(cmd, capture_output=True)
+        line = (p.stdout or p.stderr).decode(errors="replace").splitlines()[0].strip()
         _versions[ext] = LANGS[ext].get("vfmt", str)(line)
     return _versions[ext]
 
 
-def tool_env():
-    # A stale GOROOT (e.g. from gvm) makes `go` call another version's compiler. A go
-    # binary knows its own root, so drop the variable.
-    return {k: v for k, v in os.environ.items() if k != "GOROOT"}
-
-
 def build(src, ext, work):
-    """Compile the copy at work/src.name. Returns (binary path, flags used)."""
+    """Compile the copy at work/src.name in the container. Returns (binary path, flags used)."""
     lang = LANGS[ext]
     m = BUILD_LINE.match(src.read_text().split("\n", 1)[0])
     flags = m[1].strip() if m else lang["flags"]
     binary = work / (src.name + ".bin")
     binary.unlink(missing_ok=True)
     try:
-        p = subprocess.run(expand(lang["build"], flags=flags, src=src.name, bin=binary.name), cwd=work,
-                           capture_output=True, text=True, timeout=BUILD_TIMEOUT, env=tool_env())
-    except subprocess.TimeoutExpired:
+        p = in_box(expand(lang["build"], flags=flags, src=src.name, bin=binary.name), work, env=BUILD_ENV,
+                   timeout=BUILD_TIMEOUT)
+    except EntryError:
         raise EntryError(f"build timed out after {BUILD_TIMEOUT} s")
     if p.returncode or not binary.exists():
-        lines = [s for s in (p.stderr + p.stdout).splitlines() if s.strip()]
+        lines = [s for s in (p.stderr + p.stdout).decode(errors="replace").splitlines() if s.strip()]
         raise EntryError("build failed" + (f": {lines[0][:120]}" if lines else ""))
-    subprocess.run(["strip", binary], check=True, capture_output=True)
+    in_box(["strip", binary.name], work)
     return binary, flags
 
 
-def measure(cmd, stdin_path, cwd, env=None):
-    """Run cmd under /usr/bin/time -l with the input on stdin. Returns stdout and the numbers."""
-    with tempfile.TemporaryDirectory() as tmp, open(stdin_path, "rb") as fin:
-        report = Path(tmp) / "time"
-        # The report goes to its own file so an entry's stderr can't corrupt it.
-        p = subprocess.Popen(["/usr/bin/time", "-l", "-o", report, *cmd], stdin=fin,
-                             stdout=subprocess.PIPE, stderr=subprocess.PIPE, cwd=cwd,
+def failed(p, err):
+    tail = err.decode(errors="replace").strip().splitlines()[-1:]
+    return EntryError(f"exit code {p.returncode}" + (f": {tail[0]}" if tail else ""))
+
+
+def run_native(cmd, stdin_path, work, env):
+    """One native run under the container's `peak` launcher: stdout, peak memory in bytes, wall time."""
+    p = in_box(["peak", *cmd], work, stdin_path, env)
+    err, _, report = p.stderr.rpartition(b"\n@@arena ")  # peak writes after the entry has exited
+    if p.returncode:
+        raise failed(p, err)
+    kb, ns = map(int, report.split())
+    return p.stdout.decode(errors="replace"), {"memory": kb * 1024, "wall": ns / 1e9}
+
+
+def run_cachegrind(cmd, stdin_path, work, env):
+    """One run on Cachegrind's simulated CPU: stdout and the instructions executed, from the first
+    instruction after exec (loader and runtime startup included) to exit, kernel work excluded."""
+    # Valgrind's report goes to stderr on fd 3; the entry's own stderr is dropped.
+    p = in_box(["sh", "-c", 'exec valgrind --tool=cachegrind --cache-sim=no --cachegrind-out-file=/dev/null'
+                ' --log-fd=3 "$@" 3>&2 2>/dev/null', "sh", *cmd], work, stdin_path, env, CG_TIMEOUT)
+    m = re.search(rb"I refs:\s+([\d,]+)", p.stderr)
+    if p.returncode or not m:  # a crashed run still prints a count: never trust one
+        raise failed(p, p.stderr)
+    return p.stdout.decode(errors="replace"), {"instructions": int(m[1].replace(b",", b""))}
+
+
+def run_host(cmd, stdin_path, cwd, env=None):
+    """Run an unmeasured entry on this machine. Returns its stdout."""
+    with open(stdin_path, "rb") as fin:
+        p = subprocess.Popen(cmd, stdin=fin, stdout=subprocess.PIPE, stderr=subprocess.PIPE, cwd=cwd,
                              env={**os.environ, **(env or {})}, start_new_session=True)
         try:
             out, err = p.communicate(timeout=TIMEOUT)
         except subprocess.TimeoutExpired:
-            os.killpg(p.pid, signal.SIGKILL)  # kill time *and* the entry under it
+            os.killpg(p.pid, signal.SIGKILL)
             p.communicate()
             raise EntryError(f"timed out after {TIMEOUT} s")
-        if p.returncode:
-            tail = err.decode(errors="replace").strip().splitlines()[-1:]
-            raise EntryError(f"exit code {p.returncode}" + (f": {tail[0]}" if tail else ""))
-        text = report.read_text()
-    return out.decode(errors="replace"), {
-        "instructions": int(re.search(r"(\d+)\s+instructions retired", text)[1]),
-        "memory": int(re.search(r"(\d+)\s+maximum resident set size", text)[1]),
-        "wall": float(re.search(r"([\d.]+) real", text)[1]),
-    }
+    if p.returncode:
+        raise failed(p, err)
+    return out.decode(errors="replace")
 
 
 def source_bytes(src, ext):
@@ -589,20 +726,22 @@ def source_bytes(src, ext):
 
 def run_entry(src, ext, stdin_path, work):
     """Copy the entry into work/ and run it from there, so `input` isn't reachable by a relative path."""
-    if "interp" in LANGS[ext]:  # esoteric: our own interpreter, nothing measured
-        return LANGS[ext]["interp"](src, stdin_path.read_bytes()).decode(errors="replace"), {}
+    lang = LANGS[ext]
+    if "interp" in lang:  # esoteric: our own interpreter, nothing measured
+        return lang["interp"](src, stdin_path.read_bytes()).decode(errors="replace"), {}
     work.mkdir(parents=True, exist_ok=True)
     copy = work / src.name
     shutil.copyfile(src, copy)
-    binary, flags = build(copy, ext, work) if "build" in LANGS[ext] else (None, None)
-    cmd = expand(LANGS[ext]["run"], src=copy.name, bin=binary)
-    if LANGS[ext].get("free"):  # esoteric on an outside interpreter: run once, nothing measured
-        return measure(cmd, stdin_path, work, LANGS[ext].get("env"))[0], {}
-    runs = [measure(cmd, stdin_path, work, LANGS[ext].get("env")) for _ in range(RUNS)]
+    if not measured(ext):  # Bytes-only or esoteric: once, on this machine
+        out = run_host(expand(lang["run"], src=copy.name), stdin_path, work, lang.get("env"))
+        return out, ({} if lang.get("free") else {"bytes": source_bytes(src, ext)})
+    binary, flags = build(copy, ext, work) if "build" in lang else (None, None)
+    cmd = expand(lang["run"], src=copy.name, bin=binary and "./" + binary.name)
+    runs = [f(cmd, stdin_path, work, lang.get("env")) for f in (run_native, run_cachegrind) for _ in range(RUNS)]
     if len({out for out, _ in runs}) > 1:
         raise EntryError("output differs between runs")
     out = runs[0][0]
-    rec = {k: min(r[k] for _, r in runs) for k in ("instructions", "memory", "wall")}
+    rec = {k: min(r[k] for _, r in runs if k in r) for k in ("instructions", "memory", "wall")}
     rec["bytes"] = source_bytes(src, ext)
     if binary:
         rec["binary"] = binary.stat().st_size
@@ -644,7 +783,7 @@ def score_day(year_dir, day, results, force=False, only=None):
             continue
         sha = hashlib.sha256(src.read_bytes()).hexdigest()
         old = results.get(key)
-        if old and old["sha256"] == sha and not force:
+        if old and old["sha256"] == sha and old.get("image") == (IMAGE if measured(m[4]) else None) and not force:
             print(f"{key}  cached")
             continue
         results.pop(key, None)  # a changed entry keeps no record unless it passes again
@@ -662,7 +801,7 @@ def score_day(year_dir, day, results, force=False, only=None):
             print(f"{key}  FAIL: {e}")
             ok = False
             continue
-        results[key] = {"sha256": sha, "version": version(m[4]), **rec}
+        results[key] = {"sha256": sha, "version": version(m[4]), **({"image": IMAGE} if measured(m[4]) else {}), **rec}
         print(f"{key}  ok  {summary(rec)}")
     if not only:
         for key in [k for k in results if k.startswith(day + "/") and k not in seen]:
@@ -961,8 +1100,9 @@ def render(year_dir, results):
     lines = [f"# Advent of Code {year_dir.name}", "",
              "Generated by `score.py` from `results.json`, so don't edit it by hand. Lower wins on every",
              "board. `#` ranks across all languages, `in lang` within the entry's language. Wall time",
-             "is shown but never ranked. Every number comes from the maintainer's machine (macOS on",
-             "Apple silicon) through `/usr/bin/time -l`, on the maintainer's puzzle input.", ""]
+             "is shown but never ranked. Instructions are Valgrind Cachegrind's count and memory is the",
+             f"peak resident set of a native run, both in the `{IMAGE}` arm64 Linux image that `score.py`",
+             "defines, on the maintainer's puzzle input.", ""]
     groups = group(results)
     if not groups:
         lines += ["No solved entries yet.", ""]

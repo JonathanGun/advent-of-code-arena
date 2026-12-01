@@ -34,7 +34,8 @@ instead. The site is static, so it can't run your code: test it on your own inpu
    python3 score.py 2026/01/a/octocat/baseline.py
    ```
 
-   `score.py` needs macOS. On other systems, check the answer by hand, e.g.
+   `score.py` needs Docker. It measures in an arm64 Linux image, which an x86 machine runs
+   slowly under emulation. Without Docker, check the answer by hand, e.g.
    `python3 2026/01/a/octocat/baseline.py < 2026/01/input`.
 5. Open a pull request that adds only your entry files. Do not commit `input`, `answers`,
    `results.json`, `RESULTS.md` or `boards.json`.
