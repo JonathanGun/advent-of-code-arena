@@ -2,7 +2,7 @@
 """advent-of-code-arena runner.
 
     python3 score.py [year] [day] [--force]   score a year (default: this year), or one day
-    python3 score.py <entry path>             re-measure one entry, e.g. 2026/01/a.me.py
+    python3 score.py <entry path>             re-measure one entry, e.g. 2026/01/a/me/baseline.py
 
 Python stdlib only. macOS only: the numbers come from `/usr/bin/time -l`.
 """
@@ -33,7 +33,7 @@ RUNS = 3
 OWNER = "JonathanGun"  # the GitHub user behind the `me` and `ai` authors
 OWNER_NAME = "joegun"  # how the boards name him
 REPO_URL = f"https://github.com/{OWNER}/advent-of-code-arena"  # entry names link to their source here
-ENTRY = re.compile(r"^([ab])\.([A-Za-z0-9-]+)(?:\.(.+))?\.([^.]+)$")
+ENTRY = re.compile(r"^([ab])/([A-Za-z0-9-]+)/([^/]+)\.([^./]+)$")  # inside a day folder: <part>/<author>/<name>.<ext>
 BUILD_LINE = re.compile(r"^\s*//\s*build:(.*)$")  # first line of a compiled entry
 # Highest Homebrew g++-NN, so next December's GCC bump needs no edit here.
 GXX = max(glob.glob("/opt/homebrew/bin/g++-[0-9]*"), key=lambda p: int(p.rsplit("-", 1)[1]), default="g++")
@@ -70,12 +70,17 @@ METRICS = [
     ("bytes", "Source bytes", []),
     ("binary", "Binary size (bytes)", ["flags", "version"]),
 ]
-BOARDS = [m for m, _, _ in METRICS]  # also the tag words that pick boards: a.me.golf_bytes.py
+BOARDS = [m for m, _, _ in METRICS]  # also the name words that pick boards: a/me/golf_bytes.py
 
 
-def tag_words(name):
-    """`a.ai.tiny_instructions_binary.cpp` -> ["tiny", "instructions", "binary"]"""
-    return [w for w in re.split(r"[._]", ENTRY.match(name.split("/")[-1])[3] or "") if w]
+def entry_parts(key):
+    """`01/a/ai/golf_bytes.py` (or without the day) -> ("a", "ai", "golf_bytes", "py")"""
+    return ENTRY.match("/".join(key.split("/")[-3:])).groups()
+
+
+def tag_words(key):
+    """`a/ai/tiny_instructions_binary.cpp` -> ["tiny", "instructions", "binary"]"""
+    return [w for w in re.split(r"[._]", entry_parts(key)[2]) if w]
 
 
 def lang_boards(ext):
@@ -85,13 +90,12 @@ def lang_boards(ext):
 
 
 def boards_of(name):
-    """The boards an entry enters: those its tag names, or every board if it names none (a baseline)."""
-    ext = ENTRY.match(name.split("/")[-1])[4]
-    return ({w for w in tag_words(name) if w in BOARDS} or set(BOARDS)) & set(lang_boards(ext))
+    """The boards an entry enters: those its name lists, or every board if it lists none (a baseline)."""
+    return ({w for w in tag_words(name) if w in BOARDS} or set(BOARDS)) & set(lang_boards(entry_parts(name)[3]))
 
 
 def label_of(name):
-    """The entry's name on the site: its tag without the board words."""
+    """The entry's name on the site: its file name without the board words."""
     return " ".join(w for w in tag_words(name) if w not in BOARDS) or "baseline"
 
 
@@ -456,13 +460,14 @@ def score_day(year_dir, day, results, force=False, only=None):
     answers_path, stdin_path = day_dir / "answers", day_dir / "input"
     answers = [s.strip() for s in answers_path.read_text().splitlines()] if answers_path.exists() else []
     ok, seen = True, set()
-    for src in sorted(day_dir.iterdir()):
-        name = src.name
-        if not src.is_file() or name in ("input", "answers") or name.startswith(".") or name.endswith(".md"):
+    for src in sorted(p for p in day_dir.rglob("*") if p.is_file()):
+        rel = src.relative_to(day_dir)
+        name = rel.as_posix()
+        if name in ("input", "answers") or any(s.startswith(".") for s in rel.parts) or name.endswith(".md"):
             continue
         m = ENTRY.match(name)
         if not m or m[4] not in LANGS:
-            print(f"{day}/{name}  warning: not an entry, want <a|b>.<author>[.<tag>].<ext>"
+            print(f"{day}/{name}  warning: not an entry, want <a|b>/<author>/<name>.<ext>"
                   f" with ext one of: {' '.join(LANGS)}")
             continue
         lang = LANGS[m[4]]
@@ -486,7 +491,7 @@ def score_day(year_dir, day, results, force=False, only=None):
             print(f"{key}  pending (no {'input' if want else 'answer for part ' + m[1]} yet)")
             continue
         try:
-            out, rec = run_entry(src, m[4], stdin_path, year_dir.parent / "build" / year_dir.name / day)
+            out, rec = run_entry(src, m[4], stdin_path, year_dir.parent / "build" / year_dir.name / day / m[1] / m[2])
             got = out.strip()
             if got != want:
                 raise EntryError(f"wrong answer (got {got[:60]!r}, want {want!r})")
@@ -505,13 +510,12 @@ def score_day(year_dir, day, results, force=False, only=None):
 # ---------------------------------------------------------------- RESULTS.md
 
 def parse_key(key):
-    day, name = key.split("/")
-    part, author, tag, ext = ENTRY.match(name).groups()
-    return day, part, author, ext
+    part, author, _, ext = entry_parts(key)
+    return key.split("/")[0], part, author, ext
 
 
 def entry_cell(year, key):
-    return f"[{key.split('/')[1]}]({REPO_URL}/blob/main/{year}/{key})"
+    return f"[{key.split('/', 1)[1]}]({REPO_URL}/blob/main/{year}/{key})"
 
 
 def author_link(author):
@@ -600,7 +604,7 @@ def render_free(year_dir, keys):
         items.append(f"{entry_cell(year_dir.name, key)} ({LANGS[ext]['name']}, {author_cell(author)})")
         if ext == "png" and (year_dir / key).exists():
             w = struct.unpack(">I", (year_dir / key).read_bytes()[16:20])[0]
-            images.append(f'<img src="{key}" alt="{key.split("/")[1]}" width="{w * max(1, 320 // w)}"'
+            images.append(f'<img src="{key}" alt="{key.split("/", 1)[1]}" width="{w * max(1, 320 // w)}"'
                           ' style="image-rendering: pixelated">')
     return ["**Solved, free track:** " + " · ".join(items), ""] + ([" ".join(images), ""] if images else [])
 
@@ -614,7 +618,7 @@ def site_data(root):
             def entry(key):
                 _, _, author, ext = parse_key(key)
                 name, url = author_link(author)
-                return {"entry": key.split("/")[1], "name": label_of(key), "path": f"{d.name}/{key}", "lang": ext,
+                return {"entry": key.split("/", 1)[1], "name": label_of(key), "path": f"{d.name}/{key}", "lang": ext,
                         "author": name, "author_url": url, "ai": author == "ai"}
             boards = {}
             for metric, _, extras in METRICS:
@@ -642,7 +646,9 @@ def main(argv):
     only = None
     if len(args) == 1 and Path(args[0]).is_file():
         only = Path(args[0]).resolve()
-        year_dir, days, force = only.parent.parent, [only.parent.name], True
+        if len(only.parts) < 5 or not ENTRY.match("/".join(only.parts[-3:])):
+            sys.exit(f"{args[0]}: not an entry, want <year>/<DD>/<a|b>/<author>/<name>.<ext>")
+        year_dir, days, force = only.parents[3], [only.parents[2].name], True
     else:
         year_dir = ROOT / (args[0] if args else str(datetime.date.today().year))
         days = [f"{int(args[1]):02d}"] if len(args) > 1 else None

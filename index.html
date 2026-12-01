@@ -405,8 +405,8 @@ function submitPath(f) {
   let picked = [...f.querySelectorAll("[name=board]:checked")].map(c => c.value).filter(b => can.includes(b));
   if (picked.length === can.length) picked = [];  // every board it can enter: a baseline
   const words = f.words.value.toLowerCase().split(/[^a-z0-9]+/).filter(w => w && !BOARDS.includes(w));
-  const tag = [...words, ...picked].join("_");
-  return `${S.year}/${f.day.value || "01"}/${f.part.value}.${f.user.value.trim() || "username"}${tag ? "." + tag : ""}.${ext}`;
+  const name = [...words, ...picked].join("_") || "baseline";
+  return `${S.year}/${f.day.value || "01"}/${f.part.value}/${f.user.value.trim() || "username"}/${name}.${ext}`;
 }
 function formError(f) {
   const user = f.user.value.trim();
@@ -452,7 +452,7 @@ $("f-go").addEventListener("click", () => {
   try { localStorage.setItem("arena.user", f.user.value.trim()); } catch {}
   let url = `${D.repo}/new/main?filename=${encodeURIComponent(path)}&value=${encodeURIComponent(code)}`, note = "";
   if (f.ext.value === "png") {
-    url = `${D.repo}/upload/main/${path.split("/").slice(0, 2).join("/")}`;
+    url = `${D.repo}/upload/main/${path.split("/").slice(0, -1).join("/")}`;
     note = `Upload your PNG named ${path.split("/").pop()}.`;
   } else if (url.length > 8000) {  // too long for a link: hand the code over through the clipboard
     navigator.clipboard?.writeText(code).catch(() => {});

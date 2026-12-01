@@ -100,9 +100,9 @@
     "a": {
      "instructions": [
       {
-       "entry": "a.ai.tiny_instructions_memory_binary.cpp",
+       "entry": "a/ai/tiny_instructions_memory_binary.cpp",
        "name": "tiny",
-       "path": "2026/01/a.ai.tiny_instructions_memory_binary.cpp",
+       "path": "2026/01/a/ai/tiny_instructions_memory_binary.cpp",
        "lang": "cpp",
        "author": "joegun",
        "author_url": "https://github.com/JonathanGun",
@@ -115,9 +115,9 @@
        "version": "g++-16 (Homebrew GCC 16.2.0) 16.2.0"
       },
       {
-       "entry": "a.ai.tiny_instructions_memory_binary.rs",
+       "entry": "a/ai/tiny_instructions_memory_binary.rs",
        "name": "tiny",
-       "path": "2026/01/a.ai.tiny_instructions_memory_binary.rs",
+       "path": "2026/01/a/ai/tiny_instructions_memory_binary.rs",
        "lang": "rs",
        "author": "joegun",
        "author_url": "https://github.com/JonathanGun",
@@ -130,9 +130,9 @@
        "version": "rustc 1.99.0 (b940084d7 2026-09-28) (Homebrew)"
       },
       {
-       "entry": "a.ai.tiny_instructions_memory_binary.go",
+       "entry": "a/ai/tiny_instructions_memory_binary.go",
        "name": "tiny",
-       "path": "2026/01/a.ai.tiny_instructions_memory_binary.go",
+       "path": "2026/01/a/ai/tiny_instructions_memory_binary.go",
        "lang": "go",
        "author": "joegun",
        "author_url": "https://github.com/JonathanGun",
@@ -145,9 +145,9 @@
        "version": "go version go1.27.1 darwin/arm64"
       },
       {
-       "entry": "a.ai.json_instructions_memory.sql",
+       "entry": "a/ai/json_instructions_memory.sql",
        "name": "json",
-       "path": "2026/01/a.ai.json_instructions_memory.sql",
+       "path": "2026/01/a/ai/json_instructions_memory.sql",
        "lang": "sql",
        "author": "joegun",
        "author_url": "https://github.com/JonathanGun",
@@ -159,9 +159,9 @@
        "version": "sqlite3 3.51.0"
       },
       {
-       "entry": "a.ai.fast_instructions_memory.py",
+       "entry": "a/ai/fast_instructions_memory.py",
        "name": "fast",
-       "path": "2026/01/a.ai.fast_instructions_memory.py",
+       "path": "2026/01/a/ai/fast_instructions_memory.py",
        "lang": "py",
        "author": "joegun",
        "author_url": "https://github.com/JonathanGun",
@@ -173,9 +173,9 @@
        "version": "Python 3.15.2"
       },
       {
-       "entry": "a.me.py",
+       "entry": "a/me/baseline.py",
        "name": "baseline",
-       "path": "2026/01/a.me.py",
+       "path": "2026/01/a/me/baseline.py",
        "lang": "py",
        "author": "joegun",
        "author_url": "https://github.com/JonathanGun",
@@ -189,9 +189,9 @@
      ],
      "memory": [
       {
-       "entry": "a.ai.tiny_instructions_memory_binary.cpp",
+       "entry": "a/ai/tiny_instructions_memory_binary.cpp",
        "name": "tiny",
-       "path": "2026/01/a.ai.tiny_instructions_memory_binary.cpp",
+       "path": "2026/01/a/ai/tiny_instructions_memory_binary.cpp",
        "lang": "cpp",
        "author": "joegun",
        "author_url": "https://github.com/JonathanGun",
@@ -202,9 +202,9 @@
        "version": "g++-16 (Homebrew GCC 16.2.0) 16.2.0"
       },
       {
-       "entry": "a.ai.tiny_instructions_memory_binary.rs",
+       "entry": "a/ai/tiny_instructions_memory_binary.rs",
        "name": "tiny",
-       "path": "2026/01/a.ai.tiny_instructions_memory_binary.rs",
+       "path": "2026/01/a/ai/tiny_instructions_memory_binary.rs",
        "lang": "rs",
        "author": "joegun",
        "author_url": "https://github.com/JonathanGun",
@@ -215,9 +215,9 @@
        "version": "rustc 1.99.0 (b940084d7 2026-09-28) (Homebrew)"
       },
       {
-       "entry": "a.ai.json_instructions_memory.sql",
+       "entry": "a/ai/json_instructions_memory.sql",
        "name": "json",
-       "path": "2026/01/a.ai.json_instructions_memory.sql",
+       "path": "2026/01/a/ai/json_instructions_memory.sql",
        "lang": "sql",
        "author": "joegun",
        "author_url": "https://github.com/JonathanGun",
@@ -228,9 +228,9 @@
        "version": "sqlite3 3.51.0"
       },
       {
-       "entry": "a.ai.tiny_instructions_memory_binary.go",
+       "entry": "a/ai/tiny_instructions_memory_binary.go",
        "name": "tiny",
-       "path": "2026/01/a.ai.tiny_instructions_memory_binary.go",
+       "path": "2026/01/a/ai/tiny_instructions_memory_binary.go",
        "lang": "go",
        "author": "joegun",
        "author_url": "https://github.com/JonathanGun",
@@ -241,9 +241,9 @@
        "version": "go version go1.27.1 darwin/arm64"
       },
       {
-       "entry": "a.ai.fast_instructions_memory.py",
+       "entry": "a/ai/fast_instructions_memory.py",
        "name": "fast",
-       "path": "2026/01/a.ai.fast_instructions_memory.py",
+       "path": "2026/01/a/ai/fast_instructions_memory.py",
        "lang": "py",
        "author": "joegun",
        "author_url": "https://github.com/JonathanGun",
@@ -254,9 +254,9 @@
        "version": "Python 3.15.2"
       },
       {
-       "entry": "a.me.py",
+       "entry": "a/me/baseline.py",
        "name": "baseline",
-       "path": "2026/01/a.me.py",
+       "path": "2026/01/a/me/baseline.py",
        "lang": "py",
        "author": "joegun",
        "author_url": "https://github.com/JonathanGun",
@@ -269,9 +269,9 @@
      ],
      "bytes": [
       {
-       "entry": "a.ai.golf_bytes.sh",
+       "entry": "a/ai/golf_bytes.sh",
        "name": "golf",
-       "path": "2026/01/a.ai.golf_bytes.sh",
+       "path": "2026/01/a/ai/golf_bytes.sh",
        "lang": "sh",
        "author": "joegun",
        "author_url": "https://github.com/JonathanGun",
@@ -281,9 +281,9 @@
        "value": 43
       },
       {
-       "entry": "a.ai.golf_bytes.pl",
+       "entry": "a/ai/golf_bytes.pl",
        "name": "golf",
-       "path": "2026/01/a.ai.golf_bytes.pl",
+       "path": "2026/01/a/ai/golf_bytes.pl",
        "lang": "pl",
        "author": "joegun",
        "author_url": "https://github.com/JonathanGun",
@@ -293,9 +293,9 @@
        "value": 68
       },
       {
-       "entry": "a.ai.golf_bytes.py",
+       "entry": "a/ai/golf_bytes.py",
        "name": "golf",
-       "path": "2026/01/a.ai.golf_bytes.py",
+       "path": "2026/01/a/ai/golf_bytes.py",
        "lang": "py",
        "author": "joegun",
        "author_url": "https://github.com/JonathanGun",
@@ -305,9 +305,9 @@
        "value": 79
       },
       {
-       "entry": "a.ai.golf_bytes.cpp",
+       "entry": "a/ai/golf_bytes.cpp",
        "name": "golf",
-       "path": "2026/01/a.ai.golf_bytes.cpp",
+       "path": "2026/01/a/ai/golf_bytes.cpp",
        "lang": "cpp",
        "author": "joegun",
        "author_url": "https://github.com/JonathanGun",
@@ -317,9 +317,9 @@
        "value": 167
       },
       {
-       "entry": "a.ai.golf_bytes.sql",
+       "entry": "a/ai/golf_bytes.sql",
        "name": "golf",
-       "path": "2026/01/a.ai.golf_bytes.sql",
+       "path": "2026/01/a/ai/golf_bytes.sql",
        "lang": "sql",
        "author": "joegun",
        "author_url": "https://github.com/JonathanGun",
@@ -329,9 +329,9 @@
        "value": 199
       },
       {
-       "entry": "a.ai.golf_bytes.go",
+       "entry": "a/ai/golf_bytes.go",
        "name": "golf",
-       "path": "2026/01/a.ai.golf_bytes.go",
+       "path": "2026/01/a/ai/golf_bytes.go",
        "lang": "go",
        "author": "joegun",
        "author_url": "https://github.com/JonathanGun",
@@ -341,9 +341,9 @@
        "value": 209
       },
       {
-       "entry": "a.me.py",
+       "entry": "a/me/baseline.py",
        "name": "baseline",
-       "path": "2026/01/a.me.py",
+       "path": "2026/01/a/me/baseline.py",
        "lang": "py",
        "author": "joegun",
        "author_url": "https://github.com/JonathanGun",
@@ -353,9 +353,9 @@
        "value": 228
       },
       {
-       "entry": "a.ai.golf_bytes.rs",
+       "entry": "a/ai/golf_bytes.rs",
        "name": "golf",
-       "path": "2026/01/a.ai.golf_bytes.rs",
+       "path": "2026/01/a/ai/golf_bytes.rs",
        "lang": "rs",
        "author": "joegun",
        "author_url": "https://github.com/JonathanGun",
@@ -367,9 +367,9 @@
      ],
      "binary": [
       {
-       "entry": "a.ai.tiny_instructions_memory_binary.cpp",
+       "entry": "a/ai/tiny_instructions_memory_binary.cpp",
        "name": "tiny",
-       "path": "2026/01/a.ai.tiny_instructions_memory_binary.cpp",
+       "path": "2026/01/a/ai/tiny_instructions_memory_binary.cpp",
        "lang": "cpp",
        "author": "joegun",
        "author_url": "https://github.com/JonathanGun",
@@ -381,9 +381,9 @@
        "version": "g++-16 (Homebrew GCC 16.2.0) 16.2.0"
       },
       {
-       "entry": "a.ai.tiny_instructions_memory_binary.rs",
+       "entry": "a/ai/tiny_instructions_memory_binary.rs",
        "name": "tiny",
-       "path": "2026/01/a.ai.tiny_instructions_memory_binary.rs",
+       "path": "2026/01/a/ai/tiny_instructions_memory_binary.rs",
        "lang": "rs",
        "author": "joegun",
        "author_url": "https://github.com/JonathanGun",
@@ -395,9 +395,9 @@
        "version": "rustc 1.99.0 (b940084d7 2026-09-28) (Homebrew)"
       },
       {
-       "entry": "a.ai.tiny_instructions_memory_binary.go",
+       "entry": "a/ai/tiny_instructions_memory_binary.go",
        "name": "tiny",
-       "path": "2026/01/a.ai.tiny_instructions_memory_binary.go",
+       "path": "2026/01/a/ai/tiny_instructions_memory_binary.go",
        "lang": "go",
        "author": "joegun",
        "author_url": "https://github.com/JonathanGun",
@@ -411,18 +411,18 @@
      ],
      "free": [
       {
-       "entry": "a.ai.bf",
+       "entry": "a/ai/baseline.bf",
        "name": "baseline",
-       "path": "2026/01/a.ai.bf",
+       "path": "2026/01/a/ai/baseline.bf",
        "lang": "bf",
        "author": "joegun",
        "author_url": "https://github.com/JonathanGun",
        "ai": true
       },
       {
-       "entry": "a.ai.png",
+       "entry": "a/ai/baseline.png",
        "name": "baseline",
-       "path": "2026/01/a.ai.png",
+       "path": "2026/01/a/ai/baseline.png",
        "lang": "png",
        "author": "joegun",
        "author_url": "https://github.com/JonathanGun",
@@ -433,9 +433,9 @@
     "b": {
      "instructions": [
       {
-       "entry": "b.ai.tiny_instructions_memory_binary.cpp",
+       "entry": "b/ai/tiny_instructions_memory_binary.cpp",
        "name": "tiny",
-       "path": "2026/01/b.ai.tiny_instructions_memory_binary.cpp",
+       "path": "2026/01/b/ai/tiny_instructions_memory_binary.cpp",
        "lang": "cpp",
        "author": "joegun",
        "author_url": "https://github.com/JonathanGun",
@@ -448,9 +448,9 @@
        "version": "g++-16 (Homebrew GCC 16.2.0) 16.2.0"
       },
       {
-       "entry": "b.ai.tiny_instructions_memory_binary.rs",
+       "entry": "b/ai/tiny_instructions_memory_binary.rs",
        "name": "tiny",
-       "path": "2026/01/b.ai.tiny_instructions_memory_binary.rs",
+       "path": "2026/01/b/ai/tiny_instructions_memory_binary.rs",
        "lang": "rs",
        "author": "joegun",
        "author_url": "https://github.com/JonathanGun",
@@ -463,9 +463,9 @@
        "version": "rustc 1.99.0 (b940084d7 2026-09-28) (Homebrew)"
       },
       {
-       "entry": "b.ai.tiny_instructions_memory_binary.go",
+       "entry": "b/ai/tiny_instructions_memory_binary.go",
        "name": "tiny",
-       "path": "2026/01/b.ai.tiny_instructions_memory_binary.go",
+       "path": "2026/01/b/ai/tiny_instructions_memory_binary.go",
        "lang": "go",
        "author": "joegun",
        "author_url": "https://github.com/JonathanGun",
@@ -478,9 +478,9 @@
        "version": "go version go1.27.1 darwin/arm64"
       },
       {
-       "entry": "b.ai.json_instructions_memory.sql",
+       "entry": "b/ai/json_instructions_memory.sql",
        "name": "json",
-       "path": "2026/01/b.ai.json_instructions_memory.sql",
+       "path": "2026/01/b/ai/json_instructions_memory.sql",
        "lang": "sql",
        "author": "joegun",
        "author_url": "https://github.com/JonathanGun",
@@ -492,9 +492,9 @@
        "version": "sqlite3 3.51.0"
       },
       {
-       "entry": "b.ai.fast_instructions_memory.py",
+       "entry": "b/ai/fast_instructions_memory.py",
        "name": "fast",
-       "path": "2026/01/b.ai.fast_instructions_memory.py",
+       "path": "2026/01/b/ai/fast_instructions_memory.py",
        "lang": "py",
        "author": "joegun",
        "author_url": "https://github.com/JonathanGun",
@@ -506,9 +506,9 @@
        "version": "Python 3.15.2"
       },
       {
-       "entry": "b.me.py",
+       "entry": "b/me/baseline.py",
        "name": "baseline",
-       "path": "2026/01/b.me.py",
+       "path": "2026/01/b/me/baseline.py",
        "lang": "py",
        "author": "joegun",
        "author_url": "https://github.com/JonathanGun",
@@ -522,9 +522,9 @@
      ],
      "memory": [
       {
-       "entry": "b.ai.tiny_instructions_memory_binary.cpp",
+       "entry": "b/ai/tiny_instructions_memory_binary.cpp",
        "name": "tiny",
-       "path": "2026/01/b.ai.tiny_instructions_memory_binary.cpp",
+       "path": "2026/01/b/ai/tiny_instructions_memory_binary.cpp",
        "lang": "cpp",
        "author": "joegun",
        "author_url": "https://github.com/JonathanGun",
@@ -535,9 +535,9 @@
        "version": "g++-16 (Homebrew GCC 16.2.0) 16.2.0"
       },
       {
-       "entry": "b.ai.tiny_instructions_memory_binary.rs",
+       "entry": "b/ai/tiny_instructions_memory_binary.rs",
        "name": "tiny",
-       "path": "2026/01/b.ai.tiny_instructions_memory_binary.rs",
+       "path": "2026/01/b/ai/tiny_instructions_memory_binary.rs",
        "lang": "rs",
        "author": "joegun",
        "author_url": "https://github.com/JonathanGun",
@@ -548,9 +548,9 @@
        "version": "rustc 1.99.0 (b940084d7 2026-09-28) (Homebrew)"
       },
       {
-       "entry": "b.ai.json_instructions_memory.sql",
+       "entry": "b/ai/json_instructions_memory.sql",
        "name": "json",
-       "path": "2026/01/b.ai.json_instructions_memory.sql",
+       "path": "2026/01/b/ai/json_instructions_memory.sql",
        "lang": "sql",
        "author": "joegun",
        "author_url": "https://github.com/JonathanGun",
@@ -561,9 +561,9 @@
        "version": "sqlite3 3.51.0"
       },
       {
-       "entry": "b.ai.tiny_instructions_memory_binary.go",
+       "entry": "b/ai/tiny_instructions_memory_binary.go",
        "name": "tiny",
-       "path": "2026/01/b.ai.tiny_instructions_memory_binary.go",
+       "path": "2026/01/b/ai/tiny_instructions_memory_binary.go",
        "lang": "go",
        "author": "joegun",
        "author_url": "https://github.com/JonathanGun",
@@ -574,9 +574,9 @@
        "version": "go version go1.27.1 darwin/arm64"
       },
       {
-       "entry": "b.ai.fast_instructions_memory.py",
+       "entry": "b/ai/fast_instructions_memory.py",
        "name": "fast",
-       "path": "2026/01/b.ai.fast_instructions_memory.py",
+       "path": "2026/01/b/ai/fast_instructions_memory.py",
        "lang": "py",
        "author": "joegun",
        "author_url": "https://github.com/JonathanGun",
@@ -587,9 +587,9 @@
        "version": "Python 3.15.2"
       },
       {
-       "entry": "b.me.py",
+       "entry": "b/me/baseline.py",
        "name": "baseline",
-       "path": "2026/01/b.me.py",
+       "path": "2026/01/b/me/baseline.py",
        "lang": "py",
        "author": "joegun",
        "author_url": "https://github.com/JonathanGun",
@@ -602,9 +602,9 @@
      ],
      "bytes": [
       {
-       "entry": "b.ai.golf_bytes.sh",
+       "entry": "b/ai/golf_bytes.sh",
        "name": "golf",
-       "path": "2026/01/b.ai.golf_bytes.sh",
+       "path": "2026/01/b/ai/golf_bytes.sh",
        "lang": "sh",
        "author": "joegun",
        "author_url": "https://github.com/JonathanGun",
@@ -614,9 +614,9 @@
        "value": 43
       },
       {
-       "entry": "b.ai.golf_bytes.pl",
+       "entry": "b/ai/golf_bytes.pl",
        "name": "golf",
-       "path": "2026/01/b.ai.golf_bytes.pl",
+       "path": "2026/01/b/ai/golf_bytes.pl",
        "lang": "pl",
        "author": "joegun",
        "author_url": "https://github.com/JonathanGun",
@@ -626,9 +626,9 @@
        "value": 68
       },
       {
-       "entry": "b.ai.golf_bytes.py",
+       "entry": "b/ai/golf_bytes.py",
        "name": "golf",
-       "path": "2026/01/b.ai.golf_bytes.py",
+       "path": "2026/01/b/ai/golf_bytes.py",
        "lang": "py",
        "author": "joegun",
        "author_url": "https://github.com/JonathanGun",
@@ -638,9 +638,9 @@
        "value": 78
       },
       {
-       "entry": "b.ai.golf_bytes.cpp",
+       "entry": "b/ai/golf_bytes.cpp",
        "name": "golf",
-       "path": "2026/01/b.ai.golf_bytes.cpp",
+       "path": "2026/01/b/ai/golf_bytes.cpp",
        "lang": "cpp",
        "author": "joegun",
        "author_url": "https://github.com/JonathanGun",
@@ -650,9 +650,9 @@
        "value": 182
       },
       {
-       "entry": "b.ai.golf_bytes.sql",
+       "entry": "b/ai/golf_bytes.sql",
        "name": "golf",
-       "path": "2026/01/b.ai.golf_bytes.sql",
+       "path": "2026/01/b/ai/golf_bytes.sql",
        "lang": "sql",
        "author": "joegun",
        "author_url": "https://github.com/JonathanGun",
@@ -662,9 +662,9 @@
        "value": 195
       },
       {
-       "entry": "b.ai.golf_bytes.go",
+       "entry": "b/ai/golf_bytes.go",
        "name": "golf",
-       "path": "2026/01/b.ai.golf_bytes.go",
+       "path": "2026/01/b/ai/golf_bytes.go",
        "lang": "go",
        "author": "joegun",
        "author_url": "https://github.com/JonathanGun",
@@ -674,9 +674,9 @@
        "value": 218
       },
       {
-       "entry": "b.me.py",
+       "entry": "b/me/baseline.py",
        "name": "baseline",
-       "path": "2026/01/b.me.py",
+       "path": "2026/01/b/me/baseline.py",
        "lang": "py",
        "author": "joegun",
        "author_url": "https://github.com/JonathanGun",
@@ -686,9 +686,9 @@
        "value": 229
       },
       {
-       "entry": "b.ai.golf_bytes.rs",
+       "entry": "b/ai/golf_bytes.rs",
        "name": "golf",
-       "path": "2026/01/b.ai.golf_bytes.rs",
+       "path": "2026/01/b/ai/golf_bytes.rs",
        "lang": "rs",
        "author": "joegun",
        "author_url": "https://github.com/JonathanGun",
@@ -700,9 +700,9 @@
      ],
      "binary": [
       {
-       "entry": "b.ai.tiny_instructions_memory_binary.cpp",
+       "entry": "b/ai/tiny_instructions_memory_binary.cpp",
        "name": "tiny",
-       "path": "2026/01/b.ai.tiny_instructions_memory_binary.cpp",
+       "path": "2026/01/b/ai/tiny_instructions_memory_binary.cpp",
        "lang": "cpp",
        "author": "joegun",
        "author_url": "https://github.com/JonathanGun",
@@ -714,9 +714,9 @@
        "version": "g++-16 (Homebrew GCC 16.2.0) 16.2.0"
       },
       {
-       "entry": "b.ai.tiny_instructions_memory_binary.rs",
+       "entry": "b/ai/tiny_instructions_memory_binary.rs",
        "name": "tiny",
-       "path": "2026/01/b.ai.tiny_instructions_memory_binary.rs",
+       "path": "2026/01/b/ai/tiny_instructions_memory_binary.rs",
        "lang": "rs",
        "author": "joegun",
        "author_url": "https://github.com/JonathanGun",
@@ -728,9 +728,9 @@
        "version": "rustc 1.99.0 (b940084d7 2026-09-28) (Homebrew)"
       },
       {
-       "entry": "b.ai.tiny_instructions_memory_binary.go",
+       "entry": "b/ai/tiny_instructions_memory_binary.go",
        "name": "tiny",
-       "path": "2026/01/b.ai.tiny_instructions_memory_binary.go",
+       "path": "2026/01/b/ai/tiny_instructions_memory_binary.go",
        "lang": "go",
        "author": "joegun",
        "author_url": "https://github.com/JonathanGun",
@@ -744,18 +744,18 @@
      ],
      "free": [
       {
-       "entry": "b.ai.bf",
+       "entry": "b/ai/baseline.bf",
        "name": "baseline",
-       "path": "2026/01/b.ai.bf",
+       "path": "2026/01/b/ai/baseline.bf",
        "lang": "bf",
        "author": "joegun",
        "author_url": "https://github.com/JonathanGun",
        "ai": true
       },
       {
-       "entry": "b.ai.png",
+       "entry": "b/ai/baseline.png",
        "name": "baseline",
-       "path": "2026/01/b.ai.png",
+       "path": "2026/01/b/ai/baseline.png",
        "lang": "png",
        "author": "joegun",
        "author_url": "https://github.com/JonathanGun",

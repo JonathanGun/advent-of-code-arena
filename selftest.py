@@ -54,87 +54,91 @@ def check(cond, msg, out=""):
 # ---------------------------------------------------------------- a: Python end to end
 write("01/input", "1\n2\n3\n")
 write("01/answers", "arena-a-6\narena-b-3\n")
-write("01/a.me.py", "import sys\nnums = [int(s) for s in sys.stdin]\n"
+write("01/a/me/baseline.py", "import sys\nnums = [int(s) for s in sys.stdin]\n"
                     "print('debug noise 123456789 instructions retired', file=sys.stderr)\n"
                     "print(f'arena-a-{sum(nums)}')\n")
-write("01/a.ai.py", "print('arena-a-7')\n")
-write("01/b.me.py", "import sys\nprint(f'arena-b-{max(int(s) for s in sys.stdin)}')\n")
-write("01/a.me.hang.py", "import time\ntime.sleep(1000)\n")
-write("01/a.me.js", "console.log(1)\n")
+write("01/a/ai/baseline.py", "print('arena-a-7')\n")
+write("01/b/me/baseline.py", "import sys\nprint(f'arena-b-{max(int(s) for s in sys.stdin)}')\n")
+write("01/a/me/hang.py", "import time\ntime.sleep(1000)\n")
+write("01/a/me/baseline.js", "console.log(1)\n")
+write("01/a.me.py", "print(1)\n")  # the old flat layout
 write("02/input", "5\n")
 write("02/answers", "arena-a-5\n")  # part b not solved yet
-write("02/a.me.py", "print('arena-a-5')\n")
-write("02/b.me.py", "print('arena-b-5')\n")
+write("02/a/me/baseline.py", "print('arena-a-5')\n")
+write("02/b/me/baseline.py", "print('arena-b-5')\n")
 
 code, out = score("2000")
 check(code == 1, "a failing entry should make the run exit 1", out)
 r = results()
-check(set(r) == {"01/a.me.py", "01/b.me.py", "02/a.me.py"}, f"records: {sorted(r)}", out)
+check(set(r) == {"01/a/me/baseline.py", "01/b/me/baseline.py", "02/a/me/baseline.py"}, f"records: {sorted(r)}", out)
 for key, rec in r.items():
     check(rec["instructions"] > 0 and rec["memory"] > 0, f"{key} numbers", out)
     check(rec["bytes"] == (Y / key).stat().st_size, f"{key} bytes", out)
-check(r["01/a.me.py"]["instructions"] != 123456789, "entry stderr leaked into the time report", out)
-check("01/a.ai.py  FAIL: wrong answer" in out, "wrong answer reported", out)
-check("01/a.me.hang.py  FAIL: timed out" in out, "hang killed at TIMEOUT", out)
-check("01/a.me.js  warning" in out, "misnamed file warned", out)
-check("02/b.me.py  pending" in out, "missing answer is pending", out)
-check("a.me.py" in board() and "a.ai.py" not in board(), "board shows passing entries only", board())
+check(r["01/a/me/baseline.py"]["instructions"] != 123456789, "entry stderr leaked into the time report", out)
+check("01/a/ai/baseline.py  FAIL: wrong answer" in out, "wrong answer reported", out)
+check("01/a/me/hang.py  FAIL: timed out" in out, "hang killed at TIMEOUT", out)
+check("01/a/me/baseline.js  warning" in out, "misnamed file warned", out)
+check("01/a.me.py  warning: not an entry, want <a|b>/<author>/<name>.<ext>" in out, "a flat file in the day folder warned", out)
+check("02/b/me/baseline.py  pending" in out, "missing answer is pending", out)
+check("a/me/baseline.py" in board() and "a/ai/baseline.py" not in board(), "board shows passing entries only", board())
 check("[joegun](https://github.com/JonathanGun)" in board(), "author credited", board())
 for text in (board(), (Y / "results.json").read_text()):
     check("arena-" not in text, "an answer leaked into a committed file", text)
-(Y / "01/a.me.hang.py").unlink()  # it costs TIMEOUT on every run
+(Y / "01/a/me/hang.py").unlink()  # it costs TIMEOUT on every run
 
 code, out = score("2000")
-check("01/a.me.py  cached" in out, "unchanged entry is cached", out)
+check("01/a/me/baseline.py  cached" in out, "unchanged entry is cached", out)
 code, out = score("2000", "--force")
-check("01/a.me.py  ok" in out, "--force re-measures", out)
+check("01/a/me/baseline.py  ok" in out, "--force re-measures", out)
+code, out = score("2000/01/a/me/baseline.py")
+check("01/a/me/baseline.py  ok  instructions" in out and "b/me/baseline.py" not in out, "single-entry mode", out)
 code, out = score("2000/01/a.me.py")
-check("01/a.me.py  ok  instructions" in out and "b.me.py" not in out, "single-entry mode", out)
+check(code != 0 and "not an entry" in out, "single-entry mode refuses a path outside the layout", out)
 
-sha02 = results()["02/a.me.py"]["sha256"]
-write("02/a.me.py", "print('arena-a-5')  # edited\n")
+sha02 = results()["02/a/me/baseline.py"]["sha256"]
+write("02/a/me/baseline.py", "print('arena-a-5')  # edited\n")
 score("2000", "1")
-check(results()["02/a.me.py"]["sha256"] == sha02, "scoring day 1 left day 2 alone")
+check(results()["02/a/me/baseline.py"]["sha256"] == sha02, "scoring day 1 left day 2 alone")
 code, out = score("2000", "2")
 check(code == 0, "pending alone exits 0", out)
-check(results()["02/a.me.py"]["sha256"] != sha02, "edited entry re-measured", out)
+check(results()["02/a/me/baseline.py"]["sha256"] != sha02, "edited entry re-measured", out)
 
-write("01/a.me.py", "print('arena-a-0')\n")
+write("01/a/me/baseline.py", "print('arena-a-0')\n")
 score("2000")
-check("01/a.me.py" not in results() and "a.me.py" not in board().split("## Day 02")[0],
+check("01/a/me/baseline.py" not in results() and "a/me/baseline.py" not in board().split("## Day 02")[0],
       "an entry edited into a wrong answer loses its record", board())
-(Y / "01/b.me.py").unlink()
+(Y / "01/b/me/baseline.py").unlink()
 score("2000")
-check("01/b.me.py" not in results(), "a deleted entry loses its record")
+check("01/b/me/baseline.py" not in results(), "a deleted entry loses its record")
 
 # ---------------------------------------------------------------- b: C++, Rust, Go, SQL
 CPP = '#include <bits/stdc++.h>\nint main(){long long s=0,x;while(std::cin>>x)s+=x;std::cout<<"arena-a-"<<s<<"\\n";}\n'
 RUST_SUM = 'let t:i64=s.split_whitespace().map(|x|x.parse::<i64>().unwrap()).sum();println!("arena-a-{}",t);}\n'
 write("03/input", "1\n2\n3\n")
 write("03/answers", "arena-a-6\n")
-write("03/a.me.cpp", CPP)
-write("03/a.me.tiny.cpp", "// build: -std=c++23 -Os\n" + CPP)
-write("03/a.me.rs", "use std::io::Read;\nfn main(){let mut s=String::new();"
+write("03/a/me/baseline.cpp", CPP)
+write("03/a/me/tiny.cpp", "// build: -std=c++23 -Os\n" + CPP)
+write("03/a/me/baseline.rs", "use std::io::Read;\nfn main(){let mut s=String::new();"
                     "std::io::stdin().read_to_string(&mut s).unwrap();" + RUST_SUM)
-write("03/a.me.go", 'package main\nimport ("bufio";"fmt";"os")\nfunc main(){s:=0;sc:=bufio.NewScanner(os.Stdin);'
+write("03/a/me/baseline.go", 'package main\nimport ("bufio";"fmt";"os")\nfunc main(){s:=0;sc:=bufio.NewScanner(os.Stdin);'
                     'for sc.Scan(){var x int;fmt.Sscan(sc.Text(),&x);s+=x};fmt.Printf("arena-a-%d\\n",s)}\n')
-write("03/a.me.sql", "SELECT 'arena-a-' || length(readfile('/dev/stdin'));\n")  # 6 only if it read stdin
-write("03/a.me.broken.cpp", "int main( {\n")
-write("03/a.me.embed.rs", 'fn main(){let s=include_str!("input");' + RUST_SUM)  # must not see input
+write("03/a/me/baseline.sql", "SELECT 'arena-a-' || length(readfile('/dev/stdin'));\n")  # 6 only if it read stdin
+write("03/a/me/broken.cpp", "int main( {\n")
+write("03/a/me/embed.rs", 'fn main(){let s=include_str!("input");' + RUST_SUM)  # must not see input
 
 code, out = score("2000", "3")
 check(code == 1, "failed builds make the run exit 1", out)
 r = results()
-good = ["03/a.me.cpp", "03/a.me.tiny.cpp", "03/a.me.rs", "03/a.me.go", "03/a.me.sql"]
+good = ["03/a/me/baseline.cpp", "03/a/me/tiny.cpp", "03/a/me/baseline.rs", "03/a/me/baseline.go", "03/a/me/baseline.sql"]
 check(all(k in r for k in good), f"records: {sorted(r)}", out)
 for k in good[:4]:
     check(r[k]["binary"] > 0, f"{k} binary size", out)
-check(r["03/a.me.cpp"]["flags"] == "-std=c++23 -O2", "default C++ flags recorded", out)
-check(r["03/a.me.tiny.cpp"]["flags"] == "-std=c++23 -Os", "// build: line replaces the flags", out)
-check("binary" not in r["03/a.me.sql"] and r["03/a.me.sql"]["version"].startswith("sqlite3 3."), "SQL record", out)
-check("03/a.me.broken.cpp  FAIL: build failed" in out, "compile error reported", out)
-check("03/a.me.embed.rs  FAIL: build failed: error: couldn" in out, "build can't reach input by relative path", out)
-check("03/a.me.broken.cpp" not in r and "03/a.me.embed.rs" not in r, "failed builds get no record", out)
+check(r["03/a/me/baseline.cpp"]["flags"] == "-std=c++23 -O2", "default C++ flags recorded", out)
+check(r["03/a/me/tiny.cpp"]["flags"] == "-std=c++23 -Os", "// build: line replaces the flags", out)
+check("binary" not in r["03/a/me/baseline.sql"] and r["03/a/me/baseline.sql"]["version"].startswith("sqlite3 3."), "SQL record", out)
+check("03/a/me/broken.cpp  FAIL: build failed" in out, "compile error reported", out)
+check("03/a/me/embed.rs  FAIL: build failed: error: couldn" in out, "build can't reach input by relative path", out)
+check("03/a/me/broken.cpp" not in r and "03/a/me/embed.rs" not in r, "failed builds get no record", out)
 check(len(table("03", "a", "Binary size (bytes)")) == 4, "binary board has the 4 compiled entries", board())
 cpp_ranks = sorted(row[1] for row in table("03", "a", "Instructions") if row[4] == "C++")
 check(cpp_ranks == ["1", "2"], f"in-lang ranks for C++: {cpp_ranks}", board())
@@ -142,8 +146,8 @@ check(cpp_ranks == ["1", "2"], f"in-lang ranks for C++: {cpp_ranks}", board())
 # ---------------------------------------------------------------- c: Brainfuck (free track)
 sys.path.insert(0, str(TMP))
 import score as arena  # noqa: E402  (the copy, with TIMEOUT = 2)
-check(arena.boards_of("01/a.me.sh") == {"bytes"} and arena.boards_of("01/a.me.fast_instructions.sh") == set()
-      and arena.boards_of("01/a.me.png") == set(), "Bash enters Bytes only, the free track no board")
+check(arena.boards_of("01/a/me/baseline.sh") == {"bytes"} and arena.boards_of("01/a/me/fast_instructions.sh") == set()
+      and arena.boards_of("01/a/me/baseline.png") == set(), "Bash enters Bytes only, the free track no board")
 check(arena.author_cell("ai") == "[joegun](https://github.com/JonathanGun) (ai)"
       and arena.author_cell("octocat") == "[octocat](https://github.com/octocat)", "ai entries are the owner's, marked")
 
@@ -166,13 +170,13 @@ except arena.EntryError as e:
 
 write("04/input", "21\n")
 write("04/answers", "42\n")
-write("04/a.me.bf", "print 42\n++++++++[>++++++<-]>++++.--.")
+write("04/a/me/baseline.bf", "print 42\n++++++++[>++++++<-]>++++.--.")
 code, out = score("2000", "4")
-check(code == 0 and "04/a.me.bf  ok  solved" in out, "BF entry solves", out)
-check(set(results()["04/a.me.bf"]) == {"sha256", "version"}, "free-track record holds no numbers", out)
+check(code == 0 and "04/a/me/baseline.bf  ok  solved" in out, "BF entry solves", out)
+check(set(results()["04/a/me/baseline.bf"]) == {"sha256", "version"}, "free-track record holds no numbers", out)
 day4 = board().split("## Day 04")[1]
-check("**Solved, free track:** [a.me.bf](" in day4 and "(Brainfuck, [joegun]" in day4, "Solved line", board())
-check(not any(s.startswith("|") and "a.me.bf" in s for s in board().splitlines()), "BF never on a board", board())
+check("**Solved, free track:** [a/me/baseline.bf](" in day4 and "(Brainfuck, [joegun]" in day4, "Solved line", board())
+check(not any(s.startswith("|") and "a/me/baseline.bf" in s for s in board().splitlines()), "BF never on a board", board())
 
 # ---------------------------------------------------------------- d: Piet (free track)
 import random  # noqa: E402
@@ -227,17 +231,17 @@ try:
 except arena.EntryError as e:
     check("not a Piet colour" in str(e), f"non-Piet colour message: {e}")
 
-png(Y / "05/a.me.png", PROGRAM)
-png(Y / "05/b.me.big.png", PROGRAM, scale=3)  # read at codel size 1 it would print 378
+png(Y / "05/a/me/baseline.png", PROGRAM)
+png(Y / "05/b/me/big.png", PROGRAM, scale=3)  # read at codel size 1 it would print 378
 write("05/input", "21\n")
 write("05/answers", "42\n42\n")
 code, out = score("2000", "5")
-check(code == 0 and "05/a.me.png  ok  solved" in out and "05/b.me.big.png  ok  solved" in out,
+check(code == 0 and "05/a/me/baseline.png  ok  solved" in out and "05/b/me/big.png  ok  solved" in out,
       "Piet entries solve, codel size detected", out)
 day5 = board().split("## Day 05")[1]
-check('<img src="05/a.me.png" alt="a.me.png" width="318" style="image-rendering: pixelated">' in day5,
+check('<img src="05/a/me/baseline.png" alt="a/me/baseline.png" width="318" style="image-rendering: pixelated">' in day5,
       "Piet image embedded, scaled crisply", day5)
-check('<img src="05/b.me.big.png" alt="b.me.big.png" width="306"' in day5, "big image scaled", day5)
+check('<img src="05/b/me/big.png" alt="b/me/big.png" width="306"' in day5, "big image scaled", day5)
 
 # ---------------------------------------------------------------- e: GitHub Pages
 site = json.loads((TMP / "boards.json").read_text())
@@ -246,31 +250,31 @@ binary = day3["binary"]
 check([r["rank"] for r in binary] == [1, 2, 3, 4] and [r["in_lang"] for r in binary if r["lang"] == "cpp"] == [1, 2]
       and [r["value"] for r in binary] == sorted(r["value"] for r in binary), "boards.json ranks the binary board", binary)
 check("sql" not in [r["lang"] for r in binary] and binary[0]["flags"], "boards.json rows carry their extras", binary)
-check(site["years"]["2000"]["04"]["a"]["free"][0] == {"entry": "a.me.bf", "name": "baseline", "path": "2000/04/a.me.bf", "lang": "bf",
+check(site["years"]["2000"]["04"]["a"]["free"][0] == {"entry": "a/me/baseline.bf", "name": "baseline", "path": "2000/04/a/me/baseline.bf", "lang": "bf",
                                                       "author": "joegun", "author_url": "https://github.com/JonathanGun", "ai": False},
       "boards.json lists the free track with its author", site["years"]["2000"]["04"])
-check("a.me.png" in [r["entry"] for r in site["years"]["2000"]["05"]["a"]["free"]], "Piet entry on the free track")
-check("[a.me.cpp](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2000/03/a.me.cpp)" in board(),
+check("a/me/baseline.png" in [r["entry"] for r in site["years"]["2000"]["05"]["a"]["free"]], "Piet entry on the free track")
+check("[a/me/baseline.cpp](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2000/03/a/me/baseline.cpp)" in board(),
       "entry names link to their source", board())
 
 # ---------------------------------------------------------------- tags pick boards and name entries
-check(arena.boards_of("a.me.golf_bytes.py") == {"bytes"} and arena.label_of("a.me.golf_bytes.py") == "golf",
+check(arena.boards_of("a/me/golf_bytes.py") == {"bytes"} and arena.label_of("a/me/golf_bytes.py") == "golf",
       "a board word in the tag picks the board; the rest names the entry")
-check(arena.boards_of("06/a.me.py") == {"instructions", "memory", "bytes"} and arena.boards_of("06/a.me.cpp") == set(arena.BOARDS) and arena.label_of("a.me.py") == "baseline",
+check(arena.boards_of("06/a/me/baseline.py") == {"instructions", "memory", "bytes"} and arena.boards_of("06/a/me/baseline.cpp") == set(arena.BOARDS) and arena.label_of("a/me/baseline.py") == "baseline",
       "no board word: a baseline on every board")
 write("06/input", "1\n2\n")
 write("06/answers", "arena-a-2\n")
-write("06/a.me.py", "print('arena-a-2')\n")
-write("06/a.me.golf_bytes.py", "print('arena-a-2')")
-write("06/a.me.small_binary.py", "print('arena-a-2')\n")
+write("06/a/me/baseline.py", "print('arena-a-2')\n")
+write("06/a/me/golf_bytes.py", "print('arena-a-2')")
+write("06/a/me/small_binary.py", "print('arena-a-2')\n")
 code, out = score("2000", "6")
-check(code == 0 and "06/a.me.small_binary.py  warning: a Python entry can't enter binary" in out,
+check(code == 0 and "06/a/me/small_binary.py  warning: a Python entry can't enter binary" in out,
       "naming a board the language can't enter warns", out)
 day6 = json.loads((TMP / "boards.json").read_text())["years"]["2000"]["06"]["a"]
 check([r["name"] for r in day6["bytes"]] == ["golf", "baseline"] and
-      [r["entry"] for r in day6["instructions"]] == ["a.me.py"] and "binary" not in day6,
+      [r["entry"] for r in day6["instructions"]] == ["a/me/baseline.py"] and "binary" not in day6,
       "entries appear only on the boards they picked", day6)
-check("a.me.golf_bytes.py" not in board().split("## Day 06")[1].split("**Source bytes**")[0],
+check("a/me/golf_bytes.py" not in board().split("## Day 06")[1].split("**Source bytes**")[0],
       "RESULTS.md follows the same boards", board())
 
 shutil.rmtree(TMP)
