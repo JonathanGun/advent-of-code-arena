@@ -561,7 +561,8 @@ def render_index(root):
         days = len({k.split("/")[0] for k in results})
         lines.append(f"- [{d.name}]({d.name}/RESULTS.md): {len(results)} solved entries across {days} days")
     lines += ["", "How the boards work, the rules, and how to put your own solution on them:",
-              "[README](README.md) · [Contributing](CONTRIBUTING.md)"]
+              f"[README]({REPO_URL}#readme) · [Contributing]({REPO_URL}/blob/main/CONTRIBUTING.md)",
+              ]
     return "\n".join(lines) + "\n"
 
 
