@@ -136,6 +136,9 @@ figure { margin: 0; }
 .card:focus-visible { outline: none; }
 .art pre.code { height: auto; max-height: 100%; color: var(--fg); -webkit-mask-image: none; mask-image: none; overflow: hidden; }
 .art pre.code.long { height: 100%; -webkit-mask-image: linear-gradient(#000 60%, transparent); mask-image: linear-gradient(#000 60%, transparent); }
+.explain { max-width: 72ch; margin: 20px 0 0; color: var(--muted); font-size: 12px; line-height: 1.6; }
+.explain b { color: var(--fg); font-weight: 600; }
+.part .explain { margin: 4px 0 4px; }
 .filter { padding: 8px 0 0; color: var(--muted); font-size: 11px; }
 #view { width: min(960px, calc(100vw - 32px)); }
 #view .dlg-head b { overflow-wrap: anywhere; }
@@ -339,7 +342,12 @@ function render() {
     return `<button type="button" class="tab" role="tab" data-tab="${t}" aria-selected="${t === S.tab}" title="best: part A / part B"><small>${LABEL[t]}</small><b>${best.map(esc).join("<i>/</i>") || "—"}</b></button>`;
   }).join("");
 
-  $("board").innerHTML = ["a", "b"].map(p => `<section class="part"><h2>Part ${p.toUpperCase()}</h2>${S.tab === "free" ? free(p) : S.tab === "bytes" ? cards(p) : board(p)}</section>`).join("");
+  $("board").innerHTML = (S.tab === "all" ? `<p class="explain"><b>How the All-rounder is scored.</b> Each entry's instructions, peak memory and
+    source bytes are divided by the best value among the entries below (same part), and the score is the cube root of the three
+    ratios multiplied together: <b>∛(instructions/best × memory/best × bytes/best)</b>. 1.00× means best on all three; 2.00× means twice
+    the best, on average. Because the ratios multiply, a 10% cut counts the same whichever metric it comes from, so there is always
+    something to push. Every entry with all three numbers is ranked, whichever boards its name picks; binary size is left out so
+    interpreted languages can enter. Lower wins.</p>` : "") + ["a", "b"].map(p => `<section class="part"><h2>Part ${p.toUpperCase()}</h2>${S.tab === "free" ? free(p) : S.tab === "bytes" ? cards(p) : board(p)}</section>`).join("");
   if (S.tab === "free" || S.tab === "bytes") fit();
 }
 
@@ -347,7 +355,13 @@ function board(p) {
   const all = (parts()[p] || {})[S.tab] || [];
   if (!all.length) return `<p class="empty">No entries yet.</p>`;
   const rs = rowsOf(p, S.tab), timed = S.tab === "instructions", page = S.page[p], pages = Math.ceil(rs.length / PAGE);
-  const head = `<div class="cols"><span>#</span><span>entry</span>${langMenu()}<span class="who">author</span>${timed ? `<span class="num time">time</span>` : ""}<span class="num">${LABEL[S.tab].toLowerCase()}</span></div>`;
+  let head = `<div class="cols"><span>#</span><span>entry</span>${langMenu()}<span class="who">author</span>${timed ? `<span class="num time">time</span>` : ""}<span class="num">${LABEL[S.tab].toLowerCase()}</span></div>`;
+  if (S.tab === "all") {  // the bests this part divides by, and the #1 worked through
+    const best = m => Math.min(...all.map(r => r[m])), t = all[0];
+    head = `<p class="explain">Best here: <b>${short("instructions", best("instructions"))}</b> instructions, <b>${short("memory", best("memory"))}</b>,
+      <b>${best("bytes")} B</b>. #1 ${esc(t.name)} (${esc(D.langs[t.lang].name)}): ∛(${short("instructions", t.instructions)}/${short("instructions", best("instructions"))}
+      × ${short("memory", t.memory)}/${short("memory", best("memory"))} × ${t.bytes}/${best("bytes")}) = ${short("all", t.value)}</p>` + head;
+  }
   if (!rs.length) return `${head}<p class="empty">No ${esc(D.langs[S.lang].name)} entries on this board.</p>`;
   const items = rs.slice(page * PAGE, page * PAGE + PAGE).map(r => {
     const rank = S.lang ? r.in_lang : r.rank;
