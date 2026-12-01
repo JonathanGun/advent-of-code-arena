@@ -173,6 +173,16 @@
   "version": "g++-16 (Homebrew GCC 16.2.0) 16.2.0",
   "wall": 0.01
  },
+ "01/a/ai/static.s": {
+  "binary": 4096,
+  "bytes": 3173,
+  "flags": "-arch x86_64 -static -nostdlib -e _main",
+  "instructions": 3432898,
+  "memory": 290816,
+  "sha256": "f99084514eb56b01124cc6baee526459d87b5434b10f61809691d2dbd05fc3cd",
+  "version": "Apple clang version 21.0.0 (clang-2100.4.1.1)",
+  "wall": 0.0
+ },
  "01/a/ai/svc_binary.cpp": {
   "binary": 16688,
   "bytes": 1584,
@@ -404,6 +414,16 @@
   "sha256": "aec50904e01f19b3584fb08499e824b6afba58665a118df66d674e7a60ac0185",
   "version": "g++-16 (Homebrew GCC 16.2.0) 16.2.0",
   "wall": 0.01
+ },
+ "01/b/ai/static.s": {
+  "binary": 4096,
+  "bytes": 3352,
+  "flags": "-arch x86_64 -static -nostdlib -e _main",
+  "instructions": 3436534,
+  "memory": 290816,
+  "sha256": "e5577f35d693c5ede8e1f25c8cb0410d10d482087be61ec1d54d90231c58458a",
+  "version": "Apple clang version 21.0.0 (clang-2100.4.1.1)",
+  "wall": 0.0
  },
  "01/b/ai/svc_binary.cpp": {
   "binary": 16688,

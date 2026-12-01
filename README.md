@@ -99,9 +99,11 @@ GitHub Pages serves the repository as it is on every push to `main`.
 
 - Every number comes from the maintainer's Mac (Apple silicon) and puzzle input. Your
   machine gives different numbers.
-- A compiled entry can't go below process startup: about 13 million instructions and
-  1.4 MB, with about ±1 million instructions of noise between runs. Near that floor the top
-  ranks can swap on a rerun.
+- A native compiled entry can't go below process startup: about 12 million instructions and
+  1.4 MB, because every program links libSystem and dyld then sets up its ~550 dependent
+  libraries. A static x86_64 binary run by Rosetta 2 skips dyld and starts in about 3 million
+  and 0.3 MB. Runs vary by about ±1 million instructions, so near a floor the top ranks can
+  swap on a rerun.
 - An interpreted language counts its interpreter's startup. An empty Python script already
   retires about 145 million instructions.
 - Inputs and answers are never committed, because Advent of Code asks players not to share
