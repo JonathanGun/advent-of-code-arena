@@ -170,5 +170,70 @@ day4 = board().split("## Day 04")[1]
 check("**Solved, free track:** a.me.bf (Brainfuck, [JonathanGun]" in day4, "Solved line", board())
 check("| a.me.bf |" not in board(), "BF never on a board", board())
 
+# ---------------------------------------------------------------- d: Piet (free track)
+import random  # noqa: E402
+import struct  # noqa: E402
+import zlib  # noqa: E402
+
+
+def png(path, rows, scale=1):
+    """8-bit RGB PNG from rows of hex colours. Row y uses PNG filter y % 5, so all five
+    filters reach the decoder (macOS sips only ever writes 0-2)."""
+    px = [b"".join(bytes.fromhex(c) * scale for c in row.split()) for row in rows for _ in range(scale)]
+    prev, raw = bytes(len(px[0])), b""
+    for y, line in enumerate(px):
+        f, enc = y % 5, bytearray()
+        for x in range(len(line)):
+            a, b, c = (line[x - 3] if x >= 3 else 0), prev[x], (prev[x - 3] if x >= 3 else 0)
+            p = a + b - c
+            paeth = a if abs(p - a) <= abs(p - b) and abs(p - a) <= abs(p - c) else b if abs(p - b) <= abs(p - c) else c
+            enc.append((line[x] - [0, a, b, (a + b) // 2, paeth][f]) & 255)
+        raw += bytes([f]) + enc
+        prev = line
+
+    def chunk(kind, data):
+        return struct.pack(">I", len(data)) + kind + data + struct.pack(">I", zlib.crc32(kind + data))
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_bytes(b"\x89PNG\r\n\x1a\n" + chunk(b"IHDR", struct.pack(">IIBBBBB", len(px[0]) // 3, len(px), 8, 2, 0, 0, 0))
+                     + chunk(b"IDAT", zlib.compress(raw)) + chunk(b"IEND", b""))
+
+
+def pixels(rows):
+    return [tuple(bytes.fromhex(c)) for row in rows for c in row.split()]
+
+
+random.seed(7)
+colours = [bytes(c).hex() for c in arena.PIET] + ["ffffff", "000000"]
+noise = [" ".join(random.choice(colours) for _ in range(40)) for _ in range(40)]
+png(TMP / "noise.png", noise)
+check(arena.read_png(TMP / "noise.png") == (40, 40, pixels(noise)), "PNG decoder handles all five filters")
+
+# in(number) -> push 2 -> mul -> out(number), then the light-blue L boxes the pointer in.
+PROGRAM = ["FFC0C0 0000C0 0000C0 C0C0FF C000C0 C0C0FF",
+           "000000 000000 000000 000000 C0C0FF C0C0FF"]
+check(arena.run_piet(6, 2, pixels(PROGRAM), b"21\n") == b"42", "Piet program runs")
+WHITE_FIRST = ["FFC0C0 FFFFFF FFC0C0 0000C0 0000C0 C0C0FF C000C0 C0C0FF",  # white crossed, no command
+               "000000 000000 000000 000000 000000 000000 C0C0FF C0C0FF"]
+check(arena.run_piet(8, 2, pixels(WHITE_FIRST), b"21\n") == b"42", "sliding through white runs no command")
+# EOF: in(number) is ignored, push 2 leaves [2], mul lacks a second value so it's ignored too
+check(arena.run_piet(6, 2, pixels(PROGRAM), b"") == b"2", "impossible commands are ignored")
+try:
+    arena.run_piet(1, 1, [(1, 2, 3)], b"")
+    check(False, "a non-Piet colour should raise")
+except arena.EntryError as e:
+    check("not a Piet colour" in str(e), f"non-Piet colour message: {e}")
+
+png(Y / "05/a.me.png", PROGRAM)
+png(Y / "05/b.me.big.png", PROGRAM, scale=3)  # read at codel size 1 it would print 378
+write("05/input", "21\n")
+write("05/answers", "42\n42\n")
+code, out = score("2000", "5")
+check(code == 0 and "05/a.me.png  ok  solved" in out and "05/b.me.big.png  ok  solved" in out,
+      "Piet entries solve, codel size detected", out)
+day5 = board().split("## Day 05")[1]
+check('<img src="05/a.me.png" alt="a.me.png" width="318" style="image-rendering: pixelated">' in day5,
+      "Piet image embedded, scaled crisply", day5)
+check('<img src="05/b.me.big.png" alt="b.me.big.png" width="306"' in day5, "big image scaled", day5)
+
 shutil.rmtree(TMP)
 print("selftest ok")

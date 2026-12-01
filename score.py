@@ -10,15 +10,18 @@ import datetime
 import glob
 import hashlib
 import json
+import math
 import os
 import re
 import shlex
 import shutil
 import signal
+import struct
 import subprocess
 import sys
 import tempfile
 import time
+import zlib
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -48,6 +51,8 @@ LANGS = {
     # Free track: checked, never measured (the numbers would describe our interpreter).
     "bf": {"name": "Brainfuck", "free": True, "version": "score.py bf 1",
            "interp": lambda path, stdin: run_bf(path.read_text(errors="replace"), stdin)},
+    "png": {"name": "Piet", "free": True, "version": "score.py piet 1",
+            "interp": lambda path, stdin: run_piet(*read_png(path), stdin)},
 }
 
 # (record key, board title, extra columns shown when any row on the board has them)
@@ -129,6 +134,186 @@ def run_bf(code, stdin):
             pos += 1
         pc += 1
     return bytes(out)
+
+
+def read_png(path):
+    """Decode an 8-bit RGB or RGBA PNG. Returns (width, height, row-major RGB tuples)."""
+    data = Path(path).read_bytes()
+    if data[:8] != b"\x89PNG\r\n\x1a\n":
+        raise EntryError("not a PNG file")
+    pos, idat, ihdr = 8, [], None
+    while pos + 8 <= len(data):
+        length, kind = struct.unpack(">I4s", data[pos:pos + 8])
+        body = data[pos + 8:pos + 8 + length]
+        pos += 12 + length
+        if kind == b"IHDR":
+            ihdr = struct.unpack(">IIBBBBB", body)
+        elif kind == b"IDAT":
+            idat.append(body)
+        elif kind == b"IEND":
+            break
+    if not ihdr or ihdr[2] != 8 or ihdr[3] not in (2, 6) or ihdr[6]:
+        raise EntryError("unsupported PNG: re-save it as 8-bit RGB(A), not interlaced")
+    w, h, bpp = ihdr[0], ihdr[1], 3 if ihdr[3] == 2 else 4
+    raw, stride = zlib.decompress(b"".join(idat)), w * bpp
+    prev, px, i = bytearray(stride), [], 0
+    for _ in range(h):
+        f, line = raw[i], bytearray(raw[i + 1:i + 1 + stride])
+        i += 1 + stride
+        for x in range(stride):  # undo the per-row filter
+            a = line[x - bpp] if x >= bpp else 0
+            b, c = prev[x], (prev[x - bpp] if x >= bpp else 0)
+            if f == 1:
+                line[x] = (line[x] + a) & 255
+            elif f == 2:
+                line[x] = (line[x] + b) & 255
+            elif f == 3:
+                line[x] = (line[x] + (a + b) // 2) & 255
+            elif f == 4:
+                p = a + b - c
+                pa, pb, pc = abs(p - a), abs(p - b), abs(p - c)
+                line[x] = (line[x] + (a if pa <= pb and pa <= pc else b if pb <= pc else c)) & 255
+        px += [tuple(line[x:x + 3]) for x in range(0, stride, bpp)]
+        prev = line
+    return w, h, px
+
+
+PIET = {}  # RGB -> (hue 0-5, lightness 0 light / 1 normal / 2 dark)
+for _light, _row in enumerate(["FFC0C0 FFFFC0 C0FFC0 C0FFFF C0C0FF FFC0FF",
+                               "FF0000 FFFF00 00FF00 00FFFF 0000FF FF00FF",
+                               "C00000 C0C000 00C000 00C0C0 0000C0 C000C0"]):
+    for _hue, _hex in enumerate(_row.split()):
+        PIET[tuple(bytes.fromhex(_hex))] = (_hue, _light)
+WHITE, BLACK = (255, 255, 255), (0, 0, 0)
+DX, DY = (1, 0, -1, 0), (0, 1, 0, -1)  # direction pointer: right, down, left, up
+NUMBER = re.compile(r"\s*([+-]?\d+)")
+
+
+def codel_size(w, h, px):
+    """The gcd of every same-colour run along rows and columns."""
+    g = 0
+    for lines in ([px[y * w:(y + 1) * w] for y in range(h)], [px[x::w] for x in range(w)]):
+        for line in lines:
+            run = 1
+            for a, b in zip(line, line[1:]):
+                if a == b:
+                    run += 1
+                else:
+                    g, run = math.gcd(g, run), 1
+            g = math.gcd(g, run)
+            if g == 1:
+                return 1
+    return g
+
+
+def run_piet(w, h, px, stdin):
+    """Piet with any codel size. Colours outside the 20 Piet colours are an error. Commands
+    that can't be performed are ignored: too few values, division by zero, in() at EOF.
+    div floors and mod takes the divisor's sign. White is crossed as in the 2008 spec."""
+    g = codel_size(w, h, px)
+    W, H = w // g, h // g
+    grid = [px[y * g * w + x * g] for y in range(H) for x in range(W)]
+    for i, c in enumerate(grid):
+        if c not in PIET and c not in (WHITE, BLACK):
+            raise EntryError(f"pixel ({i % W * g}, {i // W * g}) is #{bytes(c).hex()}, not a Piet colour")
+    label, blocks = [-1] * (W * H), []  # block: (size, colour, exit codel per [dp][cc])
+    for start in range(W * H):
+        if label[start] >= 0 or grid[start] in (WHITE, BLACK):
+            continue
+        label[start], todo, cells = len(blocks), [start], []
+        while todo:
+            i = todo.pop()
+            cells.append((i % W, i // W))
+            for nx, ny in ((i % W + 1, i // W), (i % W - 1, i // W), (i % W, i // W + 1), (i % W, i // W - 1)):
+                j = ny * W + nx
+                if 0 <= nx < W and 0 <= ny < H and label[j] < 0 and grid[j] == grid[start]:
+                    label[j] = len(blocks)
+                    todo.append(j)
+        exits = []
+        for dp in range(4):
+            far = max(DX[dp] * x + DY[dp] * y for x, y in cells)
+            edge = [(x, y) for x, y in cells if DX[dp] * x + DY[dp] * y == far]
+            # the codel chooser picks the edge codel furthest to the CC side of the DP
+            exits.append([max(edge, key=lambda c, d=(dp + side) % 4: DX[d] * c[0] + DY[d] * c[1])
+                          for side in (3, 1)])
+        blocks.append((len(cells), grid[start], exits))
+
+    def colour(x, y):
+        return grid[y * W + x] if 0 <= x < W and 0 <= y < H else BLACK
+
+    x = y = dp = cc = pos = ticks = 0
+    stack, out, text = [], [], stdin.decode(errors="replace")
+    deadline = time.monotonic() + TIMEOUT
+    if colour(0, 0) == BLACK:
+        return b""
+    while True:
+        ticks += 1
+        if not ticks & 0xFFFF and time.monotonic() > deadline:
+            raise EntryError(f"timed out after {TIMEOUT} s")
+        if colour(x, y) == WHITE:  # slide; on a restriction toggle CC and turn DP
+            seen = set()
+            while colour(x, y) == WHITE:
+                if (x, y, dp) in seen:
+                    return "".join(out).encode()
+                seen.add((x, y, dp))
+                if colour(x + DX[dp], y + DY[dp]) == BLACK:
+                    cc, dp = cc ^ 1, (dp + 1) % 4
+                else:
+                    x, y = x + DX[dp], y + DY[dp]
+            continue  # white to colour runs no command
+        size, here, exits = blocks[label[y * W + x]]
+        for attempt in range(8):
+            nx, ny = exits[dp][cc][0] + DX[dp], exits[dp][cc][1] + DY[dp]
+            there = colour(nx, ny)
+            if there != BLACK:
+                break
+            if attempt % 2:
+                dp = (dp + 1) % 4
+            else:
+                cc ^= 1
+        else:
+            return "".join(out).encode()  # boxed in: the program ends
+        x, y = nx, ny
+        if there == WHITE:
+            continue
+        op = ((PIET[there][0] - PIET[here][0]) % 6, (PIET[there][1] - PIET[here][1]) % 3)
+        n = len(stack)
+        if op == (0, 1):
+            stack.append(size)
+        elif op == (0, 2) and n:
+            stack.pop()
+        elif op in ((1, 0), (1, 1), (1, 2), (2, 0), (2, 1), (3, 0)) and n >= 2:
+            a, b = stack[-2], stack[-1]
+            if op in ((2, 0), (2, 1)) and b == 0:
+                continue
+            stack[-2:] = [{(1, 0): lambda: a + b, (1, 1): lambda: a - b, (1, 2): lambda: a * b,
+                           (2, 0): lambda: a // b, (2, 1): lambda: a % b,
+                           (3, 0): lambda: int(a > b)}[op]()]
+        elif op == (2, 2) and n:
+            stack[-1] = int(not stack[-1])
+        elif op == (3, 1) and n:
+            dp = (dp + stack.pop()) % 4
+        elif op == (3, 2) and n:
+            cc ^= abs(stack.pop()) % 2
+        elif op == (4, 0) and n:
+            stack.append(stack[-1])
+        elif op == (4, 1) and n >= 2 and 0 <= stack[-2] <= n - 2:
+            rolls, depth = stack.pop(), stack.pop()
+            if depth and rolls % depth:
+                r = rolls % depth
+                stack[-depth:] = stack[-r:] + stack[-depth:-r]
+        elif op == (4, 2):
+            m = NUMBER.match(text, pos)
+            if m:
+                stack.append(int(m[1]))
+                pos = m.end()
+        elif op == (5, 0) and pos < len(text):
+            stack.append(ord(text[pos]))
+            pos += 1
+        elif op == (5, 1) and n:
+            out.append(str(stack.pop()))
+        elif op == (5, 2) and n and 0 <= stack[-1] <= 0x10FFFF:
+            out.append(chr(stack.pop()))
 
 
 def expand(argv, **subs):
@@ -320,8 +505,8 @@ def render_board(metric, title, extras, board):
     return lines + [""]
 
 
-def render(year, results):
-    lines = [f"# Advent of Code {year}", "",
+def render(year_dir, results):
+    lines = [f"# Advent of Code {year_dir.name}", "",
              "Generated by `score.py` from `results.json`, so don't edit it by hand. Lower wins on every",
              "board. `#` ranks across all languages, `in lang` within the entry's language. Wall time",
              "is shown but never ranked. Every number comes from the maintainer's machine (macOS on",
@@ -344,17 +529,21 @@ def render(year, results):
                 lines += render_board(metric, title, extras, board)
         free = sorted(k for k, _ in groups[day, part] if LANGS[parse_key(k)[3]].get("free"))
         if free:
-            lines += render_free(free)
+            lines += render_free(year_dir, free)
     return "\n".join(lines).rstrip() + "\n"
 
 
-def render_free(keys):
-    """The free track has no board: one Solved line."""
-    items = []
+def render_free(year_dir, keys):
+    """The free track has no board: one Solved line, then every Piet image, scaled up crisply."""
+    items, images = [], []
     for key in keys:
         _, _, author, ext = parse_key(key)
         items.append(f"{key.split('/')[1]} ({LANGS[ext]['name']}, {author_cell(author)})")
-    return ["**Solved, free track:** " + " · ".join(items), ""]
+        if ext == "png" and (year_dir / key).exists():
+            w = struct.unpack(">I", (year_dir / key).read_bytes()[16:20])[0]
+            images.append(f'<img src="{key}" alt="{key.split("/")[1]}" width="{w * max(1, 320 // w)}"'
+                          ' style="image-rendering: pixelated">')
+    return ["**Solved, free track:** " + " · ".join(items), ""] + ([" ".join(images), ""] if images else [])
 
 
 # ---------------------------------------------------------------- main
@@ -382,7 +571,7 @@ def main(argv):
         results = {k: v for k, v in results.items() if k.split("/")[0] in all_days}
     ok = all([score_day(year_dir, day, results, force, only) for day in days])
     results_path.write_text(json.dumps(results, indent=1, sort_keys=True) + "\n")
-    (year_dir / "RESULTS.md").write_text(render(year_dir.name, results))
+    (year_dir / "RESULTS.md").write_text(render(year_dir, results))
     return 0 if ok else 1
 
 

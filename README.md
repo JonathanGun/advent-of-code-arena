@@ -35,7 +35,9 @@ compare across languages with that in mind.
 Some languages turn every number into a measurement of the interpreter rather than the
 entry. Those get no board. An entry only has to print the right answer, and then it is
 listed as solved under its day and part. For Brainfuck, getting there is the whole
-challenge.
+challenge. A Piet program is also a picture, so the aim there is a good-looking one
+(symmetry, patterns, a drawing that happens to run), judged by eye: the results page shows
+every solved Piet image.
 
 ## Languages
 
@@ -47,6 +49,7 @@ challenge.
 | `.go` | Go | `-trimpath "-ldflags=-s -w"` | the binary |
 | `.sql` | SQL on SQLite (the `sqlite3` that ships with macOS) | (not compiled) | `sqlite3 :memory: ".read entry.sql"` |
 | `.bf` | Brainfuck, free track | (not compiled) | interpreter inside `score.py` |
+| `.png` | [Piet](https://www.dangermouse.net/esoteric/piet.html), free track | (not compiled) | interpreter inside `score.py` |
 
 SQL is the "wrong tool" language: no install, plain-text source, 64-bit integers, and
 recursive CTEs make it a full programming language.
@@ -130,6 +133,25 @@ SELECT max(total) FROM lines;
 
 The interpreter runs about 17 million commands per second, so the 60-second limit allows
 roughly a billion commands.
+
+### Piet entries
+
+`score.py` interprets Piet itself. It follows the
+[spec](https://www.dangermouse.net/esoteric/piet.html), with these choices where the spec
+leaves room:
+
+- Save the program as an 8-bit RGB or RGBA PNG, not interlaced. Any codel size works:
+  `score.py` takes the greatest common divisor of all same-colour runs, so draw it as big
+  as you like.
+- Only the 20 Piet colours are allowed. Any other colour is an error that names the pixel.
+- White is crossed as in the 2008 revision of the spec: slide straight, and on hitting a
+  wall toggle the codel chooser and turn the direction pointer.
+- A command that can't be carried out is ignored: too few values on the stack, division
+  by zero, or `in` at the end of the input. To detect the end of the input, push a
+  sentinel before reading.
+- `div` rounds down (floor division), and `mod` takes the sign of the divisor.
+- `in(number)` skips whitespace and reads an optionally signed integer. `in(char)` reads
+  one character.
 
 ## How scoring works
 
