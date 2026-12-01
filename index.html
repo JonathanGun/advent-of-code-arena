@@ -5,362 +5,218 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Advent of Code Arena</title>
 <meta name="description" content="Advent of Code, but I'm bored because AI can just solve it in fraction of seconds. So I invented more metrics to achieve">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Azeret+Mono:wght@400;500;700&family=Big+Shoulders+Display:wght@600;800;900&display=swap" rel="stylesheet">
 <style>
-:root {
-  color-scheme: dark;
-  --bg: #090b0f;
-  --panel: #10131a;
-  --panel-2: #151923;
-  --line: #222834;
-  --text: #ece7db;
-  --muted: #868d99;
-  --amber: #ffb53a;
-  --amber-glow: rgba(255, 181, 58, .32);
-  --steel: #c7d0dc;
-  --copper: #dc8a55;
-  --display: "Big Shoulders Display", Impact, "Arial Narrow", sans-serif;
-  --mono: "Azeret Mono", ui-monospace, Menlo, monospace;
-}
+:root { color-scheme: light dark; --bg: #fff; --fg: #111; --muted: #8c8c8c; --line: #ebebeb; --soft: #f5f5f5; }
+@media (prefers-color-scheme: dark) { :root { --bg: #0f0f0f; --fg: #e6e6e6; --muted: #777; --line: #222; --soft: #181818; } }
 * { box-sizing: border-box; }
-html { background: var(--bg); }
-body {
-  margin: 0;
-  color: var(--text);
-  font: 400 14px/1.5 var(--mono);
-  background:
-    radial-gradient(1200px 420px at 50% -120px, rgba(255, 181, 58, .14), transparent 70%),
-    radial-gradient(circle at 1px 1px, rgba(255, 255, 255, .045) 1px, transparent 0) 0 0 / 14px 14px,
-    var(--bg);
-  min-height: 100vh;
-}
-a { color: inherit; }
-.wrap { max-width: 1180px; margin: 0 auto; padding: 0 16px; }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 13px/1.6 ui-monospace, "SF Mono", Menlo, Consolas, monospace; }
+a { color: inherit; text-decoration: none; }
+a:hover { text-decoration: underline; text-underline-offset: 3px; }
+button, select { font: inherit; color: inherit; }
+button:focus-visible, select:focus-visible, summary:focus-visible { outline: 1px solid var(--fg); outline-offset: 2px; }
+.wrap { max-width: 880px; margin: 0 auto; padding: 0 16px; }
 
-/* ---------- header */
-.top { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; padding: 40px 0 28px; flex-wrap: wrap; }
-.kicker { font-size: 12px; letter-spacing: .32em; text-transform: uppercase; color: var(--amber); }
-h1 {
-  margin: 4px 0 10px;
-  font: 900 clamp(76px, 15vw, 168px)/.82 var(--display);
-  text-transform: uppercase;
-  letter-spacing: .01em;
-  background: radial-gradient(circle, var(--amber) 58%, transparent 62%) 0 0 / 7px 7px;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  filter: drop-shadow(0 0 22px var(--amber-glow));
-}
-.tagline { margin: 0; max-width: 52ch; color: var(--muted); }
-.nav { display: flex; align-items: center; gap: 12px; }
-.season { flex: none; display: flex; align-items: center; gap: 10px; padding-left: 12px; border-left: 1px solid var(--line); }
-.season span { font-size: 10px; letter-spacing: .28em; text-transform: uppercase; color: var(--muted); }
-.season select {
-  appearance: none;
-  font: 800 22px/1 var(--display);
-  color: var(--text);
-  background: var(--panel) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23ffb53a' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 14px center;
-  border: 1px solid var(--line);
-  border-radius: 6px;
-  padding: 6px 34px 4px 10px;
-  cursor: pointer;
-}
-.season select:focus-visible, .tab:focus-visible, .chip:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
+header { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; padding: 40px 0 28px; }
+h1 { margin: 0; font-size: 14px; font-weight: 600; }
+.sub { margin: 4px 0 0; color: var(--muted); max-width: 62ch; }
+select { background: var(--bg); border: 1px solid var(--line); border-radius: 4px; padding: 3px 6px; cursor: pointer; }
 
-/* ---------- tabs and filters */
-.bar {
-  position: sticky; top: 0; z-index: 5;
-  background: rgba(9, 11, 15, .82);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
-}
-.tabs { flex: 1; min-width: 0; display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; }
-.tabs::-webkit-scrollbar { display: none; }
-.tab {
-  flex: none;
-  display: flex; align-items: baseline; gap: 8px;
-  padding: 14px 16px 12px;
-  font: 800 19px/1 var(--display);
-  letter-spacing: .06em;
-  text-transform: uppercase;
-  color: var(--muted);
-  background: none;
-  border: 0;
-  border-bottom: 3px solid transparent;
-  cursor: pointer;
-}
-.tab small { font: 500 11px/1 var(--mono); letter-spacing: 0; }
-.tab:hover { color: var(--text); }
-.tab[aria-selected="true"] { color: var(--amber); border-bottom-color: var(--amber); text-shadow: 0 0 18px var(--amber-glow); }
-.tab.free { margin-left: auto; }
-.langs { display: flex; gap: 8px; flex-wrap: wrap; padding: 18px 0 4px; }
-.langs:empty { display: none; }
-.chip {
-  font: 500 12px/1 var(--mono);
-  color: var(--muted);
-  background: var(--panel);
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  padding: 7px 12px;
-  cursor: pointer;
-}
-.chip b { color: var(--text); font-weight: 500; margin-left: 4px; }
-.chip[aria-pressed="true"] { color: #1a1205; background: var(--amber); border-color: var(--amber); }
-.chip[aria-pressed="true"] b { color: #1a1205; }
-.hint { color: var(--muted); font-size: 12px; padding: 14px 0 0; margin: 0; }
+.row-nav { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.pick { display: flex; flex-wrap: wrap; gap: 2px; }
+.pick button { min-width: 2.4em; padding: 3px 6px; border: 0; border-radius: 4px; background: none; color: var(--muted); cursor: pointer; }
+.pick button:hover:not(:disabled) { color: var(--fg); }
+.pick button[aria-current="true"] { background: var(--soft); color: var(--fg); font-weight: 600; }
+.pick button:disabled { opacity: .3; cursor: default; }
+.label { color: var(--muted); margin-right: 6px; }
 
-/* ---------- days and boards */
-.day { padding: 30px 0 8px; animation: rise .5s cubic-bezier(.2, .7, .2, 1) both; }
-.day-head { display: flex; align-items: baseline; gap: 12px; margin: 0 0 14px; }
-.day-head span { font: 600 15px/1 var(--display); letter-spacing: .3em; text-transform: uppercase; color: var(--muted); }
-.day-head b { font: 900 56px/.8 var(--display); color: transparent; -webkit-text-stroke: 1.5px var(--text); }
-.day-head a { margin-left: auto; font-size: 12px; color: var(--muted); text-decoration: none; }
-.day-head a:hover { color: var(--amber); }
-.parts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); gap: 16px; }
-.part { background: linear-gradient(180deg, var(--panel-2), var(--panel)); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
-.part-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 14px 16px 10px; border-bottom: 1px solid var(--line); }
-.part-head h3 { margin: 0; font: 800 22px/1 var(--display); letter-spacing: .08em; text-transform: uppercase; }
-.part-head small { color: var(--muted); font-size: 11px; text-align: right; }
-.rows { list-style: none; margin: 0; padding: 4px 0; }
-.row {
-  display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; gap: 4px 12px; align-items: center;
-  padding: 10px 16px;
-  border-bottom: 1px solid rgba(34, 40, 52, .6);
-  animation: rise .45s cubic-bezier(.2, .7, .2, 1) both;
-  animation-delay: calc(var(--i, 0) * 32ms);
-}
-.row:last-child { border-bottom: 0; }
-.row:hover { background: rgba(255, 255, 255, .025); }
-.rank {
-  width: 30px; height: 30px; display: grid; place-items: center;
-  font: 800 17px/1 var(--display);
-  border: 1px solid var(--line); border-radius: 6px; color: var(--muted);
-}
-.r1 .rank { color: #1a1205; background: var(--amber); border-color: var(--amber); box-shadow: 0 0 16px var(--amber-glow); }
-.r2 .rank { color: var(--steel); border-color: var(--steel); }
-.r3 .rank { color: var(--copper); border-color: var(--copper); }
-.who { min-width: 0; }
-.entry { font-weight: 500; text-decoration: none; overflow-wrap: anywhere; }
-.entry:hover { color: var(--amber); text-decoration: underline; text-underline-offset: 3px; }
-.lang { margin-left: 8px; font-size: 10px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); border: 1px solid var(--line); border-radius: 4px; padding: 2px 5px; vertical-align: 1px; white-space: nowrap; }
-.meta { margin-top: 3px; font-size: 11px; color: var(--muted); overflow-wrap: break-word; }
-.meta.tool { margin-top: 2px; font-size: 10.5px; color: #626a77; }
-.meta code span { white-space: nowrap; }
-.meta a { text-decoration: none; color: var(--text); }
-.meta a:hover { color: var(--amber); }
-.meta code { font: inherit; color: #b9b3a6; background: rgba(255, 255, 255, .04); padding: 0 4px; border-radius: 3px; }
-.val { text-align: right; font-variant-numeric: tabular-nums; }
-.val b { font-weight: 700; font-size: 15px; }
-.r1 .val b { color: var(--amber); }
-.bar-track { display: block; width: 120px; max-width: 28vw; height: 3px; margin: 6px 0 0 auto; background: var(--line); border-radius: 2px; overflow: hidden; }
-.bar-fill { display: block; height: 100%; width: var(--w); margin-left: auto; background: var(--muted); border-radius: 2px; }
-.r1 .bar-fill { background: var(--amber); }
+.side { display: flex; align-items: center; gap: 16px; }
+.tabs { display: flex; gap: 28px; margin-top: 24px; border-bottom: 1px solid var(--line); overflow-x: auto; scrollbar-width: none; }
+.tab { flex: none; padding: 0 0 10px; border: 0; border-bottom: 2px solid transparent; margin-bottom: -1px; background: none; text-align: left; color: var(--muted); cursor: pointer; }
+.tab small { display: block; font-size: 11px; }
+.tab b { display: block; font-size: 17px; font-weight: 500; }
+.tab[aria-selected="true"] { color: var(--fg); border-bottom-color: var(--fg); }
 
-/* ---------- free track */
-.gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); gap: 14px; padding: 16px; }
-.card { margin: 0; display: flex; flex-direction: column; gap: 10px; animation: rise .45s cubic-bezier(.2, .7, .2, 1) both; animation-delay: calc(var(--i, 0) * 50ms); }
-.frame { display: grid; place-items: center; min-height: 180px; padding: 18px; border-radius: 6px; background: #f3efe6; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .08), 0 10px 30px rgba(0, 0, 0, .35); overflow: hidden; }
-.frame img { display: block; max-width: 100%; image-rendering: pixelated; image-rendering: crisp-edges; }
-.tape {
-  height: 180px; margin: 0; padding: 12px; overflow: hidden;
-  font: 500 11px/1.35 var(--mono); color: var(--amber); word-break: break-all; white-space: pre-wrap;
-  background: #07080b; border: 1px solid var(--line); border-radius: 6px;
-  -webkit-mask-image: linear-gradient(180deg, #000 55%, transparent);
-  mask-image: linear-gradient(180deg, #000 55%, transparent);
-}
-.card figcaption { font-size: 12px; color: var(--muted); }
-.card figcaption a { color: var(--text); text-decoration: none; font-weight: 500; }
-.card figcaption a:hover { color: var(--amber); }
+.list { margin-top: 4px; }
+.cols, .entry > summary { display: grid; grid-template-columns: 3ch minmax(0, 1fr) 13ch 13ch; gap: 12px; align-items: baseline; }
+.timed .cols, .timed .entry > summary { grid-template-columns: 3ch minmax(0, 1fr) 13ch 7ch 13ch; }
+.cols { padding: 10px 0 6px; color: var(--muted); font-size: 11px; }
+.entry { border-top: 1px solid var(--line); }
+.entry > summary { padding: 9px 0; list-style: none; cursor: pointer; }
+.entry > summary::-webkit-details-marker { display: none; }
+.entry > summary:hover { background: var(--soft); }
+.rank, .muted { color: var(--muted); }
+.r1 .rank { color: var(--fg); }
+.name { overflow-wrap: anywhere; }
+.num { text-align: right; font-variant-numeric: tabular-nums; }
+.r1 .val { font-weight: 700; }
+.more { padding: 0 0 12px calc(3ch + 12px); color: var(--muted); font-size: 12px; overflow-wrap: anywhere; }
+.more code { font: inherit; }
+.more code span { white-space: nowrap; }
 
-.empty { padding: 60px 0; text-align: center; color: var(--muted); }
-.empty b { display: block; font: 800 34px/1 var(--display); letter-spacing: .06em; text-transform: uppercase; color: var(--text); margin-bottom: 8px; }
+.gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); gap: 24px; margin-top: 24px; }
+figure { margin: 0; }
+.art { display: grid; place-items: center; height: 200px; padding: 16px; border: 1px solid var(--line); border-radius: 4px; overflow: hidden; }
+.art img { max-width: 100%; image-rendering: pixelated; }
+.art pre { width: 100%; height: 100%; margin: 0; font-size: 10px; line-height: 1.3; color: var(--muted); white-space: pre-wrap; word-break: break-all;
+  -webkit-mask-image: linear-gradient(#000 40%, transparent); mask-image: linear-gradient(#000 40%, transparent); }
+figcaption { margin-top: 8px; color: var(--muted); font-size: 12px; }
+figcaption a { color: var(--fg); }
 
-footer { margin-top: 48px; padding: 24px 0 40px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
-footer a { color: var(--text); text-decoration: none; }
-footer a:hover { color: var(--amber); }
-footer nav { display: flex; gap: 18px; }
-
-@keyframes rise { from { opacity: 0; transform: translateY(8px); } }
-@media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+.empty { padding: 48px 0; color: var(--muted); }
+footer { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-top: 56px; padding: 20px 0 40px; border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; }
+footer nav { display: flex; gap: 16px; }
 @media (max-width: 600px) {
-  .top { padding-top: 28px; }
-  .tab { padding: 12px 12px 10px; font-size: 17px; }
-  .tab.free { margin-left: 0; }
-  .season span { display: none; }
-  .season { padding-left: 8px; }
-  .row { padding: 10px 12px; gap: 4px 10px; }
-  .bar-track { width: 72px; }
+  header { padding-top: 24px; }
+  .cols, .entry > summary { grid-template-columns: 3ch minmax(0, 1fr) 12ch; }
+  .timed .cols, .timed .entry > summary { grid-template-columns: 3ch minmax(0, 1fr) 6ch 12ch; }
+  .who { display: none; }
+  .pick button { min-width: 0; padding: 3px 5px; }
+  .tabs { gap: 20px; }
 }
 </style>
 </head>
 <body>
 <div class="wrap">
-  <header class="top">
+  <header>
     <div>
-      <div class="kicker">Advent of Code</div>
-      <h1>Arena</h1>
-      <p class="tagline">Advent of Code, but I'm bored because AI can just solve it in fraction of seconds. So I invented more metrics to achieve</p>
+      <h1>advent-of-code-arena</h1>
+      <p class="sub">Advent of Code, but I'm bored because AI can just solve it in fraction of seconds. So I invented more metrics to achieve</p>
     </div>
+    <select id="year" aria-label="Season"></select>
   </header>
-</div>
-<div class="bar"><div class="wrap nav">
-  <nav class="tabs" id="tabs" role="tablist" aria-label="Boards"></nav>
-  <label class="season"><span>Season</span><select id="year"></select></label>
-</div></div>
-<div class="wrap">
-  <div class="langs" id="langs" role="group" aria-label="Filter by language"></div>
-  <p class="hint" id="hint"></p>
-  <main id="board"><p class="empty">Loading the boards…</p></main>
+  <div class="row-nav">
+    <div class="pick" id="days" aria-label="Day"></div>
+    <div class="side"><div class="pick" id="parts" aria-label="Part"></div><select id="lang" aria-label="Language"></select></div>
+  </div>
+  <nav class="tabs" id="tabs" role="tablist" aria-label="Board"></nav>
+  <main id="board"><p class="empty">Loading…</p></main>
   <footer>
-    <span>Measured on macOS (Apple silicon) with <code>/usr/bin/time -l</code>, on the maintainer's puzzle input. Lower wins. Wall time is shown, never ranked.</span>
+    <span>Lower wins. Measured with /usr/bin/time -l on macOS.</span>
     <nav id="links"></nav>
   </footer>
 </div>
 <script>
-const HINTS = {
-  instructions: "CPU instructions retired, lowest of 3 runs. An interpreted language pays for its interpreter's startup too.",
-  memory: "Maximum resident set size, in bytes.",
-  bytes: "Exact source file size, comments and build line included.",
-  binary: "Size of the stripped binary, in bytes. Compiled languages only.",
-  free: "Brainfuck and Piet only have to print the right answer. Piet programs are pictures, so judge those by eye.",
-};
+const LABEL = {instructions: "Instructions", memory: "Peak memory", bytes: "Source", binary: "Binary", free: "Free track"};
+const TABS = Object.keys(LABEL);
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
-let D, state = {};
+let D, S = {};
+
+function short(tab, v) {  // 13382639 -> 13.4M, 1409024 -> 1.41 MB, 79 -> 79 B
+  const units = tab === "instructions" ? ["", "K", "M", "B"] : [" B", " KB", " MB", " GB"];
+  let i = 0;
+  while (v >= 1000 && i < units.length - 1) { v /= 1000; i++; }
+  return (i ? +v.toPrecision(3) : v) + units[i];
+}
+const days = () => D.years[S.year] || {};
+const here = () => (days()[S.day] || {})[S.part] || {};
+const rows = tab => (here()[tab] || []).filter(r => !S.lang || r.lang === S.lang);
+const latestDay = y => Object.keys(D.years[y] || {}).sort().pop() || "01";
 
 function readHash() {
-  const [year, tab, lang] = decodeURIComponent(location.hash.slice(1)).split("/");
-  const years = Object.keys(D.years).sort().reverse();
-  const tabs = [...D.metrics.map(m => m.key), "free"];
-  state = {
-    year: years.includes(year) ? year : years[0],
-    tab: tabs.includes(tab) ? tab : "instructions",
-    lang: lang && D.langs[lang] ? lang : "",
-  };
+  const [year, day, part, tab, lang] = decodeURIComponent(location.hash.slice(1)).split("/");
+  const years = Object.keys(D.years).sort();
+  S.year = years.includes(year) ? year : years[years.length - 1];
+  S.day = D.years[S.year] && D.years[S.year][day] ? day : latestDay(S.year);
+  S.part = part === "b" ? "b" : "a";
+  S.tab = TABS.includes(tab) ? tab : "instructions";
+  S.lang = D.langs[lang] ? lang : "";
 }
 function go(change) {
-  Object.assign(state, change);
-  history.replaceState(null, "", "#" + [state.year, state.tab, state.lang].filter(Boolean).join("/"));
+  Object.assign(S, change);
+  history.replaceState(null, "", "#" + [S.year, S.day, S.part, S.tab, S.lang].filter(Boolean).join("/"));
   render();
-}
-
-function rowsOf(tab) {  // [[day, part, rows]] for the current year, newest day first
-  const out = [];
-  const year = D.years[state.year] || {};
-  for (const day of Object.keys(year).sort().reverse())
-    for (const part of ["a", "b"])
-      if (year[day][part] && year[day][part][tab]) out.push([day, part, year[day][part][tab]]);
-  return out;
 }
 
 function render() {
   const years = Object.keys(D.years).sort().reverse();
-  $("year").innerHTML = years.map(y => `<option${y === state.year ? " selected" : ""}>${y}</option>`).join("");
-  if (!years.length) $("year").innerHTML = "<option>—</option>";
+  $("year").innerHTML = years.map(y => `<option${y === S.year ? " selected" : ""}>${y}</option>`).join("") || "<option>—</option>";
 
-  const tabs = [...D.metrics, {key: "free", title: "Free track"}];
-  $("tabs").innerHTML = tabs.map(t => {
-    const n = rowsOf(t.key).reduce((s, [, , rows]) => s + rows.length, 0);
-    return `<button class="tab${t.key === "free" ? " free" : ""}" role="tab" aria-selected="${t.key === state.tab}" data-tab="${t.key}">${esc(t.title)}<small>${n}</small></button>`;
+  const last = Math.max(+S.year >= 2025 ? 12 : 25, ...Object.keys(days()).map(Number));
+  $("days").innerHTML = `<span class="label">day</span>` + Array.from({length: last}, (_, i) => {
+    const d = String(i + 1).padStart(2, "0");
+    return `<button data-day="${d}" aria-current="${d === S.day}"${days()[d] ? "" : " disabled"}>${i + 1}</button>`;
+  }).join("");
+  $("parts").innerHTML = `<span class="label">part</span>` + ["a", "b"].map(p =>
+    `<button data-part="${p}" aria-current="${p === S.part}"${(days()[S.day] || {})[p] ? "" : " disabled"}>${p.toUpperCase()}</button>`).join("");
+
+  const scored = [...new Set(TABS.slice(0, 4).flatMap(t => (here()[t] || []).map(r => r.lang)))];
+  if (S.lang && !scored.includes(S.lang) && S.tab !== "free") S.lang = "";
+  $("lang").innerHTML = `<option value="">all languages</option>` +
+    scored.map(l => `<option value="${l}"${l === S.lang ? " selected" : ""}>${esc(D.langs[l].name)}</option>`).join("");
+  $("lang").hidden = S.tab === "free" || scored.length < 2;
+
+  $("tabs").innerHTML = TABS.map(t => {
+    const rs = t === "free" ? here().free || [] : rows(t);
+    const best = !rs.length ? "—" : t === "free" ? [...new Set(rs.map(r => D.langs[r.lang].name))].join(", ") : short(t, rs[0].value);
+    return `<button class="tab" role="tab" data-tab="${t}" aria-selected="${t === S.tab}"><small>${LABEL[t]}</small><b>${esc(best)}</b></button>`;
   }).join("");
 
-  const groups = rowsOf(state.tab);
-  const counts = {};
-  for (const [, , rows] of groups) for (const r of rows) counts[r.lang] = (counts[r.lang] || 0) + 1;
-  if (state.lang && !counts[state.lang]) state.lang = "";
-  const langs = Object.keys(D.langs).filter(l => counts[l]);
-  $("langs").innerHTML = state.tab === "free" || langs.length < 2 ? "" :
-    [`<button class="chip" data-lang="" aria-pressed="${!state.lang}">All</button>`,
-     ...langs.map(l => `<button class="chip" data-lang="${l}" aria-pressed="${l === state.lang}">${esc(D.langs[l].name)}<b>${counts[l]}</b></button>`)].join("");
-  $("hint").textContent = HINTS[state.tab] || "";
-
-  if (!groups.length) {
-    $("board").innerHTML = `<div class="empty"><b>Nothing here yet</b>No solved entries on this board for ${esc(state.year || "this season")}.</div>`;
-    return;
-  }
-  const days = {};
-  for (const [day, part, rows] of groups) (days[day] = days[day] || []).push([part, rows]);
-  $("board").innerHTML = Object.keys(days).sort().reverse().map(day => `
-    <section class="day">
-      <h2 class="day-head"><span>Day</span><b>${day}</b>
-        <a href="https://adventofcode.com/${state.year}/day/${+day}" rel="noopener">puzzle ↗</a></h2>
-      <div class="parts">${days[day].map(([part, rows]) => state.tab === "free" ? freePart(part, rows) : boardPart(part, rows)).join("")}</div>
-    </section>`).join("");
-  if (state.tab === "free") fillFree();
+  $("board").innerHTML = S.tab === "free" ? free() : board();
+  if (S.tab === "free") fit();
 }
 
-function who(r) {
-  return r.author_url ? `<a href="${esc(r.author_url)}" rel="noopener">${esc(r.author)}</a>` : esc(r.author);
-}
-function boardPart(part, rows) {
-  const shown = state.lang ? rows.filter(r => r.lang === state.lang) : rows;
-  const worst = Math.max(...shown.map(r => r.value));
-  const metric = D.metrics.find(m => m.key === state.tab).title.toLowerCase();
-  const items = shown.map((r, i) => {
-    const rank = state.lang ? r.in_lang : r.rank;
-    const lang = D.langs[r.lang].name;
-    const meta = [`by ${who(r)}`];
-    if (!state.lang) meta.push(`#${r.in_lang} in ${esc(lang)}`);
-    if (r.wall !== undefined) meta.push(`wall ${r.wall.toFixed(2)} s`);
-    const tool = [];
-    if (r.flags) tool.push(`<code>${r.flags.split(" ").map(f => `<span>${esc(f)}</span>`).join(" ")}</code>`);
-    if (r.version) tool.push(esc(r.version));
-    return `<li class="row r${rank}" style="--i:${i}">
-      <span class="rank">${rank}</span>
-      <div class="who"><a class="entry" href="${D.repo}/blob/main/${esc(r.path)}" rel="noopener">${esc(r.entry)}</a><span class="lang">${esc(lang)}</span>
-        <div class="meta">${meta.join(" · ")}</div>${tool.length ? `<div class="meta tool">${tool.join(" · ")}</div>` : ""}</div>
-      <div class="val"><b>${r.value.toLocaleString("en-US")}</b><span class="bar-track"><span class="bar-fill" style="--w:${Math.max(2, 100 * r.value / worst).toFixed(1)}%"></span></span></div>
-    </li>`;
-  }).join("");
-  return `<article class="part"><div class="part-head"><h3>Part ${part.toUpperCase()}</h3><small>${shown.length} ${shown.length === 1 ? "entry" : "entries"} · ${esc(metric)}, lower wins</small></div>
-    ${items ? `<ol class="rows">${items}</ol>` : `<p class="empty">No ${esc(D.langs[state.lang].name)} entry for this part.</p>`}</article>`;
+function who(r) { return r.author_url ? `<a href="${esc(r.author_url)}">${esc(r.author)}</a>` : esc(r.author); }
+function src(r) { return `${D.repo}/blob/main/${esc(r.path)}`; }
+
+function board() {
+  const rs = rows(S.tab);
+  if (!rs.length) return `<p class="empty">No entries on this board yet.</p>`;
+  const timed = S.tab === "instructions";
+  const head = `<div class="cols"><span>#</span><span>entry</span><span class="who">author</span>${timed ? `<span class="num">time</span>` : ""}<span class="num">${LABEL[S.tab].toLowerCase()}</span></div>`;
+  return `<div class="list${timed ? " timed" : ""}">${head}${rs.map(r => {
+    const rank = S.lang ? r.in_lang : r.rank;
+    const more = [`#${r.in_lang} in ${esc(D.langs[r.lang].name)}`];
+    if (r.flags) more.push(`<code>${r.flags.split(" ").map(f => `<span>${esc(f)}</span>`).join(" ")}</code>`);
+    if (r.version) more.push(esc(r.version));
+    return `<details class="entry r${rank}"><summary>
+      <span class="rank">${rank}</span><a class="name" href="${src(r)}">${esc(r.entry)}</a><span class="who muted">${who(r)}</span>
+      ${timed ? `<span class="num muted">${Math.round(r.wall * 1000)} ms</span>` : ""}<span class="num val">${r.value.toLocaleString("en-US")}</span>
+    </summary><div class="more">${more.join(" · ")}</div></details>`;
+  }).join("")}</div>`;
 }
 
-function freePart(part, rows) {
-  const cards = rows.map((r, i) => {
-    const art = r.lang === "png"
-      ? `<div class="frame"><img src="${esc(r.path)}" alt="${esc(r.entry)}, a Piet program" loading="lazy"></div>`
-      : `<pre class="tape" data-src="${esc(r.path)}"></pre>`;
-    return `<figure class="card" style="--i:${i}">${art}<figcaption><a href="${D.repo}/blob/main/${esc(r.path)}" rel="noopener">${esc(r.entry)}</a> · ${esc(D.langs[r.lang].name)} · by ${who(r)}<span class="size"></span></figcaption></figure>`;
-  }).join("");
-  return `<article class="part"><div class="part-head"><h3>Part ${part.toUpperCase()}</h3><small>solved</small></div><div class="gallery">${cards}</div></article>`;
+function free() {
+  const rs = here().free || [];
+  if (!rs.length) return `<p class="empty">No free-track entries for this part yet.</p>`;
+  return `<div class="gallery">${rs.map(r => `<figure>
+    <div class="art">${r.lang === "png" ? `<img src="${esc(r.path)}" alt="${esc(r.entry)}">` : `<pre data-src="${esc(r.path)}"></pre>`}</div>
+    <figcaption><a href="${src(r)}">${esc(r.entry)}</a> · ${who(r)}<span class="size"></span></figcaption></figure>`).join("")}</div>`;
 }
 
-function fillFree() {
-  for (const img of document.querySelectorAll(".frame img")) {  // scale Piet up by a whole number: crisp codels
-    const fit = () => {
-      const room = img.parentElement.clientWidth - 36;
-      img.style.width = img.naturalWidth * Math.max(1, Math.floor(room / img.naturalWidth)) + "px";
-      img.closest(".card").querySelector(".size").textContent = ` · ${img.naturalWidth}×${img.naturalHeight} px`;
+function fit() {  // Piet: scale by a whole number so codels stay square. Brainfuck: show the program
+  for (const img of document.querySelectorAll(".art img")) {
+    const go = () => {
+      const room = img.parentElement.clientWidth - 32, h = img.parentElement.clientHeight - 32;
+      const k = Math.max(1, Math.floor(Math.min(room / img.naturalWidth, h / img.naturalHeight)));
+      img.style.width = img.naturalWidth * k + "px";
+      img.closest("figure").querySelector(".size").textContent = ` · ${img.naturalWidth}×${img.naturalHeight}`;
     };
-    img.complete ? fit() : img.addEventListener("load", fit);
+    img.complete ? go() : img.addEventListener("load", go);
   }
-  for (const pre of document.querySelectorAll(".tape")) {  // show the Brainfuck program itself
+  for (const pre of document.querySelectorAll(".art pre")) {
     fetch(pre.dataset.src).then(r => r.ok ? r.text() : "").then(code => {
       const ops = code.replace(/[^+\-<>[\].,]/g, "");
-      pre.textContent = ops.slice(0, 1400);
-      if (ops) pre.closest(".card").querySelector(".size").textContent = ` · ${ops.length.toLocaleString("en-US")} commands`;
+      pre.textContent = ops.slice(0, 1500);
+      pre.closest("figure").querySelector(".size").textContent = ` · ${ops.length.toLocaleString("en-US")} ops`;
     });
   }
 }
 
 document.addEventListener("click", e => {
-  const t = e.target.closest("[data-tab], [data-lang]");
-  if (!t) return;
-  if (t.dataset.tab) go({tab: t.dataset.tab});
-  else go({lang: t.dataset.lang});
+  const b = e.target.closest("button[data-day], button[data-part], button[data-tab]");
+  if (!b) return;
+  if (b.dataset.day) go({day: b.dataset.day, part: (D.years[S.year][b.dataset.day] || {})[S.part] ? S.part : "a"});
+  else if (b.dataset.part) go({part: b.dataset.part});
+  else go({tab: b.dataset.tab});
 });
-$("year").addEventListener("change", e => go({year: e.target.value, lang: ""}));
+$("year").addEventListener("change", e => go({year: e.target.value, day: latestDay(e.target.value), lang: ""}));
+$("lang").addEventListener("change", e => go({lang: e.target.value}));
 window.addEventListener("hashchange", () => { readHash(); render(); });
-window.addEventListener("resize", () => { if (state.tab === "free") fillFree(); });
 
 fetch("boards.json").then(r => r.json()).then(data => {
   D = data;
-  $("links").innerHTML = `<a href="${D.repo}#readme">README</a><a href="${D.repo}/blob/main/CONTRIBUTING.md">Contribute an entry</a><a href="${D.repo}">GitHub</a>`;
+  $("links").innerHTML = `<a href="${D.repo}#readme">readme</a><a href="${D.repo}/blob/main/CONTRIBUTING.md">contribute</a><a href="${D.repo}">github</a>`;
   readHash();
   render();
 }).catch(() => { $("board").innerHTML = `<p class="empty">Could not load boards.json.</p>`; });

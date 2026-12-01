@@ -54,9 +54,9 @@ interpreter, not the entry. AI attempts was dropped as a metric on 2026-12-01.
 - Fetching inputs automatically. Paste them in by hand.
 - Migrating past years from Competitive-Programming-Archive.
 - A web framework or build step for the site. Changed 2026-12-01 at Jonathan's request:
-  the rendered markdown read as unstructured, so the site is one static `index.html` (tabs
-  per board and for the free track, a season dropdown defaulting to the latest year, a
-  language filter) that renders a `boards.json` written by `score.py`. Ranking stays in
+  the rendered markdown read as unstructured, so the site is one static `index.html`
+  (minimal, greyscale; season dropdown defaulting to the latest year, day and part pickers,
+  one tab per board showing its best value, a free-track tab, a language filter) that renders a `boards.json` written by `score.py`. Ranking stays in
   `score.py`; the page only displays. `RESULTS.md` stays for reading on GitHub.
 
 ## Anti-goals (failure even if it technically works)

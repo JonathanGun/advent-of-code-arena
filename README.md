@@ -169,8 +169,8 @@ leaves room:
    not re-checked.
 4. `RESULTS.md` and `boards.json` are regenerated from `results.json` on every run.
    [The website](https://jonathangun.github.io/advent-of-code-arena/) is a static
-   `index.html` that reads `boards.json`: one tab per board plus the free track, a season
-   picker, and a language filter. GitHub Pages serves it on every push to `main`.
+   `index.html` that reads `boards.json`: pick a season, day and part, then one tab per board
+   (each showing its best value) plus the free track, with a language filter. GitHub Pages serves it on every push to `main`.
 
 All official numbers come from the maintainer's machine (macOS on Apple silicon) and the
 maintainer's puzzle input, so every entry is measured under the same conditions.
