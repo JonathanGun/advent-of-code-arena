@@ -9,6 +9,16 @@
   "version": "Apple clang version 21.0.0 (clang-2100.4.1.1)",
   "wall": 0.01
  },
+ "01/a/ai/bare.s": {
+  "binary": 16760,
+  "bytes": 3322,
+  "flags": "-nostdlib -lSystem -Wl,-no_fixup_chains,-dead_strip,-no_function_starts,-no_data_in_code_info",
+  "instructions": 12479033,
+  "memory": 1376256,
+  "sha256": "006625723ef355d7140f234a15599fbe8b779311f587d6eee390eb9021342a28",
+  "version": "Apple clang version 21.0.0 (clang-2100.4.1.1)",
+  "wall": 0.01
+ },
  "01/a/ai/baseline.aheui": {
   "sha256": "c16992320cfa69f27afae36f5f4819da9521a5c09ac3d863ecf46c8afd5d2cd4",
   "version": "score.py aheui 1"
@@ -228,6 +238,16 @@
   "instructions": 13282816,
   "memory": 1409024,
   "sha256": "3ba9775349e7ef5f3d63a89534bdc8225cde5e2daf957ffed2ab140ee21c8989",
+  "version": "Apple clang version 21.0.0 (clang-2100.4.1.1)",
+  "wall": 0.01
+ },
+ "01/b/ai/bare.s": {
+  "binary": 16760,
+  "bytes": 3425,
+  "flags": "-nostdlib -lSystem -Wl,-no_fixup_chains,-dead_strip,-no_function_starts,-no_data_in_code_info",
+  "instructions": 12815708,
+  "memory": 1359872,
+  "sha256": "1c53dba9322ea6b964ee74047780db6152831c4a8077f269afef4a0d5e2ff4fb",
   "version": "Apple clang version 21.0.0 (clang-2100.4.1.1)",
   "wall": 0.01
  },
