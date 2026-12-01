@@ -328,7 +328,7 @@ function board(p) {
     if (r.flags) more.push(`<code>${r.flags.split(" ").map(f => `<span>${esc(f)}</span>`).join(" ")}</code>`);
     if (r.version) more.push(esc(r.version));
     return `<details class="entry r${rank}"><summary>
-      <span class="rank">${rank}</span><a class="name" href="${src(r)}" title="${esc(r.entry)}">${esc(r.name)}</a>
+      <span class="rank">${rank}</span><a class="name" href="${src(r)}" target="_blank" rel="noopener" title="${esc(r.entry)}">${esc(r.name)}</a>
       <button type="button" class="lang" data-lang="${r.lang}" title="Show only ${esc(D.langs[r.lang].name)}">${icon(r.lang)}<span>${esc(D.langs[r.lang].name)}</span></button>
       <span class="who muted">${who(r)}</span>
       ${timed ? `<span class="num muted time">${Math.round(r.wall * 1000)} ms</span>` : ""}<span class="num val">${r.value.toLocaleString("en-US")}</span>
@@ -345,7 +345,7 @@ function free(p) {
   if (!rs.length) return `<p class="empty">No entries yet.</p>`;
   return `<div class="gallery">${rs.map(r => `<figure>
     <div class="art">${r.lang === "png" ? `<img src="${esc(r.path)}" alt="${esc(r.entry)}">` : `<pre data-src="${esc(r.path)}"></pre>`}</div>
-    <figcaption>${icon(r.lang)}<a class="name" href="${src(r)}" title="${esc(r.entry)}">${esc(r.name)}</a><span>${who(r)}</span><span class="size"></span></figcaption></figure>`).join("")}</div>`;
+    <figcaption>${icon(r.lang)}<a class="name" href="${src(r)}" target="_blank" rel="noopener" title="${esc(r.entry)}">${esc(r.name)}</a><span>${who(r)}</span><span class="size"></span></figcaption></figure>`).join("")}</div>`;
 }
 
 function fit() {  // Piet: scale by a whole number so codels stay square. Brainfuck: show the program
@@ -412,7 +412,7 @@ function profile(name) {  // everything below is derived from boards.json
     <h3>Entries</h3>
     ${es.map(e => `<div class="prow">
       <a class="muted" href="#${e.y}/${e.d}/${e.free ? "free" : Object.keys(e.ranks)[0]}">${e.y} · ${+e.d}${e.p.toUpperCase()}</a>
-      <a class="name" href="${src(e.r)}" title="${esc(e.r.entry)}">${esc(e.r.name)}${e.r.ai ? `<i class="ai">ai</i>` : ""}</a>
+      <a class="name" href="${src(e.r)}" target="_blank" rel="noopener" title="${esc(e.r.entry)}">${esc(e.r.name)}${e.r.ai ? `<i class="ai">ai</i>` : ""}</a>
       <span class="lang">${icon(e.r.lang)}<span>${esc(D.langs[e.r.lang].name)}</span></span>
       <span class="standing">${e.free ? "solved, free track" : Object.entries(e.ranks).map(([t, k]) => k === 1 ? `<b>#1 ${t}</b>` : `#${k} ${t}`).join(" · ")}</span>
     </div>`).join("")}
