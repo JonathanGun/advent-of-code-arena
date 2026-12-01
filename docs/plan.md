@@ -330,3 +330,5 @@ The site is the generated markdown, which GitHub Pages' built-in Jekyll renders 
     (6 px times 53).
   - After the first push, by hand: the home page lists 2026, a board renders, an entry
     link opens its code, and the Piet image is crisp.
+
+- 2026-12-01: the site became a static `index.html` reading a generated `boards.json` (tabs, season dropdown, language filter), replacing the Jekyll markdown site of milestone e. `index.md` and `_config.yml` are gone.

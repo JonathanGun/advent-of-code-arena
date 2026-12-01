@@ -26,7 +26,7 @@ pull request. The maintainer runs the scoring. You don't commit any results.
    `score.py` needs macOS. On other systems, check the answer by hand, e.g.
    `python3 2026/01/a.octocat.py < 2026/01/input`.
 5. Open a pull request that adds only your entry files. Do not commit `input`, `answers`,
-   `results.json` or `RESULTS.md`.
+   `results.json`, `RESULTS.md` or `boards.json`.
 
 ## What happens next
 

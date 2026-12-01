@@ -479,11 +479,29 @@ def entry_cell(year, key):
     return f"[{key.split('/')[1]}]({REPO_URL}/blob/main/{year}/{key})"
 
 
-def author_cell(author):
+def author_link(author):
+    """(display name, profile URL or None). `me` is the repo owner, `ai` has no profile."""
     if author == "ai":
-        return "ai"
+        return "ai", None
     user = OWNER if author == "me" else author
-    return f"[{user}](https://github.com/{user})"
+    return user, f"https://github.com/{user}"
+
+
+def author_cell(author):
+    name, url = author_link(author)
+    return f"[{name}]({url})" if url else name
+
+
+def ranked(metric, board):
+    """Rows best first as (key, rec, rank, rank within the language). Ties share a rank."""
+    board = sorted(board, key=lambda kr: (kr[1][metric], kr[0]))
+    rows = []
+    for key, rec in board:
+        ext, v = parse_key(key)[3], rec[metric]
+        rank = 1 + sum(r[metric] < v for _, r in board)
+        in_lang = 1 + sum(r[metric] < v for k, r in board if parse_key(k)[3] == ext)
+        rows.append((key, rec, rank, in_lang))
+    return rows
 
 
 def cell(col, rec):
@@ -495,19 +513,24 @@ def cell(col, rec):
 
 
 def render_board(year, metric, title, extras, board):
-    board.sort(key=lambda kr: (kr[1][metric], kr[0]))
     cols = [c for c in extras if any(c in rec for _, rec in board)]
     lines = [f"**{title}**", "",
              "| # | in lang | entry | author | lang | " + " | ".join([title.split(" (")[0].lower()] + cols) + " |",
              "|--:|--:|---|---|---|--:|" + "".join("--:|" if c == "wall" else "---|" for c in cols)]
-    for key, rec in board:
-        day, part, author, ext = parse_key(key)
-        v = rec[metric]
-        rank = 1 + sum(r[metric] < v for _, r in board)
-        in_lang = 1 + sum(r[metric] < v for k, r in board if parse_key(k)[3] == ext)
-        row = [str(rank), str(in_lang), entry_cell(year, key), author_cell(author), LANGS[ext]["name"], f"{v:,}"]
+    for key, rec, rank, in_lang in ranked(metric, board):
+        _, _, author, ext = parse_key(key)
+        row = [str(rank), str(in_lang), entry_cell(year, key), author_cell(author), LANGS[ext]["name"], f"{rec[metric]:,}"]
         lines.append("| " + " | ".join(row + [cell(c, rec) for c in cols]) + " |")
     return lines + [""]
+
+
+def group(results):
+    """{(day, part): [(key, rec), ...]}"""
+    groups = {}
+    for key, rec in results.items():
+        day, part, _, _ = parse_key(key)
+        groups.setdefault((day, part), []).append((key, rec))
+    return groups
 
 
 def render(year_dir, results):
@@ -516,10 +539,7 @@ def render(year_dir, results):
              "board. `#` ranks across all languages, `in lang` within the entry's language. Wall time",
              "is shown but never ranked. Every number comes from the maintainer's machine (macOS on",
              "Apple silicon) through `/usr/bin/time -l`, on the maintainer's puzzle input.", ""]
-    groups = {}
-    for key, rec in results.items():
-        day, part, _, _ = parse_key(key)
-        groups.setdefault((day, part), []).append((key, rec))
+    groups = group(results)
     if not groups:
         lines += ["No solved entries yet.", ""]
     shown_day = None
@@ -551,19 +571,32 @@ def render_free(year_dir, keys):
     return ["**Solved, free track:** " + " · ".join(items), ""] + ([" ".join(images), ""] if images else [])
 
 
-def render_index(root):
-    """The GitHub Pages home: one line per year that has results, newest first."""
-    lines = ["# advent-of-code-arena", "", "Advent of Code, golfed on every metric I can measure.", "",
-             "## Results", ""]
-    for d in sorted((d for d in root.iterdir() if re.fullmatch(r"\d{4}", d.name) and (d / "RESULTS.md").exists()),
-                    reverse=True):
-        results = json.loads((d / "results.json").read_text()) if (d / "results.json").exists() else {}
-        days = len({k.split("/")[0] for k in results})
-        lines.append(f"- [{d.name}]({d.name}/RESULTS.md): {len(results)} solved entries across {days} days")
-    lines += ["", "How the boards work, the rules, and how to put your own solution on them:",
-              f"[README]({REPO_URL}#readme) · [Contributing]({REPO_URL}/blob/main/CONTRIBUTING.md)",
-              ]
-    return "\n".join(lines) + "\n"
+def site_data(root):
+    """boards.json for the website (index.html): every year's boards, already ranked."""
+    years = {}
+    for d in sorted(d for d in root.iterdir() if re.fullmatch(r"\d{4}", d.name) and (d / "results.json").exists()):
+        year = years[d.name] = {}
+        for (day, part), rows in sorted(group(json.loads((d / "results.json").read_text())).items()):
+            def entry(key):
+                _, _, author, ext = parse_key(key)
+                name, url = author_link(author)
+                return {"entry": key.split("/")[1], "path": f"{d.name}/{key}", "lang": ext,
+                        "author": name, "author_url": url}
+            boards = {}
+            for metric, _, extras in METRICS:
+                board = [kr for kr in rows if metric in kr[1]]
+                if board:
+                    boards[metric] = [{**entry(key), "rank": rank, "in_lang": in_lang, "value": rec[metric],
+                                       **{c: rec[c] for c in extras if c in rec}}
+                                      for key, rec, rank, in_lang in ranked(metric, board)]
+            free = sorted(k for k, _ in rows if LANGS[parse_key(k)[3]].get("free"))
+            if free:
+                boards["free"] = [entry(k) for k in free]
+            year.setdefault(day, {})[part] = boards
+    return {"repo": REPO_URL,
+            "metrics": [{"key": m, "title": t.split(" (")[0]} for m, t, _ in METRICS],
+            "langs": {ext: {"name": lang["name"], "free": bool(lang.get("free"))} for ext, lang in LANGS.items()},
+            "years": years}
 
 
 # ---------------------------------------------------------------- main
@@ -592,7 +625,7 @@ def main(argv):
     ok = all([score_day(year_dir, day, results, force, only) for day in days])
     results_path.write_text(json.dumps(results, indent=1, sort_keys=True) + "\n")
     (year_dir / "RESULTS.md").write_text(render(year_dir, results))
-    (year_dir.parent / "index.md").write_text(render_index(year_dir.parent))
+    (year_dir.parent / "boards.json").write_text(json.dumps(site_data(year_dir.parent), indent=1) + "\n")
     return 0 if ok else 1
 
 

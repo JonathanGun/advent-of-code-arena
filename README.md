@@ -1,6 +1,6 @@
 # advent-of-code-arena
 
-Advent of Code, golfed on every metric I can measure.
+Advent of Code, but I'm bored because AI can just solve it in fraction of seconds. So I invented more metrics to achieve
 
 An AI can solve an Advent of Code puzzle in seconds, so solving it is no longer the
 interesting part. Here every puzzle becomes several competitions, each decided by one
@@ -67,8 +67,9 @@ python3 score.py 2026 --force       # re-measure everything, ignoring the cache
 python3 selftest.py                 # check score.py itself
 ```
 
-Each run updates `<year>/results.json` and regenerates `<year>/RESULTS.md`. It exits
-non-zero if any entry failed.
+Each run updates `<year>/results.json` and regenerates `<year>/RESULTS.md` and the
+website's `boards.json`. It exits non-zero if any entry failed. To preview the website,
+run `python3 -m http.server` and open http://localhost:8000.
 
 ## Writing an entry
 
@@ -166,10 +167,10 @@ leaves room:
    version and the numbers. An unchanged entry is not run again. `--force` re-runs
    everything. If you fix a typo in `answers`, use `--force`, because cached records are
    not re-checked.
-4. `RESULTS.md` is regenerated from `results.json` on every run, along with `index.md`,
-   the home page. GitHub Pages renders the committed markdown as
-   [the website](https://jonathangun.github.io/advent-of-code-arena/) on every push to
-   `main`, with each entry linked to its source and each Piet image shown.
+4. `RESULTS.md` and `boards.json` are regenerated from `results.json` on every run.
+   [The website](https://jonathangun.github.io/advent-of-code-arena/) is a static
+   `index.html` that reads `boards.json`: one tab per board plus the free track, a season
+   picker, and a language filter. GitHub Pages serves it on every push to `main`.
 
 All official numbers come from the maintainer's machine (macOS on Apple silicon) and the
 maintainer's puzzle input, so every entry is measured under the same conditions.
@@ -188,8 +189,9 @@ maintainer's puzzle input, so every entry is measured under the same conditions.
 ```
 score.py            the runner: one file, Python stdlib only
 selftest.py         end-to-end checks for score.py
-index.md            generated: the website's home page
-_config.yml         GitHub Pages (Jekyll) settings
+index.html          the website (static; reads boards.json)
+boards.json         generated: every year's ranked boards, for the website
+.nojekyll           tells GitHub Pages to serve the files as they are
 build/              entry copies and binaries (gitignored)
 <year>/
   RESULTS.md        generated boards, committed

@@ -1,7 +1,7 @@
 # advent-of-code-arena: design
 
 Repo name: `advent-of-code-arena` (Jonathan's pick).
-GitHub description: "Advent of Code, golfed on every metric I can measure."
+GitHub description: "Advent of Code, but I'm bored because AI can just solve it in fraction of seconds. So I invented more metrics to achieve" (Jonathan's wording, updated 2026-12-01).
 
 ## Intent
 
@@ -53,9 +53,11 @@ interpreter, not the entry. AI attempts was dropped as a metric on 2026-12-01.
   Ceiling: on Linux, swap in `perf stat -e instructions` and `/usr/bin/time -v`.
 - Fetching inputs automatically. Paste them in by hand.
 - Migrating past years from Competitive-Programming-Archive.
-- A custom web UI. The generated markdown is the site: GitHub Pages renders it with its
-  built-in Jekyll (added 2026-12-01, to showcase the boards, the solutions and the Piet
-  images).
+- A web framework or build step for the site. Changed 2026-12-01 at Jonathan's request:
+  the rendered markdown read as unstructured, so the site is one static `index.html` (tabs
+  per board and for the free track, a season dropdown defaulting to the latest year, a
+  language filter) that renders a `boards.json` written by `score.py`. Ranking stays in
+  `score.py`; the page only displays. `RESULTS.md` stays for reading on GitHub.
 
 ## Anti-goals (failure even if it technically works)
 
@@ -91,8 +93,8 @@ interpreter, not the entry. AI attempts was dropped as a metric on 2026-12-01.
 advent-of-code-arena/
   README.md        rules for each track (what counts, how it is measured)
   score.py         the runner, stdlib only
-  _config.yml      GitHub Pages (Jekyll) theme and excludes
-  index.md         generated: site home, one link per year
+  index.html       the website: static, renders boards.json
+  boards.json      generated: every year's ranked boards
   2026/
     RESULTS.md     generated, committed
     01/

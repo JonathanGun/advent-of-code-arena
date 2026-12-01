@@ -1,6 +1,6 @@
 # advent-of-code-arena
 
-Advent of Code, golfed on every metric I can measure.
+Advent of Code, but I'm bored because AI can just solve it in fraction of seconds. So I invented more metrics to achieve
 
 Every AoC puzzle becomes several competitions, each scored by one number where lower
 wins: instructions, peak memory, source bytes, compiled binary size. Brainfuck and Piet
@@ -18,8 +18,9 @@ the runner.
 
 ```
 score.py                 the runner: one file, Python stdlib only
-_config.yml              GitHub Pages (Jekyll) theme and excludes
-index.md                 generated: GitHub Pages home, links each year's RESULTS.md
+index.html               the website: static page that renders boards.json
+boards.json              generated: every year's ranked boards
+.nojekyll                GitHub Pages serves files as they are
 <year>/RESULTS.md        generated from results.json, committed
 <year>/results.json      raw measurements, committed
 <year>/<DD>/input        gitignored

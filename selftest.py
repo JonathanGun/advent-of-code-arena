@@ -236,8 +236,16 @@ check('<img src="05/a.me.png" alt="a.me.png" width="318" style="image-rendering:
 check('<img src="05/b.me.big.png" alt="b.me.big.png" width="306"' in day5, "big image scaled", day5)
 
 # ---------------------------------------------------------------- e: GitHub Pages
-index = (TMP / "index.md").read_text()
-check("- [2000](2000/RESULTS.md): " in index, "index.md links each year", index)
+site = json.loads((TMP / "boards.json").read_text())
+day3 = site["years"]["2000"]["03"]["a"]
+binary = day3["binary"]
+check([r["rank"] for r in binary] == [1, 2, 3, 4] and [r["in_lang"] for r in binary if r["lang"] == "cpp"] == [1, 2]
+      and [r["value"] for r in binary] == sorted(r["value"] for r in binary), "boards.json ranks the binary board", binary)
+check("sql" not in [r["lang"] for r in binary] and binary[0]["flags"], "boards.json rows carry their extras", binary)
+check(site["years"]["2000"]["04"]["a"]["free"][0] == {"entry": "a.me.bf", "path": "2000/04/a.me.bf", "lang": "bf",
+                                                      "author": "JonathanGun", "author_url": "https://github.com/JonathanGun"},
+      "boards.json lists the free track with its author", site["years"]["2000"]["04"])
+check("a.me.png" in [r["entry"] for r in site["years"]["2000"]["05"]["a"]["free"]], "Piet entry on the free track")
 check("[a.me.cpp](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2000/03/a.me.cpp)" in board(),
       "entry names link to their source", board())
 
