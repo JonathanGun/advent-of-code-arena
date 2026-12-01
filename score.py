@@ -63,6 +63,22 @@ METRICS = [
     ("bytes", "Source bytes", []),
     ("binary", "Binary size (bytes)", ["flags", "version"]),
 ]
+BOARDS = [m for m, _, _ in METRICS]  # also the tag words that pick boards: a.me.golf_bytes.py
+
+
+def tag_words(name):
+    """`a.ai.tiny_instructions_binary.cpp` -> ["tiny", "instructions", "binary"]"""
+    return [w for w in re.split(r"[._]", ENTRY.match(name.split("/")[-1])[3] or "") if w]
+
+
+def boards_of(name):
+    """The boards an entry enters: those its tag names, or every board if it names none (a baseline)."""
+    return {w for w in tag_words(name) if w in BOARDS} or set(BOARDS)
+
+
+def label_of(name):
+    """The entry's name on the site: its tag without the board words."""
+    return " ".join(w for w in tag_words(name) if w not in BOARDS) or "baseline"
 
 
 class EntryError(Exception):
@@ -435,6 +451,11 @@ def score_day(year_dir, day, results, force=False, only=None):
             print(f"{day}/{name}  warning: not an entry, want <a|b>.<author>[.<tag>].<ext>"
                   f" with ext one of: {' '.join(LANGS)}")
             continue
+        lang = LANGS[m[4]]
+        can = set() if lang.get("free") else {b for b in BOARDS if b != "binary" or "build" in lang}
+        cant = {w for w in tag_words(name) if w in BOARDS} - can
+        if cant:
+            print(f"{day}/{name}  warning: a {lang['name']} entry can't enter {' '.join(sorted(cant))}")
         key = f"{day}/{name}"
         seen.add(key)
         if only and src.resolve() != only:
@@ -549,7 +570,7 @@ def render(year_dir, results):
             shown_day = day
         lines += [f"### Part {part}", ""]
         for metric, title, extras in METRICS:
-            board = [kr for kr in groups[day, part] if metric in kr[1]]
+            board = [kr for kr in groups[day, part] if metric in kr[1] and metric in boards_of(kr[0])]
             if board:
                 lines += render_board(year_dir.name, metric, title, extras, board)
         free = sorted(k for k, _ in groups[day, part] if LANGS[parse_key(k)[3]].get("free"))
@@ -580,11 +601,11 @@ def site_data(root):
             def entry(key):
                 _, _, author, ext = parse_key(key)
                 name, url = author_link(author)
-                return {"entry": key.split("/")[1], "path": f"{d.name}/{key}", "lang": ext,
+                return {"entry": key.split("/")[1], "name": label_of(key), "path": f"{d.name}/{key}", "lang": ext,
                         "author": name, "author_url": url}
             boards = {}
             for metric, _, extras in METRICS:
-                board = [kr for kr in rows if metric in kr[1]]
+                board = [kr for kr in rows if metric in kr[1] and metric in boards_of(kr[0])]
                 if board:
                     boards[metric] = [{**entry(key), "rank": rank, "in_lang": in_lang, "value": rec[metric],
                                        **{c: rec[c] for c in extras if c in rec}}

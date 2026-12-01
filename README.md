@@ -12,8 +12,9 @@ sends a pull request, in any supported language.
 
 ## The scored track
 
-Every passing entry appears on every board that applies to it, so each board has its own
-winner: a golfed one-liner tops Source bytes and a careful solution tops Instructions.
+An entry picks the boards it competes on through its file name (see
+[Writing an entry](#writing-an-entry)), so a golfed one-liner can enter Bytes only and stay
+off Instructions. An entry that picks none is a baseline and appears on every board.
 
 | Board | What is measured | Applies to |
 |---|---|---|
@@ -78,16 +79,20 @@ An entry is one file:
 ```
 <year>/<DD>/<part>.<author>[.<tag>].<ext>
 
-2026/01/a.me.py          part a, my solution
-2026/01/b.me.golf.py     part b, my golfed variant (the tag is free text)
-2026/01/a.ai.py          part a, written by an AI
-2026/01/a.octocat.py     part a, contributed by GitHub user octocat
+2026/01/a.me.py                     part a, my baseline: on every board
+2026/01/b.me.golf_bytes.py          part b, "golf", on the Bytes board only
+2026/01/a.ai.tiny_memory_binary.cpp part a by an AI, "tiny", on Memory and Binary
+2026/01/a.octocat.py                part a, contributed by GitHub user octocat
 ```
 
 - `part` is `a` or `b`. The two parts are separate entries.
 - `author` is `me` (the maintainer, [JonathanGun](https://github.com/JonathanGun)), `ai`,
   or a contributor's GitHub username. The boards link each author to their GitHub profile.
-- `tag` is optional and lets one author have several entries in one language.
+- `tag` is optional: words separated by `_`. Words that name a board (`instructions`,
+  `memory`, `bytes`, `binary`) pick the boards the entry enters; with none, it enters every
+  board that applies. The other words are the entry's name on the website ("baseline" if
+  there are none), so one author can have several entries in one language. Naming a board
+  the language can't enter (`binary` for Python) prints a warning.
 - The language comes from the extension.
 
 The contract: **read the puzzle input on stdin and print only the answer on stdout.**

@@ -8,10 +8,11 @@ pull request. The maintainer runs the scoring. You don't commit any results.
 1. Fork the repository and clone your fork.
 2. Solve the puzzle and save your solution as
    `<year>/<DD>/<part>.<your-github-username>[.<tag>].<ext>`, for example
-   `2026/01/a.octocat.py` or `2026/01/b.octocat.golf.py`.
+   `2026/01/a.octocat.py` or `2026/01/b.octocat.golf_bytes.py`.
    - `part` is `a` or `b`. Each part is its own file.
-   - `tag` is optional free text, for when you have several entries in one language
-     (`fast`, `golf`, `tiny`).
+   - `tag` is optional: words separated by `_`. Board words (`instructions`, `memory`,
+     `bytes`, `binary`) pick the boards you compete on; without any, the entry is a
+     baseline on every board. The other words name the entry (`golf`, `tiny`, `fast`).
    - `me` and `ai` are reserved author names.
    - The extension must be one of the languages listed in the [README](README.md#languages).
 3. Follow the contract: read the whole puzzle input from **stdin** and print **only the

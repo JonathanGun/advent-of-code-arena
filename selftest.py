@@ -242,12 +242,32 @@ binary = day3["binary"]
 check([r["rank"] for r in binary] == [1, 2, 3, 4] and [r["in_lang"] for r in binary if r["lang"] == "cpp"] == [1, 2]
       and [r["value"] for r in binary] == sorted(r["value"] for r in binary), "boards.json ranks the binary board", binary)
 check("sql" not in [r["lang"] for r in binary] and binary[0]["flags"], "boards.json rows carry their extras", binary)
-check(site["years"]["2000"]["04"]["a"]["free"][0] == {"entry": "a.me.bf", "path": "2000/04/a.me.bf", "lang": "bf",
+check(site["years"]["2000"]["04"]["a"]["free"][0] == {"entry": "a.me.bf", "name": "baseline", "path": "2000/04/a.me.bf", "lang": "bf",
                                                       "author": "JonathanGun", "author_url": "https://github.com/JonathanGun"},
       "boards.json lists the free track with its author", site["years"]["2000"]["04"])
 check("a.me.png" in [r["entry"] for r in site["years"]["2000"]["05"]["a"]["free"]], "Piet entry on the free track")
 check("[a.me.cpp](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2000/03/a.me.cpp)" in board(),
       "entry names link to their source", board())
+
+# ---------------------------------------------------------------- tags pick boards and name entries
+check(arena.boards_of("a.me.golf_bytes.py") == {"bytes"} and arena.label_of("a.me.golf_bytes.py") == "golf",
+      "a board word in the tag picks the board; the rest names the entry")
+check(arena.boards_of("06/a.me.py") == set(arena.BOARDS) and arena.label_of("a.me.py") == "baseline",
+      "no board word: a baseline on every board")
+write("06/input", "1\n2\n")
+write("06/answers", "arena-a-2\n")
+write("06/a.me.py", "print('arena-a-2')\n")
+write("06/a.me.golf_bytes.py", "print('arena-a-2')")
+write("06/a.me.small_binary.py", "print('arena-a-2')\n")
+code, out = score("2000", "6")
+check(code == 0 and "06/a.me.small_binary.py  warning: a Python entry can't enter binary" in out,
+      "naming a board the language can't enter warns", out)
+day6 = json.loads((TMP / "boards.json").read_text())["years"]["2000"]["06"]["a"]
+check([r["name"] for r in day6["bytes"]] == ["golf", "baseline"] and
+      [r["entry"] for r in day6["instructions"]] == ["a.me.py"] and "binary" not in day6,
+      "entries appear only on the boards they picked", day6)
+check("a.me.golf_bytes.py" not in board().split("## Day 06")[1].split("**Source bytes**")[0],
+      "RESULTS.md follows the same boards", board())
 
 shutil.rmtree(TMP)
 print("selftest ok")
