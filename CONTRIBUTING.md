@@ -45,6 +45,9 @@ pull request. The maintainer runs the scoring, so you don't need to commit any r
   maintainer adds those.
 - No hardcoded answers, no network access, no reading files from disk. Your solution should
   work for any player's input.
+- A `// build:` line may tune optimisation and linking, but must not run other programs or
+  pull in other files (`-B`, `-fplugin`, `-include`, `-C linker=`, `-toolexec` and the
+  like).
 - Entries are spoilers by nature. Don't open PRs for a puzzle before it unlocks.
 - By contributing, you agree to release your entry under the repository's
   [MIT License](LICENSE).

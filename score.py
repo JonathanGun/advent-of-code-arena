@@ -7,10 +7,12 @@
 Python stdlib only. macOS only: the numbers come from `/usr/bin/time -l`.
 """
 import datetime
+import glob
 import hashlib
 import json
 import os
 import re
+import shlex
 import shutil
 import signal
 import subprocess
@@ -20,18 +22,36 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 TIMEOUT = 60  # seconds per entry
+BUILD_TIMEOUT = 300  # compile time is never measured, only bounded
+# Instruction counts wobble a few percent run to run (startup, page faults), and noise only
+# ever adds. ponytail: min of 3 runs; raise RUNS if close ranks flip between re-measures.
+RUNS = 3
 OWNER = "JonathanGun"  # the GitHub user behind the `me` author
 ENTRY = re.compile(r"^([ab])\.([A-Za-z0-9-]+)(?:\.(.+))?\.([^.]+)$")
+BUILD_LINE = re.compile(r"^\s*//\s*build:(.*)$")  # first line of a compiled entry
+# Highest Homebrew g++-NN, so next December's GCC bump needs no edit here.
+GXX = max(glob.glob("/opt/homebrew/bin/g++-[0-9]*"), key=lambda p: int(p.rsplit("-", 1)[1]), default="g++")
 
 LANGS = {
-    "py": {"name": "Python", "run": ["python3", "{src}"], "version": ["python3", "--version"]},
+    # A random hash seed alone moves a Python run's instruction count by ~10%.
+    "py": {"name": "Python", "run": ["python3", "{src}"], "version": ["python3", "--version"],
+           "env": {"PYTHONHASHSEED": "0"}},
+    "cpp": {"name": "C++", "build": [GXX, "{flags}", "{src}", "-o", "{bin}"], "flags": "-std=c++23 -O2",
+            "run": ["{bin}"], "version": [GXX, "--version"]},
+    "rs": {"name": "Rust", "build": ["rustc", "--crate-name", "entry", "{flags}", "{src}", "-o", "{bin}"],
+           "flags": "--edition 2024 -C opt-level=3", "run": ["{bin}"], "version": ["rustc", "--version"]},
+    "go": {"name": "Go", "build": ["go", "build", "{flags}", "-o", "{bin}", "{src}"],
+           "flags": '-trimpath "-ldflags=-s -w"', "run": ["{bin}"], "version": ["go", "version"]},
+    "sql": {"name": "SQL", "run": ["sqlite3", "-init", "/dev/null", ":memory:", ".read '{src}'"],
+            "version": ["sqlite3", "--version"], "vfmt": lambda s: "sqlite3 " + s.split()[0]},
 }
 
 # (record key, board title, extra columns shown when any row on the board has them)
 METRICS = [
-    ("instructions", "Instructions", ["wall", "version"]),
+    ("instructions", "Instructions", ["wall", "flags", "version"]),
     ("memory", "Peak memory (bytes)", ["version"]),
     ("bytes", "Source bytes", []),
+    ("binary", "Binary size (bytes)", ["flags", "version"]),
 ]
 
 
@@ -42,6 +62,9 @@ class EntryError(Exception):
 def expand(argv, **subs):
     out = []
     for arg in argv:
+        if arg == "{flags}":
+            out += shlex.split(subs["flags"])  # never through a shell
+            continue
         for k, v in subs.items():
             arg = arg.replace("{" + k + "}", str(v))
         out.append(arg)
@@ -53,19 +76,45 @@ _versions = {}
 
 def version(ext):
     if ext not in _versions:
-        p = subprocess.run(LANGS[ext]["version"], capture_output=True, text=True)
-        _versions[ext] = (p.stdout or p.stderr).splitlines()[0].strip()
+        p = subprocess.run(LANGS[ext]["version"], capture_output=True, text=True, env=tool_env())
+        line = (p.stdout or p.stderr).splitlines()[0].strip()
+        _versions[ext] = LANGS[ext].get("vfmt", str)(line)
     return _versions[ext]
 
 
-def measure(cmd, stdin_path, cwd):
+def tool_env():
+    # A stale GOROOT (e.g. from gvm) makes `go` call another version's compiler. A go
+    # binary knows its own root, so drop the variable.
+    return {k: v for k, v in os.environ.items() if k != "GOROOT"}
+
+
+def build(src, ext, work):
+    """Compile the copy at work/src.name. Returns (binary path, flags used)."""
+    lang = LANGS[ext]
+    m = BUILD_LINE.match(src.read_text().split("\n", 1)[0])
+    flags = m[1].strip() if m else lang["flags"]
+    binary = work / (src.name + ".bin")
+    binary.unlink(missing_ok=True)
+    try:
+        p = subprocess.run(expand(lang["build"], flags=flags, src=src.name, bin=binary.name), cwd=work,
+                           capture_output=True, text=True, timeout=BUILD_TIMEOUT, env=tool_env())
+    except subprocess.TimeoutExpired:
+        raise EntryError(f"build timed out after {BUILD_TIMEOUT} s")
+    if p.returncode or not binary.exists():
+        lines = [s for s in (p.stderr + p.stdout).splitlines() if s.strip()]
+        raise EntryError("build failed" + (f": {lines[0][:120]}" if lines else ""))
+    subprocess.run(["strip", binary], check=True, capture_output=True)
+    return binary, flags
+
+
+def measure(cmd, stdin_path, cwd, env=None):
     """Run cmd under /usr/bin/time -l with the input on stdin. Returns stdout and the numbers."""
     with tempfile.TemporaryDirectory() as tmp, open(stdin_path, "rb") as fin:
         report = Path(tmp) / "time"
         # The report goes to its own file so an entry's stderr can't corrupt it.
         p = subprocess.Popen(["/usr/bin/time", "-l", "-o", report, *cmd], stdin=fin,
                              stdout=subprocess.PIPE, stderr=subprocess.PIPE, cwd=cwd,
-                             start_new_session=True)
+                             env={**os.environ, **(env or {})}, start_new_session=True)
         try:
             out, err = p.communicate(timeout=TIMEOUT)
         except subprocess.TimeoutExpired:
@@ -88,8 +137,17 @@ def run_entry(src, ext, stdin_path, work):
     work.mkdir(parents=True, exist_ok=True)
     copy = work / src.name
     shutil.copyfile(src, copy)
-    out, rec = measure(expand(LANGS[ext]["run"], src=copy.name), stdin_path, work)
+    binary, flags = build(copy, ext, work) if "build" in LANGS[ext] else (None, None)
+    cmd = expand(LANGS[ext]["run"], src=copy.name, bin=binary)
+    runs = [measure(cmd, stdin_path, work, LANGS[ext].get("env")) for _ in range(RUNS)]
+    if len({out for out, _ in runs}) > 1:
+        raise EntryError("output differs between runs")
+    out = runs[0][0]
+    rec = {k: min(r[k] for _, r in runs) for k in ("instructions", "memory", "wall")}
     rec["bytes"] = src.stat().st_size
+    if binary:
+        rec["binary"] = binary.stat().st_size
+        rec["flags"] = flags
     return out, rec
 
 
@@ -166,7 +224,8 @@ def cell(col, rec):
     v = rec.get(col, "")
     if col == "wall":
         return f"{v:.2f} s"
-    return str(v).replace("|", "\\|")
+    v = str(v).replace("|", "\\|")
+    return f"`{v}`" if col == "flags" and v else v
 
 
 def render_board(metric, title, extras, board):

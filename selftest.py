@@ -38,6 +38,14 @@ def board():
     return (Y / "RESULTS.md").read_text()
 
 
+def table(day, part, title):
+    """Rows of one board in RESULTS.md, as lists of cell strings."""
+    sec = board().split(f"## Day {day}")[1].split("\n## ")[0]
+    sec = sec.split(f"### Part {part}")[1].split("\n### ")[0]
+    rows = sec.split(f"**{title}**")[1].split("\n\n**")[0].strip().splitlines()[2:]
+    return [[c.strip() for c in r.strip("|").split("|")] for r in rows]
+
+
 def check(cond, msg, out=""):
     if not cond:
         sys.exit(f"FAIL: {msg}\n--- score.py output ---\n{out}\n(temp dir kept: {TMP})")
@@ -98,6 +106,38 @@ check("01/a.me.py" not in results() and "a.me.py" not in board().split("## Day 0
 (Y / "01/b.me.py").unlink()
 score("2000")
 check("01/b.me.py" not in results(), "a deleted entry loses its record")
+
+# ---------------------------------------------------------------- b: C++, Rust, Go, SQL
+CPP = '#include <bits/stdc++.h>\nint main(){long long s=0,x;while(std::cin>>x)s+=x;std::cout<<"arena-a-"<<s<<"\\n";}\n'
+RUST_SUM = 'let t:i64=s.split_whitespace().map(|x|x.parse::<i64>().unwrap()).sum();println!("arena-a-{}",t);}\n'
+write("03/input", "1\n2\n3\n")
+write("03/answers", "arena-a-6\n")
+write("03/a.me.cpp", CPP)
+write("03/a.me.tiny.cpp", "// build: -std=c++23 -Os\n" + CPP)
+write("03/a.me.rs", "use std::io::Read;\nfn main(){let mut s=String::new();"
+                    "std::io::stdin().read_to_string(&mut s).unwrap();" + RUST_SUM)
+write("03/a.me.go", 'package main\nimport ("bufio";"fmt";"os")\nfunc main(){s:=0;sc:=bufio.NewScanner(os.Stdin);'
+                    'for sc.Scan(){var x int;fmt.Sscan(sc.Text(),&x);s+=x};fmt.Printf("arena-a-%d\\n",s)}\n')
+write("03/a.me.sql", "SELECT 'arena-a-' || length(readfile('/dev/stdin'));\n")  # 6 only if it read stdin
+write("03/a.me.broken.cpp", "int main( {\n")
+write("03/a.me.embed.rs", 'fn main(){let s=include_str!("input");' + RUST_SUM)  # must not see input
+
+code, out = score("2000", "3")
+check(code == 1, "failed builds make the run exit 1", out)
+r = results()
+good = ["03/a.me.cpp", "03/a.me.tiny.cpp", "03/a.me.rs", "03/a.me.go", "03/a.me.sql"]
+check(all(k in r for k in good), f"records: {sorted(r)}", out)
+for k in good[:4]:
+    check(r[k]["binary"] > 0, f"{k} binary size", out)
+check(r["03/a.me.cpp"]["flags"] == "-std=c++23 -O2", "default C++ flags recorded", out)
+check(r["03/a.me.tiny.cpp"]["flags"] == "-std=c++23 -Os", "// build: line replaces the flags", out)
+check("binary" not in r["03/a.me.sql"] and r["03/a.me.sql"]["version"].startswith("sqlite3 3."), "SQL record", out)
+check("03/a.me.broken.cpp  FAIL: build failed" in out, "compile error reported", out)
+check("03/a.me.embed.rs  FAIL: build failed: error: couldn" in out, "build can't reach input by relative path", out)
+check("03/a.me.broken.cpp" not in r and "03/a.me.embed.rs" not in r, "failed builds get no record", out)
+check(len(table("03", "a", "Binary size (bytes)")) == 4, "binary board has the 4 compiled entries", board())
+cpp_ranks = sorted(row[1] for row in table("03", "a", "Instructions") if row[4] == "C++")
+check(cpp_ranks == ["1", "2"], f"in-lang ranks for C++: {cpp_ranks}", board())
 
 shutil.rmtree(TMP)
 print("selftest ok")

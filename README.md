@@ -5,8 +5,8 @@ Advent of Code, golfed on every metric I can measure.
 An AI can solve an Advent of Code puzzle in seconds, so solving it is no longer the
 interesting part. Here every puzzle becomes several competitions, each decided by one
 number where lower wins: how many CPU instructions the solution retires, its peak memory,
-its source size. Entries come from me, from an AI, and from anyone who sends a pull
-request, in any supported language.
+its source size, its binary size. Entries come from me, from an AI, and from anyone who
+sends a pull request, in any supported language.
 
 [Contributing](CONTRIBUTING.md) · [License](LICENSE)
 
@@ -20,6 +20,7 @@ winner: a golfed one-liner tops Source bytes and a careful solution tops Instruc
 | Instructions | "instructions retired" from macOS `/usr/bin/time -l` | every scored entry |
 | Peak memory | "maximum resident set size" from the same run | every scored entry |
 | Source bytes | exact file size, nothing trimmed | every scored entry |
+| Binary size | size of the binary from the entry's build, after `strip` | C++, Rust, Go |
 
 Wall time is shown next to instructions but never ranked, because it changes from run to
 run. Instruction counts are steady, so speed is ranked by those.
@@ -31,9 +32,16 @@ compare across languages with that in mind.
 
 ## Languages
 
-| Extension | Language | Run |
-|---|---|---|
-| `.py` | Python 3 | `python3 entry.py < input` |
+| Extension | Language | Default build flags | Run |
+|---|---|---|---|
+| `.py` | Python 3 | (not compiled) | `python3 entry.py` |
+| `.cpp` | C++, newest Homebrew `g++-NN` | `-std=c++23 -O2` | the binary |
+| `.rs` | Rust | `--edition 2024 -C opt-level=3` | the binary |
+| `.go` | Go | `-trimpath "-ldflags=-s -w"` | the binary |
+| `.sql` | SQL on SQLite (the `sqlite3` that ships with macOS) | (not compiled) | `sqlite3 :memory: ".read entry.sql"` |
+
+SQL is the "wrong tool" language: no install, plain-text source, 64-bit integers, and
+recursive CTEs make it a full programming language.
 
 ## Quick start
 
@@ -71,13 +79,44 @@ An entry is one file:
 - The language comes from the extension.
 
 The contract: **read the puzzle input on stdin and print only the answer on stdout.**
-Entries are copied to `build/` and run from there, so reading `input` from disk does not
-work.
+Entries are copied to `build/` and built and run from there, so reading `input` from disk
+(or embedding it at compile time) does not work.
+
+### Build flags
+
+Flags are part of the challenge. A C++, Rust or Go entry can replace the default flags
+with its first line:
+
+```cpp
+// build: -std=c++23 -Os -flto
+```
+
+The compiler, the source file and the output path stay fixed. The line counts toward
+source bytes, and the boards show the flags each entry used. Every binary goes through
+`strip` before its size is taken. Compile time is never measured.
+
+### SQL entries
+
+Read the input with `readfile('/dev/stdin')` and print the answer with one `SELECT`. This
+one sums a list of numbers, one per line:
+
+```sql
+WITH RECURSIVE lines(rest, total) AS (
+  SELECT readfile('/dev/stdin'), 0
+  UNION ALL
+  SELECT substr(rest, instr(rest, char(10)) + 1),
+         total + CAST(substr(rest, 1, instr(rest, char(10)) - 1) AS INTEGER)
+  FROM lines WHERE rest <> ''
+)
+SELECT max(total) FROM lines;
+```
 
 ## How scoring works
 
-1. `score.py` finds every entry in the day folders and runs it with the day's `input` on
-   stdin.
+1. `score.py` finds every entry in the day folders, builds it if needed, and runs it 3
+   times with the day's `input` on stdin. It keeps the lowest instructions, peak memory
+   and wall time, because measurement noise only ever adds. Python runs with
+   `PYTHONHASHSEED=0`, since a random hash seed alone moves its instruction count by ~10%.
 2. The output, stripped of surrounding whitespace, must equal the matching line of
    `answers` (line 1 is part a, line 2 is part b). An entry that fails, crashes, or runs
    past 60 seconds never appears on a board.
@@ -104,6 +143,7 @@ maintainer's puzzle input, so every entry is measured under the same conditions.
 ```
 score.py            the runner: one file, Python stdlib only
 selftest.py         end-to-end checks for score.py
+build/              entry copies and binaries (gitignored)
 <year>/
   RESULTS.md        generated boards, committed
   results.json      raw measurements, committed

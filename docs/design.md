@@ -34,6 +34,12 @@ December means a new year folder and nothing else.
 | Source bytes | exact file size, no trimming | lower | text entries |
 | Binary size | size of the binary from the entry's build, after a final `strip` | lower | compiled languages (C++, Rust, Go) |
 
+Instruction counts turned out less steady than assumed (measured 2026-12-01). An empty
+program varies by a few million instructions run to run, the first run after a build is
+higher, and Python's random hash seed alone moved a 6.6-billion-instruction run by 11%
+(0.6% with the seed fixed). So `score.py` fixes `PYTHONHASHSEED=0`, runs each entry
+3 times and keeps the lowest instructions, memory and wall time, since noise only adds.
+
 Free-track entries are not measured: instructions and memory would measure the
 interpreter, not the entry. AI attempts was dropped as a metric on 2026-12-01.
 
