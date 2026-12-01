@@ -25,8 +25,8 @@ boards.json              generated: every year's ranked boards
 <year>/results.json      raw measurements, committed
 <year>/<DD>/input        gitignored
 <year>/<DD>/answers      gitignored: line 1 = part a, line 2 = part b
-<year>/<DD>/<part>.<author>[.<tag>].<ext>   one entry, e.g. a.me.py, b.ai.rs, a.me.golf_bytes.py, a.me.bf, a.me.png
-                         tag words split on _; board words (instructions memory bytes binary)
+<year>/<DD>/<part>/<author>/<name>.<ext>   one entry, e.g. a/me/baseline.py, b/ai/golf_bytes.rs, a/ai/baseline.png
+                         name words split on _; board words (instructions memory bytes binary)
                          pick the boards, none = baseline on every board, the rest name it
 ```
 

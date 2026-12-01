@@ -16,12 +16,13 @@ instead. The site is static, so it can't run your code: test it on your own inpu
 
 1. Fork the repository and clone your fork.
 2. Solve the puzzle and save your solution as
-   `<year>/<DD>/<part>.<your-github-username>[.<tag>].<ext>`, for example
-   `2026/01/a.octocat.py` or `2026/01/b.octocat.golf_bytes.py`.
-   - `part` is `a` or `b`. Each part is its own file.
-   - `tag` is optional: words separated by `_`. Board words (`instructions`, `memory`,
-     `bytes`, `binary`) pick the boards you compete on; without any, the entry is a
-     baseline on every board. The other words name the entry (`golf`, `tiny`, `fast`).
+   `<year>/<DD>/<part>/<your-github-username>/<name>.<ext>`, for example
+   `2026/01/a/octocat/baseline.py` or `2026/01/b/octocat/golf_bytes.py`.
+   - `part` is `a` or `b`. Each part is its own file, in its own folder.
+   - `name` is words separated by `_`. Board words (`instructions`, `memory`, `bytes`,
+     `binary`) pick the boards you compete on; without any, the entry is a baseline on
+     every board. The other words name the entry (`golf`, `tiny`, `fast`). Call a plain
+     entry `baseline`.
    - `me`, `ai` and `joegun` are reserved author names.
    - The extension must be one of the languages listed in the [README](README.md#languages).
 3. Follow the contract: read the whole puzzle input from **stdin** and print **only the
@@ -30,11 +31,11 @@ instead. The site is static, so it can't run your code: test it on your own inpu
    folder. Both are gitignored, so they stay out of your PR. Then run:
 
    ```sh
-   python3 score.py 2026/01/a.octocat.py
+   python3 score.py 2026/01/a/octocat/baseline.py
    ```
 
    `score.py` needs macOS. On other systems, check the answer by hand, e.g.
-   `python3 2026/01/a.octocat.py < 2026/01/input`.
+   `python3 2026/01/a/octocat/baseline.py < 2026/01/input`.
 5. Open a pull request that adds only your entry files. Do not commit `input`, `answers`,
    `results.json`, `RESULTS.md` or `boards.json`.
 

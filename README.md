@@ -68,7 +68,7 @@ to install: `score.py` is one file that uses only the standard library.
 ```sh
 python3 score.py                    # score every day of the current year
 python3 score.py 2026 1             # score one day
-python3 score.py 2026/01/a.me.py    # re-measure one entry and print all its numbers
+python3 score.py 2026/01/a/me/baseline.py   # re-measure one entry and print all its numbers
 python3 score.py 2026 --force       # re-measure everything, ignoring the cache
 python3 selftest.py                 # check score.py itself
 ```
@@ -82,23 +82,24 @@ run `python3 -m http.server` and open http://localhost:8000.
 An entry is one file:
 
 ```
-<year>/<DD>/<part>.<author>[.<tag>].<ext>
+<year>/<DD>/<part>/<author>/<name>.<ext>
 
-2026/01/a.me.py                     part a, my baseline: on every board
-2026/01/b.me.golf_bytes.py          part b, "golf", on the Bytes board only
-2026/01/a.ai.tiny_memory_binary.cpp part a by an AI, "tiny", on Memory and Binary
-2026/01/a.octocat.py                part a, contributed by GitHub user octocat
+2026/01/a/me/baseline.py               part a, my baseline: on every board
+2026/01/b/me/golf_bytes.py             part b, "golf", on the Bytes board only
+2026/01/a/ai/tiny_memory_binary.cpp    part a by an AI, "tiny", on Memory and Binary
+2026/01/a/octocat/baseline.py          part a, contributed by GitHub user octocat
 ```
 
-- `part` is `a` or `b`. The two parts are separate entries.
+- `part` is `a` or `b`, a folder in the day folder. The two parts are separate entries.
 - `author` is `me` (the maintainer, [JonathanGun](https://github.com/JonathanGun), shown as
   joegun), `ai` (also shown as joegun, with an `ai` mark), or a contributor's GitHub
-  username. Every author gets a profile page on the website with their stats and achievements.
-- `tag` is optional: words separated by `_`. Words that name a board (`instructions`,
-  `memory`, `bytes`, `binary`) pick the boards the entry enters; with none, it enters every
-  board that applies. The other words are the entry's name on the website ("baseline" if
-  there are none), so one author can have several entries in one language. Naming a board
-  the language can't enter (`binary` for Python) prints a warning.
+  username, a folder in the part folder. Every author gets a profile page on the website
+  with their stats and achievements.
+- `name` is words separated by `_`. Words that name a board (`instructions`, `memory`,
+  `bytes`, `binary`) pick the boards the entry enters; with none, it enters every board that
+  applies. The other words are the entry's name on the website, so one author can have
+  several entries in one language. Call a plain entry `baseline`. Naming a board the
+  language can't enter (`binary` for Python) prints a warning.
 - The language comes from the extension.
 
 The contract: **read the puzzle input on stdin and print only the answer on stdout.**
@@ -213,7 +214,9 @@ build/              entry copies and binaries (gitignored)
   <DD>/
     input           your puzzle input (gitignored)
     answers         accepted answers, line 1 = part a, line 2 = part b (gitignored)
-    a.me.py ...     entries
+    a/ b/           one folder per part
+      me/ ai/ <user>/   one folder per author
+        baseline.py golf_bytes.py ...   entries
 docs/design.md      why the arena works the way it does
 ```
 

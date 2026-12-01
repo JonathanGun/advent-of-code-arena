@@ -108,21 +108,28 @@ advent-of-code-arena/
     01/
       input        gitignored
       answers      gitignored: line 1 = part a, line 2 = part b
-      a.me.py      part a, my solution
-      a.ai.py      part a, AI solution
-      a.me.golf_bytes.py  part a, my golf variant, on the Bytes board only
-      b.me.rs
-      a.me.bf
-      a.me.png     Piet
+      a/
+        me/baseline.py     part a, my solution
+        me/golf_bytes.py   part a, my golf variant, on the Bytes board only
+        ai/baseline.py     part a, AI solution
+        ai/baseline.bf
+        ai/baseline.png    Piet
+      b/
+        me/baseline.rs
 ```
 
-- File name: `<part>.<author>[.<tag>].<ext>`. Language comes from the extension.
+- Entry path: `<part>/<author>/<name>.<ext>` inside the day folder (first a flat
+  `<part>.<author>[.<tag>].<ext>`, see below). Language comes from the extension.
   The tag allows several entries per author and language (a fast one and a golf one).
   Changed 2026-12-01 at Jonathan's request: entries pick their boards, so a golf entry
   doesn't clutter Instructions. Tag words are split on `_`; words that name a board
   (`instructions`, `memory`, `bytes`, `binary`) pick it, and an entry naming none is a
   baseline on every board. The remaining words are the entry's name on the site. Every
   metric is still measured and stored; the pick only decides where it is listed.
+  Changed again 2026-12-01 at Jonathan's request, because one flat folder per day got long:
+  the path is now `<part>/<author>/<name>.<ext>` inside the day folder. The old tag became
+  the file name (`baseline` when it has no other words), and a contributor's PR touches only
+  their own author folders.
 - Contract: every entry reads the puzzle input on stdin and prints only the answer
   on stdout. Part a and part b are separate entries.
 - The language table (extension → compiler, default flags, run command) is a dict inside
@@ -155,7 +162,7 @@ advent-of-code-arena/
   boards. Picked over jq, whose math is in doubles and can silently round answers past
   2^53, and over a spreadsheet, whose text format (`.fods`) needs LibreOffice installed.
 - AI entries: no note file and no attempt count (dropped 2026-12-01). The model can go in
-  the tag, e.g. `a.ai.opus_bytes.py`. He runs the AI only after his own solve, so it
+  the name, e.g. `a/ai/opus_bytes.py`. He runs the AI only after his own solve, so it
   can't spoil his. This rule goes in the README and is not enforced.
 - Authors on the site (changed 2026-12-01 at Jonathan's request): `me` and `ai` both show as
   joegun and link to github.com/JonathanGun; AI entries keep a small `ai` mark. File names
@@ -165,7 +172,7 @@ advent-of-code-arena/
   instructions of a pipeline's other processes (measured: 51M counted for a pipeline
   whose Python stage alone retires 1.7B).
 - His 2026 day 1 (`Competitive-Programming-Archive/adventofcode/2026/1.py`, untracked
-  there) moves to the new repo as `2026/01/a.me.py` / `b.me.py`, converted to the
+  there) moves to the new repo as `2026/01/a/me/baseline.py` / `b/me/baseline.py`, converted to the
   stdin/stdout contract.
 
 ## Left to the builder
