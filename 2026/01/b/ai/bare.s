@@ -1,6 +1,6 @@
-// build: -nostdlib -lSystem -Wl,-no_fixup_chains,-dead_strip,-no_function_starts,-no_data_in_code_info
-// Day 1 part b in arm64 assembly. Everything lives on the stack and the kernel is called directly
-// (svc #0x80, number in x16), so dyld binds nothing: the cost is process startup and little else.
+// build: -static -nostdlib -Wl,-n,--build-id=none
+// Day 1 part b in arm64 assembly for Linux: a static binary with no libc, entered at _start.
+// Everything lives on the stack and the kernel is called directly (svc #0, number in x8).
 // The input is fixed-width: every line holds exactly three digits.
 // Stack: input buffer at sp (16 KB), u16 counts at sp+16384 (1000 of them), output text below sp+18432.
         .text
@@ -14,9 +14,9 @@
         add     w8, w8, #1
         strh    w8, [x4, x5, lsl #1]
         .endm
-        .globl  _main
+        .globl  _start
         .p2align 2
-_main:
+_start:
         sub     sp, sp, #4, lsl #12
         sub     sp, sp, #2048
         add     x4, sp, #4, lsl #12     // x4 = counts
@@ -30,8 +30,8 @@ _main:
         add     x1, sp, x20
         mov     x2, #16384
         sub     x2, x2, x20
-        mov     x16, #3
-        svc     #0x80
+        mov     x8, #63
+        svc     #0
         cmp     x0, #0
         b.le    2f
         add     x20, x20, x0
@@ -95,8 +95,8 @@ _main:
         mov     x0, #1                  // write(1, digits, len)
         mov     x1, x14
         sub     x2, x15, x14
-        mov     x16, #4
-        svc     #0x80
+        mov     x8, #64
+        svc     #0
         mov     x0, #0                  // exit(0)
-        mov     x16, #1
-        svc     #0x80
+        mov     x8, #93
+        svc     #0

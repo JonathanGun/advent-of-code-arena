@@ -1,19 +1,18 @@
-// build: -std=c++23 -Os -nostdlib++ -fno-exceptions -fno-asynchronous-unwind-tables -fno-tree-loop-distribute-patterns -Wl,-dead_strip -Wl,-no_fixup_chains -Wl,-no_function_starts -Wl,-no_data_in_code_info
-// Peak RSS is dyld + libSystem plus every page this binary adds. It adds none: no imports (raw
-// syscalls, so no GOT page), no static data (no __DATA or bss page), and everything on the stack,
-// within the pages dyld already touched below main (over 14 KB in any environment).
-static long sys(long n, long a, long b, long c) {
-    register long x0 asm("x0") = a, x1 asm("x1") = b, x2 asm("x2") = c, x16 asm("x16") = n;
-    asm volatile("svc #0x80" : "+r"(x0) : "r"(x1), "r"(x2), "r"(x16) : "memory", "cc");
+// build: -std=c++23 -Os -static -nostdlib -fno-exceptions -fno-asynchronous-unwind-tables -fno-stack-protector -fno-tree-loop-distribute-patterns
+// Peak RSS is every page the process touches. Static, with no libc and no loader, this one touches
+// its code page and the stack under _start: all data lives on the stack, read 256 bytes at a time.
+static long sys(long n, long a, long b, long c) {  // Linux arm64: number in x8, svc #0
+    register long x0 asm("x0") = a, x1 asm("x1") = b, x2 asm("x2") = c, x8 asm("x8") = n;
+    asm volatile("svc #0" : "+r"(x0) : "r"(x1), "r"(x2), "r"(x8) : "memory", "cc");
     return x0;
 }
 
-int main() {
+extern "C" void _start() {
     unsigned short cnt[1000];
     for (int v = 0; v < 1000; v++) cnt[v] = 0;
     char buf[256];
     int n = 0;
-    for (long r; (r = sys(3, 0, (long)buf, sizeof buf)) > 0;)  // read(0, ...)
+    for (long r; (r = sys(63, 0, (long)buf, sizeof buf)) > 0;)  // read(0, ...)
         for (long i = 0; i < r; i++)
             if (buf[i] >= '0') n = n * 10 + buf[i] - '0';
             else cnt[n]++, n = 0;
@@ -32,6 +31,6 @@ int main() {
     char out[24], *s = out + sizeof out;
     *--s = '\n';
     do *--s = '0' + p % 10; while (p /= 10);
-    sys(4, 1, (long)s, out + sizeof out - s);  // write(1, ...)
-    return 0;
+    sys(64, 1, (long)s, out + sizeof out - s);  // write(1, ...)
+    sys(93, 0, 0, 0);  // exit(0)
 }

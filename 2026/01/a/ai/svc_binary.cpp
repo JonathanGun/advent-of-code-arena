@@ -1,19 +1,18 @@
-// build: -std=c++23 -Os -nostdlib++ -Wl,-dead_strip,-no_fixup_chains,-no_exported_symbols,-no_function_starts,-no_data_in_code_info
-// Raw syscalls instead of libc read/write: with nothing imported there is no __got, so no
-// __DATA_CONST segment and its 16 KB page. What is left is one 16 KB __TEXT page (the arm64
-// minimum ld allows) plus a few hundred bytes of __LINKEDIT, mostly the code signature.
+// build: -std=c++23 -Os -static -nostdlib -fno-exceptions -fno-asynchronous-unwind-tables -fno-stack-protector -fno-tree-loop-distribute-patterns -Wl,-n,--gc-sections,--build-id=none
+// Smallest binary: static and without libc (raw syscalls, entered at _start). -n stops ld padding
+// each segment out to a 64 KB page in the file, and --build-id=none drops the last note section.
 static char buf[1 << 20];
 static int cnt[10000];
 
-static long sys(long n, long a, long b, long c) {  // macOS arm64: number in x16, svc #0x80
-    register long x0 asm("x0") = a, x1 asm("x1") = b, x2 asm("x2") = c, x16 asm("x16") = n;
-    asm volatile("svc #0x80" : "+r"(x0) : "r"(x1), "r"(x2), "r"(x16) : "memory", "cc");
+static long sys(long n, long a, long b, long c) {  // Linux arm64: number in x8, svc #0
+    register long x0 asm("x0") = a, x1 asm("x1") = b, x2 asm("x2") = c, x8 asm("x8") = n;
+    asm volatile("svc #0" : "+r"(x0) : "r"(x1), "r"(x2), "r"(x8) : "memory", "cc");
     return x0;
 }
 
-int main() {
+extern "C" void _start() {
     long len = 0, r;
-    while ((r = sys(3, 0, (long)(buf + len), sizeof buf - len)) > 0) len += r;  // read
+    while ((r = sys(63, 0, (long)(buf + len), sizeof buf - len)) > 0) len += r;  // read
     int n = 0;
     for (long i = 0; i <= len; i++) {
         if (i < len && buf[i] >= '0' && buf[i] <= '9') n = n * 10 + buf[i] - '0';
@@ -33,5 +32,6 @@ int main() {
     char out[24], *s = out + sizeof out;
     *--s = '\n';
     do *--s = '0' + p % 10; while (p /= 10);
-    sys(4, 1, (long)s, out + sizeof out - s);  // write
+    sys(64, 1, (long)s, out + sizeof out - s);  // write
+    sys(93, 0, 0, 0);                           // exit
 }

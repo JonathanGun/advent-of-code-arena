@@ -1,21 +1,20 @@
-// build: -std=c++23 -O2 -fno-tree-loop-distribute-patterns -nostdlib -lSystem -fno-exceptions -fno-asynchronous-unwind-tables -fno-stack-protector -Wl,-no_fixup_chains -Wl,-dead_strip
-// Startup (dyld + libSystem) is ~12.5M of the count and can't be skipped: arm64 macOS kills static
-// binaries and ld insists on libSystem. What's left to cut is everything around it: no libc calls
-// (raw syscalls, so dyld binds nothing), no __DATA segment (stack arrays, zeroed by a loop that
-// -fno-tree-loop-distribute-patterns keeps from becoming a memset import), legacy fixup info
-// (-no_fixup_chains measured ~0.2M cheaper than chained fixups), and exit without libc's atexit work.
-static long sys(long n, long a, long b, long c) {  // macOS arm64: number in x16, svc #0x80
-    register long x0 asm("x0") = a, x1 asm("x1") = b, x2 asm("x2") = c, x16 asm("x16") = n;
-    asm volatile("svc #0x80" : "+r"(x0), "+r"(x1) : "r"(x2), "r"(x16) : "memory", "cc");
+// build: -std=c++23 -O2 -static -nostdlib -fno-exceptions -fno-asynchronous-unwind-tables -fno-stack-protector -fno-tree-loop-distribute-patterns
+// No libc and no loader: a static binary entered at _start, so Cachegrind counts this file's work
+// and nothing else. Raw syscalls, stack arrays only (zeroed by a loop that
+// -fno-tree-loop-distribute-patterns keeps from becoming a call to a memset that isn't linked),
+// and exit straight to the kernel.
+static long sys(long n, long a, long b, long c) {  // Linux arm64: number in x8, svc #0
+    register long x0 asm("x0") = a, x1 asm("x1") = b, x2 asm("x2") = c, x8 asm("x8") = n;
+    asm volatile("svc #0" : "+r"(x0) : "r"(x1), "r"(x2), "r"(x8) : "memory", "cc");
     return x0;
 }
 
-int main() {
+extern "C" void _start() {
     char buf[1 << 14];
     unsigned short cnt[1000];
     for (int i = 0; i < 1000; i++) cnt[i] = 0;
     long len = 0, r;
-    while ((r = sys(3, 0, (long)(buf + len), sizeof buf - len)) > 0) len += r;  // read
+    while ((r = sys(63, 0, (long)(buf + len), sizeof buf - len)) > 0) len += r;  // read
     unsigned n = 0;
     for (char *p = buf, *e = buf + len; p < e; p++) {
         unsigned d = *p - '0';
@@ -38,6 +37,6 @@ int main() {
     char out[24], *s = out + sizeof out;
     *--s = '\n';
     do *--s = '0' + p % 10; while (p /= 10);
-    sys(4, 1, (long)s, out + sizeof out - s);  // write
-    sys(1, 0, 0, 0);                            // exit
+    sys(64, 1, (long)s, out + sizeof out - s);  // write
+    sys(93, 0, 0, 0);                           // exit
 }

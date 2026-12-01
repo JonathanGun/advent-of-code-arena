@@ -1,4 +1,4 @@
-// build: -std=c++23 -Os -nostdlib++ -fno-exceptions -fno-asynchronous-unwind-tables -Wl,-dead_strip
+// build: -std=c++23 -Os -nostdlib++ -fno-exceptions -fno-asynchronous-unwind-tables -Wl,--gc-sections,-z,max-page-size=4096
 #include <unistd.h>
 
 static char buf[1 << 20];
