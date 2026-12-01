@@ -31,6 +31,10 @@
   "version": "Python 3.15.2",
   "wall": 0.04
  },
+ "01/a.ai.png": {
+  "sha256": "cbe9ca60f8fae3c2f28ac694fd0da1fe9376333ec3755268203206c9938c31fa",
+  "version": "score.py piet 1"
+ },
  "01/a.ai.py": {
   "bytes": 206,
   "instructions": 148097818,
@@ -126,6 +130,10 @@
   "sha256": "076295a04e27003e4e4c84ce63f07f0e09b15edbda7827a5e6ab49dff3ad5161",
   "version": "Python 3.15.2",
   "wall": 0.04
+ },
+ "01/b.ai.png": {
+  "sha256": "80586f5f9e0bcd12a02b7114b1865213cc0d67517cf8c88586f35e33a88581ae",
+  "version": "score.py piet 1"
  },
  "01/b.ai.py": {
   "bytes": 192,

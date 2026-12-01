@@ -475,6 +475,13 @@
        "lang": "bf",
        "author": "ai",
        "author_url": null
+      },
+      {
+       "entry": "a.ai.png",
+       "path": "2026/01/a.ai.png",
+       "lang": "png",
+       "author": "ai",
+       "author_url": null
       }
      ]
     },
@@ -900,6 +907,13 @@
        "entry": "b.ai.bf",
        "path": "2026/01/b.ai.bf",
        "lang": "bf",
+       "author": "ai",
+       "author_url": null
+      },
+      {
+       "entry": "b.ai.png",
+       "path": "2026/01/b.ai.png",
+       "lang": "png",
        "author": "ai",
        "author_url": null
       }

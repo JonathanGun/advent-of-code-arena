@@ -65,7 +65,9 @@ Apple silicon) through `/usr/bin/time -l`, on the maintainer's puzzle input.
 | 5 | 1 | [a.ai.tiny.go](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/01/a.ai.tiny.go) | ai | Go | 1,213,616 | `-trimpath "-ldflags=-s -w"` | go version go1.27.1 darwin/arm64 |
 | 6 | 2 | [a.ai.go](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/01/a.ai.go) | ai | Go | 1,621,688 | `-trimpath "-ldflags=-s -w"` | go version go1.27.1 darwin/arm64 |
 
-**Solved, free track:** [a.ai.bf](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/01/a.ai.bf) (Brainfuck, ai)
+**Solved, free track:** [a.ai.bf](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/01/a.ai.bf) (Brainfuck, ai) · [a.ai.png](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/01/a.ai.png) (Piet, ai)
+
+<img src="01/a.ai.png" alt="a.ai.png" width="410" style="image-rendering: pixelated">
 
 ### Part b
 
@@ -125,4 +127,6 @@ Apple silicon) through `/usr/bin/time -l`, on the maintainer's puzzle input.
 | 5 | 1 | [b.ai.tiny.go](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/01/b.ai.tiny.go) | ai | Go | 1,213,616 | `-trimpath "-ldflags=-s -w"` | go version go1.27.1 darwin/arm64 |
 | 6 | 2 | [b.ai.go](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/01/b.ai.go) | ai | Go | 1,621,688 | `-trimpath "-ldflags=-s -w"` | go version go1.27.1 darwin/arm64 |
 
-**Solved, free track:** [b.ai.bf](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/01/b.ai.bf) (Brainfuck, ai)
+**Solved, free track:** [b.ai.bf](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/01/b.ai.bf) (Brainfuck, ai) · [b.ai.png](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/01/b.ai.png) (Piet, ai)
+
+<img src="01/b.ai.png" alt="b.ai.png" width="410" style="image-rendering: pixelated">
