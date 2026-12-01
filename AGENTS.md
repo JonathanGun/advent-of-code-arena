@@ -19,6 +19,7 @@ the runner.
 ```
 score.py                 the runner: one file, Python stdlib only
 index.html               the website: static page that renders boards.json
+favicon.*, apple-touch-icon.png, og.png   icons and the link preview image
 boards.json              generated: every year's ranked boards
 .nojekyll                GitHub Pages serves files as they are
 <year>/RESULTS.md        generated from results.json, committed

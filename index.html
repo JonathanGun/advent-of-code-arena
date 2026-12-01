@@ -3,8 +3,25 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Advent of Code Arena</title>
-<meta name="description" content="Advent of Code, but I'm bored because AI can just solve it in fraction of seconds. So I invented more metrics to achieve">
+<title>Advent of Code Arena · ranked by instructions, memory, bytes</title>
+<meta name="description" content="Advent of Code solutions ranked by CPU instructions, peak memory, source bytes and binary size, in Python, C++, Rust, Go, SQL, Bash, Perl and more.">
+<link rel="canonical" href="https://jonathangun.github.io/advent-of-code-arena/">
+<link rel="icon" href="favicon.png" sizes="32x32">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f0f0f" media="(prefers-color-scheme: dark)">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Advent of Code Arena">
+<meta property="og:title" content="Advent of Code Arena">
+<meta property="og:description" content="Advent of Code solutions ranked by instructions, memory, source bytes and binary size. Submit yours.">
+<meta property="og:url" content="https://jonathangun.github.io/advent-of-code-arena/">
+<meta property="og:image" content="https://jonathangun.github.io/advent-of-code-arena/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ARENA in dotted letters: Advent of Code solutions ranked by instructions, memory, source bytes and binary size">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Advent of Code Arena", "url": "https://jonathangun.github.io/advent-of-code-arena/", "description": "Advent of Code solutions ranked by CPU instructions, peak memory, source bytes and binary size, in Python, C++, Rust, Go, SQL, Bash, Perl and more."}</script>
 <style>
 :root { color-scheme: light dark; --bg: #fff; --fg: #111; --muted: #8c8c8c; --line: #ebebeb; --soft: #f5f5f5; --err: #c62828;
   --shadow: 0 10px 30px rgba(0, 0, 0, .08); }
@@ -19,6 +36,7 @@ button, select, input, textarea { font: inherit; color: inherit; }
 [hidden] { display: none !important; }
 .wrap { max-width: 880px; margin: 0 auto; padding: 0 16px; }
 .muted { color: var(--muted); }
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
 .hero { padding: 40px 0 36px; }
 .hero-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
@@ -180,14 +198,16 @@ footer nav { display: flex; gap: 16px; }
       <span class="kicker">advent of code<span> arena</span></span>
       <div class="actions"><button class="pill solid" id="submit-btn" type="button">submit</button><span id="season"></span></div>
     </div>
-    <h1><a href="#">ARENA</a></h1>
+    <h1><a href="#"><span class="vh">Advent of Code </span>ARENA</a></h1>
     <p class="sub">Advent of Code, but I'm bored because AI can just solve it in fraction of seconds. So I invented more metrics to achieve</p>
   </header>
   <div id="nav">
     <div class="pick" id="days" aria-label="Day"></div>
     <nav class="tabs" id="tabs" role="tablist" aria-label="Board"></nav>
   </div>
-  <main id="board"><p class="empty">Loading…</p></main>
+  <main id="board"><p class="empty">Loading the boards…</p>
+    <noscript><p class="empty">The boards need JavaScript. They are also on GitHub, one RESULTS.md per year:
+      <a href="https://github.com/JonathanGun/advent-of-code-arena">JonathanGun/advent-of-code-arena</a>.</p></noscript></main>
   <footer>
     <span>Lower wins. Measured with /usr/bin/time -l on macOS.</span>
     <nav id="links"></nav>

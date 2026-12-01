@@ -205,6 +205,7 @@ maintainer's puzzle input, so every entry is measured under the same conditions.
 score.py            the runner: one file, Python stdlib only
 selftest.py         end-to-end checks for score.py
 index.html          the website (static; reads boards.json)
+favicon.svg, favicon.png, apple-touch-icon.png, og.png   site icons and the link preview image
 boards.json         generated: every year's ranked boards, for the website
 .nojekyll           tells GitHub Pages to serve the files as they are
 build/              entry copies and binaries (gitignored)
