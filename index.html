@@ -153,7 +153,7 @@ figure { margin: 0; }
 .view-body .codeblock.grid pre { white-space: pre; overflow-wrap: normal; line-height: 1.2; }
 figcaption { display: flex; align-items: center; gap: 8px; margin-top: 8px; color: var(--muted); font-size: 12px; }
 figcaption a.name { color: var(--fg); }
-figcaption > span { white-space: nowrap; } figcaption .name { overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+figcaption > span { white-space: nowrap; } figcaption .lname { color: var(--fg); } figcaption .name { overflow: hidden; text-overflow: ellipsis; min-width: 0; }
 
 .back { color: var(--muted); font-size: 12px; }
 .who-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
@@ -399,7 +399,7 @@ function card(r, rank, gap = "") {  // a clickable preview; the viewer shows the
     : `<pre data-src="${esc(r.path)}" data-lang="${r.lang}"></pre>`;
   return `<figure class="card" data-path="${esc(r.path)}" tabindex="0" role="button" aria-label="View ${esc(r.entry)}">
     <div class="art">${art}</div>
-    <figcaption>${rank ? `<span class="rank">#${rank}</span>` : ""}${icon(r.lang)}<span class="name" title="${esc(r.entry)}">${esc(r.name)}</span><span>${who(r)}</span>${gap ? `<span class="gap">${gap}</span>` : ""}<span class="size">${rank ? r.value.toLocaleString("en-US") + " B" : ""}</span></figcaption></figure>`;
+    <figcaption>${rank ? `<span class="rank">#${rank}</span>` : ""}${icon(r.lang)}${rank ? "" : `<span class="lname">${esc(D.langs[r.lang].name)}</span>`}<span class="name" title="${esc(r.entry)}">${esc(r.name)}</span><span>${who(r)}</span>${gap ? `<span class="gap">${gap}</span>` : ""}<span class="size">${rank ? r.value.toLocaleString("en-US") + " B" : ""}</span></figcaption></figure>`;
 }
 function free(p) {
   const rs = rowsOf(p, "free");
