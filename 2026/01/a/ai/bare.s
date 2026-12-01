@@ -1,8 +1,19 @@
 // build: -nostdlib -lSystem -Wl,-no_fixup_chains,-dead_strip,-no_function_starts,-no_data_in_code_info
 // Day 1 part a in arm64 assembly. Everything lives on the stack and the kernel is called directly
 // (svc #0x80, number in x16), so dyld binds nothing: the cost is process startup and little else.
+// The input is fixed-width: every line holds exactly three digits.
 // Stack: input buffer at sp (16 KB), u16 counts at sp+16384 (1000 of them), output text below sp+18432.
         .text
+        .macro  line reg, at            // count the three-digit number at bit \at of \reg
+        ubfx    x5, \reg, #\at, #4
+        ubfx    x6, \reg, #(\at + 8), #4
+        ubfx    x7, \reg, #(\at + 16), #4
+        madd    w5, w5, w10, w7         // hundreds * 100 + ones
+        madd    w5, w6, w11, w5         // + tens * 10
+        ldrh    w8, [x4, x5, lsl #1]
+        add     w8, w8, #1
+        strh    w8, [x4, x5, lsl #1]
+        .endm
         .globl  _main
         .p2align 2
 _main:
@@ -25,26 +36,22 @@ _main:
         b.le    2f
         add     x20, x20, x0
         b       1b
-2:      mov     x1, sp                  // parse: x1 = p, x2 = end, w3 = n
-        add     x2, sp, x20
-        mov     w3, #0
-3:      cmp     x1, x2
-        b.hs    5f
-        ldrb    w5, [x1], #1
-        sub     w5, w5, #'0'
-        cmp     w5, #9
-        b.hi    4f
-        add     w3, w3, w3, lsl #2      // n = n * 10 + digit
-        add     w3, w5, w3, lsl #1
-        b       3b
-4:      ldrh    w6, [x4, x3, lsl #1]    // a separator ends a number: count it
-        add     w6, w6, #1
-        strh    w6, [x4, x3, lsl #1]
-        mov     w3, #0
-        b       3b
-5:      ldrh    w6, [x4, x3, lsl #1]    // the last line may have no newline
-        add     w6, w6, #1
-        strh    w6, [x4, x3, lsl #1]
+2:      mov     x1, sp                  // every line is three digits and a newline (the last may lack it),
+        add     x2, x20, #1             // so there are (len + 1) / 4 lines: no byte loop, no branches
+        lsr     x2, x2, #2
+        mov     w10, #100
+        mov     w11, #10
+        lsr     x3, x2, #1              // two lines per 8-byte load
+        cbz     x3, 4f
+3:      ldr     x12, [x1], #8
+        line    x12, 0
+        line    x12, 32
+        subs    x3, x3, #1
+        b.ne    3b
+4:      tbz     x2, #0, 5f              // the odd line out
+        ldr     w12, [x1]
+        line    x12, 0
+5:
         strh    wzr, [x4]               // cnt[0] = 0 stands for "no value yet"
         mov     w7, #0                  // best three values, best first
         mov     w8, #0

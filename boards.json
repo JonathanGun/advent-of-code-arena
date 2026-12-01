@@ -180,7 +180,7 @@
        "ai": true,
        "rank": 1,
        "in_lang": 1,
-       "value": 12479033,
+       "value": 12323629,
        "wall": 0.01,
        "flags": "-nostdlib -lSystem -Wl,-no_fixup_chains,-dead_strip,-no_function_starts,-no_data_in_code_info",
        "version": "Apple clang version 21.0.0 (clang-2100.4.1.1)"
@@ -589,7 +589,7 @@
        "ai": true,
        "rank": 13,
        "in_lang": 1,
-       "value": 3322
+       "value": 3740
       }
      ],
      "binary": [
@@ -703,7 +703,7 @@
        "ai": true,
        "rank": 1,
        "in_lang": 1,
-       "value": 1.454,
+       "value": 1.46,
        "instructions": 13635197,
        "memory": 1409024,
        "bytes": 182
@@ -718,7 +718,7 @@
        "ai": true,
        "rank": 2,
        "in_lang": 1,
-       "value": 1.863,
+       "value": 1.871,
        "instructions": 16372263,
        "memory": 1687552,
        "bytes": 266
@@ -733,7 +733,7 @@
        "ai": true,
        "rank": 3,
        "in_lang": 1,
-       "value": 2.175,
+       "value": 2.184,
        "instructions": 43025211,
        "memory": 3997696,
        "bytes": 68
@@ -748,7 +748,7 @@
        "ai": true,
        "rank": 4,
        "in_lang": 1,
-       "value": 2.353,
+       "value": 2.363,
        "instructions": 24046567,
        "memory": 3096576,
        "bytes": 199
@@ -763,7 +763,7 @@
        "ai": true,
        "rank": 5,
        "in_lang": 1,
-       "value": 2.536,
+       "value": 2.547,
        "instructions": 13363033,
        "memory": 1425408,
        "bytes": 974
@@ -778,7 +778,7 @@
        "ai": true,
        "rank": 6,
        "in_lang": 2,
-       "value": 2.724,
+       "value": 2.736,
        "instructions": 24341514,
        "memory": 3096576,
        "bytes": 305
@@ -793,7 +793,7 @@
        "ai": true,
        "rank": 7,
        "in_lang": 2,
-       "value": 2.843,
+       "value": 2.855,
        "instructions": 16184905,
        "memory": 1540096,
        "bytes": 1048
@@ -808,7 +808,7 @@
        "ai": true,
        "rank": 8,
        "in_lang": 2,
-       "value": 2.9,
+       "value": 2.912,
        "instructions": 12568748,
        "memory": 1392640,
        "bytes": 1584
@@ -823,7 +823,7 @@
        "ai": true,
        "rank": 9,
        "in_lang": 3,
-       "value": 2.976,
+       "value": 2.988,
        "instructions": 12549731,
        "memory": 1359872,
        "bytes": 1756
@@ -838,7 +838,7 @@
        "ai": true,
        "rank": 10,
        "in_lang": 4,
-       "value": 3.216,
+       "value": 3.23,
        "instructions": 12571361,
        "memory": 1376256,
        "bytes": 2186
@@ -853,25 +853,10 @@
        "ai": true,
        "rank": 11,
        "in_lang": 1,
-       "value": 3.655,
+       "value": 3.67,
        "instructions": 19046286,
        "memory": 3932160,
        "bytes": 741
-      },
-      {
-       "entry": "a/ai/bare.s",
-       "name": "bare",
-       "path": "2026/01/a/ai/bare.s",
-       "lang": "s",
-       "author": "joegun",
-       "author_url": "https://github.com/JonathanGun",
-       "ai": true,
-       "rank": 12,
-       "in_lang": 1,
-       "value": 3.688,
-       "instructions": 12479033,
-       "memory": 1376256,
-       "bytes": 3322
       },
       {
        "entry": "a/ai/golf_bytes.go",
@@ -881,12 +866,27 @@
        "author": "joegun",
        "author_url": "https://github.com/JonathanGun",
        "ai": true,
-       "rank": 13,
+       "rank": 12,
        "in_lang": 2,
-       "value": 3.82,
+       "value": 3.836,
        "instructions": 70115734,
        "memory": 4325376,
        "bytes": 209
+      },
+      {
+       "entry": "a/ai/bare.s",
+       "name": "bare",
+       "path": "2026/01/a/ai/bare.s",
+       "lang": "s",
+       "author": "joegun",
+       "author_url": "https://github.com/JonathanGun",
+       "ai": true,
+       "rank": 13,
+       "in_lang": 1,
+       "value": 3.837,
+       "instructions": 12323629,
+       "memory": 1376256,
+       "bytes": 3740
       },
       {
        "entry": "a/ai/golf_bytes.cpp",
@@ -898,7 +898,7 @@
        "ai": true,
        "rank": 14,
        "in_lang": 5,
-       "value": 5.726,
+       "value": 5.75,
        "instructions": 143405659,
        "memory": 8912896,
        "bytes": 167
@@ -913,7 +913,7 @@
        "ai": true,
        "rank": 15,
        "in_lang": 2,
-       "value": 6.04,
+       "value": 6.066,
        "instructions": 50056826,
        "memory": 3174400,
        "bytes": 1577
@@ -928,7 +928,7 @@
        "ai": true,
        "rank": 16,
        "in_lang": 1,
-       "value": 6.221,
+       "value": 6.247,
        "instructions": 287317820,
        "memory": 14221312,
        "bytes": 67
@@ -943,7 +943,7 @@
        "ai": true,
        "rank": 17,
        "in_lang": 2,
-       "value": 7.281,
+       "value": 7.311,
        "instructions": 148429563,
        "memory": 14352384,
        "bytes": 206
@@ -958,7 +958,7 @@
        "ai": false,
        "rank": 18,
        "in_lang": 3,
-       "value": 7.955,
+       "value": 7.988,
        "instructions": 167641912,
        "memory": 14974976,
        "bytes": 228
@@ -1042,21 +1042,6 @@
     "b": {
      "instructions": [
       {
-       "entry": "b/ai/syscall_instructions.cpp",
-       "name": "syscall",
-       "path": "2026/01/b/ai/syscall_instructions.cpp",
-       "lang": "cpp",
-       "author": "joegun",
-       "author_url": "https://github.com/JonathanGun",
-       "ai": true,
-       "rank": 1,
-       "in_lang": 1,
-       "value": 12345206,
-       "wall": 0.01,
-       "flags": "-std=c++23 -O2 -fno-tree-loop-distribute-patterns -nostdlib -lSystem -fno-exceptions -fno-asynchronous-unwind-tables -fno-stack-protector -Wl,-no_fixup_chains -Wl,-dead_strip",
-       "version": "g++-16 (Homebrew GCC 16.2.0) 16.2.0"
-      },
-      {
        "entry": "b/ai/bare.s",
        "name": "bare",
        "path": "2026/01/b/ai/bare.s",
@@ -1064,12 +1049,27 @@
        "author": "joegun",
        "author_url": "https://github.com/JonathanGun",
        "ai": true,
-       "rank": 2,
+       "rank": 1,
        "in_lang": 1,
-       "value": 12815708,
+       "value": 12334285,
        "wall": 0.01,
        "flags": "-nostdlib -lSystem -Wl,-no_fixup_chains,-dead_strip,-no_function_starts,-no_data_in_code_info",
        "version": "Apple clang version 21.0.0 (clang-2100.4.1.1)"
+      },
+      {
+       "entry": "b/ai/syscall_instructions.cpp",
+       "name": "syscall",
+       "path": "2026/01/b/ai/syscall_instructions.cpp",
+       "lang": "cpp",
+       "author": "joegun",
+       "author_url": "https://github.com/JonathanGun",
+       "ai": true,
+       "rank": 2,
+       "in_lang": 1,
+       "value": 12345206,
+       "wall": 0.01,
+       "flags": "-std=c++23 -O2 -fno-tree-loop-distribute-patterns -nostdlib -lSystem -fno-exceptions -fno-asynchronous-unwind-tables -fno-stack-protector -Wl,-no_fixup_chains -Wl,-dead_strip",
+       "version": "g++-16 (Homebrew GCC 16.2.0) 16.2.0"
       },
       {
        "entry": "b/ai/allround.c",
@@ -1460,7 +1460,7 @@
        "ai": true,
        "rank": 13,
        "in_lang": 1,
-       "value": 3425
+       "value": 3843
       }
      ],
      "binary": [
@@ -1604,7 +1604,7 @@
        "ai": true,
        "rank": 3,
        "in_lang": 1,
-       "value": 2.219,
+       "value": 2.22,
        "instructions": 42848095,
        "memory": 4030464,
        "bytes": 68
@@ -1619,7 +1619,7 @@
        "ai": true,
        "rank": 4,
        "in_lang": 1,
-       "value": 2.403,
+       "value": 2.404,
        "instructions": 24687154,
        "memory": 3096576,
        "bytes": 195
@@ -1634,7 +1634,7 @@
        "ai": true,
        "rank": 5,
        "in_lang": 1,
-       "value": 2.59,
+       "value": 2.591,
        "instructions": 13317447,
        "memory": 1409024,
        "bytes": 995
@@ -1649,7 +1649,7 @@
        "ai": true,
        "rank": 6,
        "in_lang": 2,
-       "value": 2.762,
+       "value": 2.763,
        "instructions": 24058885,
        "memory": 3096576,
        "bytes": 304
@@ -1664,7 +1664,7 @@
        "ai": true,
        "rank": 7,
        "in_lang": 2,
-       "value": 2.901,
+       "value": 2.902,
        "instructions": 16106427,
        "memory": 1523712,
        "bytes": 1069
@@ -1679,7 +1679,7 @@
        "ai": true,
        "rank": 8,
        "in_lang": 2,
-       "value": 2.988,
+       "value": 2.989,
        "instructions": 12826155,
        "memory": 1392640,
        "bytes": 1605
@@ -1694,7 +1694,7 @@
        "ai": true,
        "rank": 9,
        "in_lang": 3,
-       "value": 3.099,
+       "value": 3.1,
        "instructions": 12836777,
        "memory": 1359872,
        "bytes": 1832
@@ -1709,7 +1709,7 @@
        "ai": true,
        "rank": 10,
        "in_lang": 4,
-       "value": 3.272,
+       "value": 3.273,
        "instructions": 12345206,
        "memory": 1376256,
        "bytes": 2215
@@ -1724,7 +1724,7 @@
        "ai": true,
        "rank": 11,
        "in_lang": 1,
-       "value": 3.771,
+       "value": 3.773,
        "instructions": 18998657,
        "memory": 3981312,
        "bytes": 762
@@ -1739,10 +1739,10 @@
        "ai": true,
        "rank": 12,
        "in_lang": 1,
-       "value": 3.816,
-       "instructions": 12815708,
+       "value": 3.916,
+       "instructions": 12334285,
        "memory": 1359872,
-       "bytes": 3425
+       "bytes": 3843
       },
       {
        "entry": "b/ai/golf_bytes.go",
@@ -1754,7 +1754,7 @@
        "ai": true,
        "rank": 13,
        "in_lang": 2,
-       "value": 4.004,
+       "value": 4.005,
        "instructions": 70490698,
        "memory": 4489216,
        "bytes": 218
@@ -1769,7 +1769,7 @@
        "ai": true,
        "rank": 14,
        "in_lang": 5,
-       "value": 5.954,
+       "value": 5.956,
        "instructions": 139823686,
        "memory": 8912896,
        "bytes": 182
@@ -1784,7 +1784,7 @@
        "ai": true,
        "rank": 15,
        "in_lang": 2,
-       "value": 6.191,
+       "value": 6.193,
        "instructions": 50927862,
        "memory": 3133440,
        "bytes": 1598
@@ -1799,7 +1799,7 @@
        "ai": true,
        "rank": 16,
        "in_lang": 1,
-       "value": 7.318,
+       "value": 7.32,
        "instructions": 152642761,
        "memory": 14368768,
        "bytes": 192
@@ -1814,7 +1814,7 @@
        "ai": false,
        "rank": 17,
        "in_lang": 2,
-       "value": 8.079,
+       "value": 8.082,
        "instructions": 165782102,
        "memory": 14925824,
        "bytes": 229
@@ -1829,7 +1829,7 @@
        "ai": true,
        "rank": 18,
        "in_lang": 3,
-       "value": 8.475,
+       "value": 8.478,
        "instructions": 717856277,
        "memory": 14237696,
        "bytes": 64

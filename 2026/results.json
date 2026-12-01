@@ -11,11 +11,11 @@
  },
  "01/a/ai/bare.s": {
   "binary": 16760,
-  "bytes": 3322,
+  "bytes": 3740,
   "flags": "-nostdlib -lSystem -Wl,-no_fixup_chains,-dead_strip,-no_function_starts,-no_data_in_code_info",
-  "instructions": 12479033,
+  "instructions": 12323629,
   "memory": 1376256,
-  "sha256": "006625723ef355d7140f234a15599fbe8b779311f587d6eee390eb9021342a28",
+  "sha256": "bc5ebedbb678fc99537c6060db4efb1a3f4919053102f2b0f9dbb49f72070469",
   "version": "Apple clang version 21.0.0 (clang-2100.4.1.1)",
   "wall": 0.01
  },
@@ -243,11 +243,11 @@
  },
  "01/b/ai/bare.s": {
   "binary": 16760,
-  "bytes": 3425,
+  "bytes": 3843,
   "flags": "-nostdlib -lSystem -Wl,-no_fixup_chains,-dead_strip,-no_function_starts,-no_data_in_code_info",
-  "instructions": 12815708,
+  "instructions": 12334285,
   "memory": 1359872,
-  "sha256": "1c53dba9322ea6b964ee74047780db6152831c4a8077f269afef4a0d5e2ff4fb",
+  "sha256": "7465042ccd3841ba16be1658e715e8c3fc6ca46c6a914c734a0b6b69d3a251a8",
   "version": "Apple clang version 21.0.0 (clang-2100.4.1.1)",
   "wall": 0.01
  },
