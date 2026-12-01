@@ -30,7 +30,7 @@ December means a new year folder and nothing else.
 |---|---|---|---|
 | Instructions | `/usr/bin/time -l` → "instructions retired" | lower | every scored-track entry |
 | Peak memory | `/usr/bin/time -l` → "maximum resident set size" | lower | same as above |
-| Wall time | `/usr/bin/time -l` → "real" | shown only, not ranked (too noisy) | same as above |
+| Wall time | `/usr/bin/time -l` → "real" | in RESULTS.md only: not on the site, not ranked (too noisy) | same as above |
 | Source bytes | exact file size, no trimming | lower | text entries |
 | Binary size | size of the binary from the entry's build, after a final `strip` | lower | compiled languages (C, C++, Rust, Go) |
 

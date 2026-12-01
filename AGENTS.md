@@ -37,8 +37,8 @@ boards.json              generated: every year's ranked boards
   Part a and part b are separate entries.
 - Never commit `input` or `answers` files. AoC asks players not to share inputs.
 - An entry whose output doesn't match `answers` never appears on a board.
-- Wall time is displayed but never ranked, because it is noisy. Speed is ranked by
-  instructions retired.
+- Wall time is recorded in RESULTS.md but kept off the site and never ranked, because it is
+  noisy. Speed is ranked by instructions retired.
 - Measurements come from macOS `/usr/bin/time -l` ("instructions retired",
   "maximum resident set size", "real"). macOS only for now.
 - A compiled entry may set its own build flags on its first line (`// build: ...`);

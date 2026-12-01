@@ -55,7 +55,6 @@ and open http://localhost:8000.
 | Binary | the stripped binary's size | C, C++, Rust, Go |
 | All-rounder | ∛(instructions/best × memory/best × bytes/best)<br>1.00× is the best of the part on all three | every entry with all three numbers |
 
-Wall time is shown on Instructions but does not order the board. It moves from run to run.
 Bash and the golfing languages (Vyxal, Jelly, 05AB1E) enter Bytes only. An esoteric entry
 only has to print the right answer. A Piet image should also look good, and a Shakespeare
 play should read well.

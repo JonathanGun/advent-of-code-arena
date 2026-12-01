@@ -91,7 +91,6 @@ h1 a:hover { text-decoration: none; }
 .part { margin-top: 32px; }
 .part h2 { margin: 0 0 4px; font-size: 13px; font-weight: 600; }
 .cols, .entry > summary { display: grid; grid-template-columns: 3ch minmax(0, 1fr) 11ch 13ch 8ch 13ch; gap: 12px; align-items: center; }
-.timed .cols, .timed .entry > summary { grid-template-columns: 3ch minmax(0, 1fr) 11ch 13ch 7ch 8ch 13ch; }
 .allr .cols, .allr .entry > summary { grid-template-columns: 3ch minmax(0, 1fr) 11ch 10ch 7ch 9ch 6ch 7ch 7ch; }
 button.gap-h { all: unset; cursor: pointer; text-align: right; } button.gap-h:hover { color: var(--fg); }
 .filter button.gap-h { margin-left: 16px; } figcaption .gap { margin-left: auto; } figcaption .gap + .size { margin-left: 0; }
@@ -211,8 +210,8 @@ footer nav { display: flex; gap: 16px; }
 @media (max-width: 600px) {
   .hero { padding-top: 24px; }
   .season .muted, .kicker span { display: none; }
-  .cols, .entry > summary, .timed .cols, .timed .entry > summary, .allr .cols, .allr .entry > summary { grid-template-columns: 3ch minmax(0, 1fr) 14px 12ch; }
-  .who, .time, .m3, .gapc, .lang span, .lang-h > summary span, .lang-h.on .chev { display: none; }
+  .cols, .entry > summary, .allr .cols, .allr .entry > summary { grid-template-columns: 3ch minmax(0, 1fr) 14px 12ch; }
+  .who, .m3, .gapc, .lang span, .lang-h > summary span, .lang-h.on .chev { display: none; }
   .lang-h .menu-list { left: auto; right: 0; }
   .prow { grid-template-columns: 8ch minmax(0, 1fr) 14px; }
   .prow .standing { grid-column: 2 / -1; }
@@ -361,8 +360,8 @@ function render() {
 function board(p) {
   const all = (parts()[p] || {})[S.tab] || [];
   if (!all.length) return `<p class="empty">No entries yet.</p>`;
-  const rs = rowsOf(p, S.tab), timed = S.tab === "instructions", allr = S.tab === "all", page = S.page[p], pages = Math.ceil(rs.length / PAGE);
-  let head = `<div class="cols"><span>#</span><span>entry</span>${langMenu()}<span class="who">author</span>${timed ? `<span class="num time">time</span>` : ""}${allr ? `<span class="num m3">instr</span><span class="num m3">memory</span><span class="num m3">bytes</span>` : ""}<span class="gapc">${gapHead()}</span><span class="num">${allr ? "score" : LABEL[S.tab].toLowerCase()}</span></div>`;
+  const rs = rowsOf(p, S.tab), allr = S.tab === "all", page = S.page[p], pages = Math.ceil(rs.length / PAGE);
+  let head = `<div class="cols"><span>#</span><span>entry</span>${langMenu()}<span class="who">author</span>${allr ? `<span class="num m3">instr</span><span class="num m3">memory</span><span class="num m3">bytes</span>` : ""}<span class="gapc">${gapHead()}</span><span class="num">${allr ? "score" : LABEL[S.tab].toLowerCase()}</span></div>`;
   const best = m => Math.min(...all.map(r => r[m])), m3 = (r, m, v) => `<span class="num m3${r[m] === best(m) ? " best" : ""}">${v}</span>`;  // the part's best is the 1.00 of its ratio
   if (!rs.length) return `${head}<p class="empty">No ${esc(D.langs[S.lang].name)} entries on this board.</p>`;
   const items = rs.slice(page * PAGE, page * PAGE + PAGE).map((r, j) => {
@@ -374,14 +373,14 @@ function board(p) {
       <span class="rank">${rank}</span><span class="name" title="${esc(r.entry)}">${esc(r.name)}</span>
       <button type="button" class="lang" data-lang="${r.lang}" title="Show only ${esc(D.langs[r.lang].name)}">${icon(r.lang)}<span>${esc(D.langs[r.lang].name)}</span></button>
       <span class="who muted">${who(r)}</span>
-      ${timed ? `<span class="num muted time">${Math.round(r.wall * 1000)} ms</span>` : ""}${allr ? m3(r, "instructions", short("instructions", r.instructions)) + m3(r, "memory", short("memory", r.memory)) + m3(r, "bytes", r.bytes + " B") : ""}<span class="num muted gapc">${gapOf(S.tab, rs, page * PAGE + j)}</span><span class="num val">${S.tab === "all" ? short("all", r.value) : r.value.toLocaleString("en-US")}</span>
+      ${allr ? m3(r, "instructions", short("instructions", r.instructions)) + m3(r, "memory", short("memory", r.memory)) + m3(r, "bytes", r.bytes + " B") : ""}<span class="num muted gapc">${gapOf(S.tab, rs, page * PAGE + j)}</span><span class="num val">${S.tab === "all" ? short("all", r.value) : r.value.toLocaleString("en-US")}</span>
     </summary><div class="more"><p>${more.join(" · ")} · <a class="src" href="${src(r)}" target="_blank" rel="noopener">source ↗</a></p>
       ${r.code != null ? `<div class="codeblock"><pre><code>${esc(r.code)}</code></pre><button type="button" class="copy" aria-label="Copy code">copy</button></div>` : ""}</div></details>`;
   }).join("");
   const pager = pages < 2 ? "" : `<div class="pager"><button type="button" data-page="${p}:-1"${page ? "" : " disabled"}>←</button>
     <span>${page * PAGE + 1}–${Math.min(rs.length, page * PAGE + PAGE)} of ${rs.length}</span>
     <button type="button" data-page="${p}:1"${page < pages - 1 ? "" : " disabled"}>→</button></div>`;
-  return `<div class="${timed ? "timed" : allr ? "allr" : ""}">${head}${items}${pager}</div>`;
+  return `<div class="${allr ? "allr" : ""}">${head}${items}${pager}</div>`;
 }
 
 function langMenu() {
