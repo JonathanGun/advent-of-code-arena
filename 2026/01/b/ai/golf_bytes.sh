@@ -1,1 +1,1 @@
-sort|uniq -c|sort|head -3|dc -e?rR?rR*?rR*p
+sort|uniq -c|sort|dc -e???rR*rR*p

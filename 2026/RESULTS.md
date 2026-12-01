@@ -35,7 +35,7 @@ Apple silicon) through `/usr/bin/time -l`, on the maintainer's puzzle input.
 
 | # | in lang | entry | author | lang | source bytes |
 |--:|--:|---|---|---|--:|
-| 1 | 1 | [a/ai/golf_bytes.sh](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/01/a/ai/golf_bytes.sh) | [joegun](https://github.com/JonathanGun) (ai) | Bash | 43 |
+| 1 | 1 | [a/ai/golf_bytes.sh](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/01/a/ai/golf_bytes.sh) | [joegun](https://github.com/JonathanGun) (ai) | Bash | 36 |
 | 2 | 1 | [a/ai/golf_bytes.pl](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/01/a/ai/golf_bytes.pl) | [joegun](https://github.com/JonathanGun) (ai) | Perl | 68 |
 | 3 | 1 | [a/ai/golf_bytes.py](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/01/a/ai/golf_bytes.py) | [joegun](https://github.com/JonathanGun) (ai) | Python | 79 |
 | 4 | 1 | [a/ai/golf_bytes.cpp](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/01/a/ai/golf_bytes.cpp) | [joegun](https://github.com/JonathanGun) (ai) | C++ | 167 |
@@ -84,7 +84,7 @@ Apple silicon) through `/usr/bin/time -l`, on the maintainer's puzzle input.
 
 | # | in lang | entry | author | lang | source bytes |
 |--:|--:|---|---|---|--:|
-| 1 | 1 | [b/ai/golf_bytes.sh](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/01/b/ai/golf_bytes.sh) | [joegun](https://github.com/JonathanGun) (ai) | Bash | 43 |
+| 1 | 1 | [b/ai/golf_bytes.sh](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/01/b/ai/golf_bytes.sh) | [joegun](https://github.com/JonathanGun) (ai) | Bash | 33 |
 | 2 | 1 | [b/ai/golf_bytes.pl](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/01/b/ai/golf_bytes.pl) | [joegun](https://github.com/JonathanGun) (ai) | Perl | 68 |
 | 3 | 1 | [b/ai/golf_bytes.py](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/01/b/ai/golf_bytes.py) | [joegun](https://github.com/JonathanGun) (ai) | Python | 78 |
 | 4 | 1 | [b/ai/golf_bytes.cpp](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/01/b/ai/golf_bytes.cpp) | [joegun](https://github.com/JonathanGun) (ai) | C++ | 182 |

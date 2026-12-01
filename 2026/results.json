@@ -62,12 +62,12 @@
   "wall": 0.01
  },
  "01/a/ai/golf_bytes.sh": {
-  "bytes": 43,
-  "instructions": 24118231,
+  "bytes": 36,
+  "instructions": 24474577,
   "memory": 2080768,
-  "sha256": "f18385d5882edddbac83d5daeb301522d348686e4873e90a77c3f827dec8ceba",
+  "sha256": "1ea09619bf6300f897ca89daf1577664aa4da80fcae975b8e32415d0507011c9",
   "version": "bash 3.2.57",
-  "wall": 0.05
+  "wall": 0.06
  },
  "01/a/ai/golf_bytes.sql": {
   "bytes": 199,
@@ -186,12 +186,12 @@
   "wall": 0.01
  },
  "01/b/ai/golf_bytes.sh": {
-  "bytes": 43,
-  "instructions": 24357790,
+  "bytes": 33,
+  "instructions": 24180655,
   "memory": 2080768,
-  "sha256": "a0489ec282cb02d8710a07cbbed9690121e5d9c60289729b37bf1719d505e27d",
+  "sha256": "eb5c8dda4d5d37ea0287e2d0c5fd83a771447d4470cf84d5a0518b4c5e2919c7",
   "version": "bash 3.2.57",
-  "wall": 0.04
+  "wall": 0.06
  },
  "01/b/ai/golf_bytes.sql": {
   "bytes": 195,
