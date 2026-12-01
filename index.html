@@ -342,7 +342,7 @@ function render() {
     return `<button type="button" class="tab" role="tab" data-tab="${t}" aria-selected="${t === S.tab}" title="best: part A / part B"><small>${LABEL[t]}</small><b>${best.map(esc).join("<i>/</i>") || "—"}</b></button>`;
   }).join("");
 
-  $("board").innerHTML = (S.tab === "all" ? `<p class="explain"><b>1.00×</b> = the best instructions, memory and bytes of the part, all at once. 2.00× = twice the best, on average.</p>` : "") + ["a", "b"].map(p => `<section class="part"><h2>Part ${p.toUpperCase()}</h2>${S.tab === "free" ? free(p) : S.tab === "bytes" ? cards(p) : board(p)}</section>`).join("");
+  $("board").innerHTML = (S.tab === "all" ? `<p class="explain"><b>∛(instructions/best × memory/best × bytes/best)</b><br>Each number is divided by the best in its part, the three ratios are multiplied, then cube-rooted. 1.00× = matches the best on all three.</p>` : "") + ["a", "b"].map(p => `<section class="part"><h2>Part ${p.toUpperCase()}</h2>${S.tab === "free" ? free(p) : S.tab === "bytes" ? cards(p) : board(p)}</section>`).join("");
   if (S.tab === "free" || S.tab === "bytes") fit();
 }
 

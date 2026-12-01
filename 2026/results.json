@@ -125,6 +125,16 @@
   "version": "sqlite3 3.51.0",
   "wall": 0.01
  },
+ "01/a/ai/stack_memory.cpp": {
+  "binary": 16776,
+  "bytes": 1756,
+  "flags": "-std=c++23 -Os -nostdlib++ -fno-exceptions -fno-asynchronous-unwind-tables -fno-tree-loop-distribute-patterns -Wl,-dead_strip -Wl,-no_fixup_chains -Wl,-no_function_starts -Wl,-no_data_in_code_info",
+  "instructions": 12549731,
+  "memory": 1359872,
+  "sha256": "d462f6a6b4b0ae2298c8d6cd5116de6702379a3e4c4a0fed6ae5cfe9fcb5d183",
+  "version": "g++-16 (Homebrew GCC 16.2.0) 16.2.0",
+  "wall": 0.01
+ },
  "01/a/ai/svc_binary.cpp": {
   "binary": 16688,
   "bytes": 1584,
@@ -132,6 +142,16 @@
   "instructions": 12568748,
   "memory": 1392640,
   "sha256": "2dabe2c5e2080a4695e36102ac5f75cb30d5673a01c2ee756b2eb856a2525ced",
+  "version": "g++-16 (Homebrew GCC 16.2.0) 16.2.0",
+  "wall": 0.01
+ },
+ "01/a/ai/syscall_instructions.cpp": {
+  "binary": 16784,
+  "bytes": 2186,
+  "flags": "-std=c++23 -O2 -fno-tree-loop-distribute-patterns -nostdlib -lSystem -fno-exceptions -fno-asynchronous-unwind-tables -fno-stack-protector -Wl,-no_fixup_chains -Wl,-dead_strip",
+  "instructions": 12571361,
+  "memory": 1376256,
+  "sha256": "bcbdb9e9de880d489bfbab6eba2ea441d7cde010f45a685b557fb89c1bff802a",
   "version": "g++-16 (Homebrew GCC 16.2.0) 16.2.0",
   "wall": 0.01
  },
@@ -299,6 +319,16 @@
   "version": "sqlite3 3.51.0",
   "wall": 0.01
  },
+ "01/b/ai/stack_memory.cpp": {
+  "binary": 16776,
+  "bytes": 1832,
+  "flags": "-std=c++23 -Os -nostdlib++ -fno-exceptions -fno-asynchronous-unwind-tables -fno-tree-loop-distribute-patterns -Wl,-dead_strip -Wl,-no_fixup_chains -Wl,-no_function_starts -Wl,-no_data_in_code_info",
+  "instructions": 12836777,
+  "memory": 1359872,
+  "sha256": "aec50904e01f19b3584fb08499e824b6afba58665a118df66d674e7a60ac0185",
+  "version": "g++-16 (Homebrew GCC 16.2.0) 16.2.0",
+  "wall": 0.01
+ },
  "01/b/ai/svc_binary.cpp": {
   "binary": 16688,
   "bytes": 1605,
@@ -306,6 +336,16 @@
   "instructions": 12826155,
   "memory": 1392640,
   "sha256": "bbf97db6b4ba1cdf65c7dd987d012987e53bb1716a5468a078375638968fe6cf",
+  "version": "g++-16 (Homebrew GCC 16.2.0) 16.2.0",
+  "wall": 0.01
+ },
+ "01/b/ai/syscall_instructions.cpp": {
+  "binary": 16784,
+  "bytes": 2215,
+  "flags": "-std=c++23 -O2 -fno-tree-loop-distribute-patterns -nostdlib -lSystem -fno-exceptions -fno-asynchronous-unwind-tables -fno-stack-protector -Wl,-no_fixup_chains -Wl,-dead_strip",
+  "instructions": 12345206,
+  "memory": 1376256,
+  "sha256": "9758510ad17b7730eebc99a402a190949b4f9113ef90d1415414037e425dcb30",
   "version": "g++-16 (Homebrew GCC 16.2.0) 16.2.0",
   "wall": 0.01
  },
