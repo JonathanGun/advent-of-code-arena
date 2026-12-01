@@ -171,21 +171,6 @@
     "a": {
      "instructions": [
       {
-       "entry": "a/ai/static.s",
-       "name": "static",
-       "path": "2026/01/a/ai/static.s",
-       "lang": "s",
-       "author": "joegun",
-       "author_url": "https://github.com/JonathanGun",
-       "ai": true,
-       "rank": 1,
-       "in_lang": 1,
-       "value": 3432898,
-       "wall": 0.0,
-       "flags": "-arch x86_64 -static -nostdlib -e _main",
-       "version": "Apple clang version 21.0.0 (clang-2100.4.1.1)"
-      },
-      {
        "entry": "a/ai/bare.s",
        "name": "bare",
        "path": "2026/01/a/ai/bare.s",
@@ -193,12 +178,12 @@
        "author": "joegun",
        "author_url": "https://github.com/JonathanGun",
        "ai": true,
-       "rank": 2,
-       "in_lang": 2,
-       "value": 12323629,
-       "wall": 0.01,
-       "flags": "-nostdlib -lSystem -Wl,-no_fixup_chains,-dead_strip,-no_function_starts,-no_data_in_code_info",
-       "version": "Apple clang version 21.0.0 (clang-2100.4.1.1)"
+       "rank": 1,
+       "in_lang": 1,
+       "value": 25672,
+       "wall": 0.002412454,
+       "flags": "-static -nostdlib -Wl,-n,--build-id=none",
+       "version": "GNU as 2.44"
       },
       {
        "entry": "a/ai/syscall_instructions.cpp",
@@ -208,12 +193,27 @@
        "author": "joegun",
        "author_url": "https://github.com/JonathanGun",
        "ai": true,
+       "rank": 2,
+       "in_lang": 1,
+       "value": 96213,
+       "wall": 0.000646999,
+       "flags": "-std=c++23 -O2 -static -nostdlib -fno-exceptions -fno-asynchronous-unwind-tables -fno-stack-protector -fno-tree-loop-distribute-patterns",
+       "version": "g++ (Debian 14.2.0-19) 14.2.0"
+      },
+      {
+       "entry": "a/ai/allround.c",
+       "name": "allround",
+       "path": "2026/01/a/ai/allround.c",
+       "lang": "c",
+       "author": "joegun",
+       "author_url": "https://github.com/JonathanGun",
+       "ai": true,
        "rank": 3,
        "in_lang": 1,
-       "value": 12571361,
-       "wall": 0.01,
-       "flags": "-std=c++23 -O2 -fno-tree-loop-distribute-patterns -nostdlib -lSystem -fno-exceptions -fno-asynchronous-unwind-tables -fno-stack-protector -Wl,-no_fixup_chains -Wl,-dead_strip",
-       "version": "g++-16 (Homebrew GCC 16.2.0) 16.2.0"
+       "value": 245632,
+       "wall": 0.007252028,
+       "flags": "-O2",
+       "version": "gcc (Debian 14.2.0-19) 14.2.0"
       },
       {
        "entry": "a/ai/tiny_instructions_memory_binary.cpp",
@@ -225,25 +225,10 @@
        "ai": true,
        "rank": 4,
        "in_lang": 2,
-       "value": 13363033,
-       "wall": 0.01,
-       "flags": "-std=c++23 -Os -nostdlib++ -fno-exceptions -fno-asynchronous-unwind-tables -Wl,-dead_strip",
-       "version": "g++-16 (Homebrew GCC 16.2.0) 16.2.0"
-      },
-      {
-       "entry": "a/ai/allround.c",
-       "name": "allround",
-       "path": "2026/01/a/ai/allround.c",
-       "lang": "c",
-       "author": "joegun",
-       "author_url": "https://github.com/JonathanGun",
-       "ai": true,
-       "rank": 5,
-       "in_lang": 1,
-       "value": 13635197,
-       "wall": 0.01,
-       "flags": "-O2",
-       "version": "Apple clang version 21.0.0 (clang-2100.4.1.1)"
+       "value": 254817,
+       "wall": 0.001162456,
+       "flags": "-std=c++23 -Os -nostdlib++ -fno-exceptions -fno-asynchronous-unwind-tables -Wl,--gc-sections,-z,max-page-size=4096",
+       "version": "g++ (Debian 14.2.0-19) 14.2.0"
       },
       {
        "entry": "a/ai/tiny_instructions_memory_binary.rs",
@@ -253,12 +238,12 @@
        "author": "joegun",
        "author_url": "https://github.com/JonathanGun",
        "ai": true,
-       "rank": 6,
+       "rank": 5,
        "in_lang": 1,
-       "value": 16184905,
-       "wall": 0.01,
+       "value": 442337,
+       "wall": 0.001719606,
        "flags": "--edition 2024 -C opt-level=z -C panic=abort -C lto -C codegen-units=1 -C strip=symbols",
-       "version": "rustc 1.99.0 (b940084d7 2026-09-28) (Homebrew)"
+       "version": "rustc 1.85.1 (4eb161250 2025-03-15) (built from a source tarball)"
       },
       {
        "entry": "a/ai/tiny_instructions_memory_binary.go",
@@ -268,12 +253,12 @@
        "author": "joegun",
        "author_url": "https://github.com/JonathanGun",
        "ai": true,
-       "rank": 7,
+       "rank": 6,
        "in_lang": 1,
-       "value": 19046286,
-       "wall": 0.01,
+       "value": 605394,
+       "wall": 0.001129831,
        "flags": "-trimpath \"-ldflags=-s -w\"",
-       "version": "go version go1.27.1 darwin/arm64"
+       "version": "go version go1.24.4 linux/arm64"
       },
       {
        "entry": "a/ai/json_instructions_memory.sql",
@@ -283,11 +268,11 @@
        "author": "joegun",
        "author_url": "https://github.com/JonathanGun",
        "ai": true,
-       "rank": 8,
+       "rank": 7,
        "in_lang": 1,
-       "value": 24341514,
-       "wall": 0.01,
-       "version": "sqlite3 3.51.0"
+       "value": 8372238,
+       "wall": 0.00261262,
+       "version": "sqlite3 3.46.1"
       },
       {
        "entry": "a/ai/fast_instructions_memory.py",
@@ -297,11 +282,11 @@
        "author": "joegun",
        "author_url": "https://github.com/JonathanGun",
        "ai": true,
-       "rank": 9,
+       "rank": 8,
        "in_lang": 1,
-       "value": 148429563,
-       "wall": 0.03,
-       "version": "Python 3.15.2"
+       "value": 39297062,
+       "wall": 0.010909021,
+       "version": "Python 3.13.5"
       },
       {
        "entry": "a/me/baseline.py",
@@ -311,27 +296,14 @@
        "author": "joegun",
        "author_url": "https://github.com/JonathanGun",
        "ai": false,
-       "rank": 10,
+       "rank": 9,
        "in_lang": 2,
-       "value": 167641912,
-       "wall": 0.03,
-       "version": "Python 3.15.2"
+       "value": 46133464,
+       "wall": 0.013050897,
+       "version": "Python 3.13.5"
       }
      ],
      "memory": [
-      {
-       "entry": "a/ai/static.s",
-       "name": "static",
-       "path": "2026/01/a/ai/static.s",
-       "lang": "s",
-       "author": "joegun",
-       "author_url": "https://github.com/JonathanGun",
-       "ai": true,
-       "rank": 1,
-       "in_lang": 1,
-       "value": 290816,
-       "version": "Apple clang version 21.0.0 (clang-2100.4.1.1)"
-      },
       {
        "entry": "a/ai/stack_memory.cpp",
        "name": "stack",
@@ -340,10 +312,10 @@
        "author": "joegun",
        "author_url": "https://github.com/JonathanGun",
        "ai": true,
-       "rank": 2,
+       "rank": 1,
        "in_lang": 1,
-       "value": 1359872,
-       "version": "g++-16 (Homebrew GCC 16.2.0) 16.2.0"
+       "value": 12288,
+       "version": "g++ (Debian 14.2.0-19) 14.2.0"
       },
       {
        "entry": "a/ai/bare.s",
@@ -353,10 +325,23 @@
        "author": "joegun",
        "author_url": "https://github.com/JonathanGun",
        "ai": true,
+       "rank": 2,
+       "in_lang": 1,
+       "value": 28672,
+       "version": "GNU as 2.44"
+      },
+      {
+       "entry": "a/ai/tiny_instructions_memory_binary.cpp",
+       "name": "tiny",
+       "path": "2026/01/a/ai/tiny_instructions_memory_binary.cpp",
+       "lang": "cpp",
+       "author": "joegun",
+       "author_url": "https://github.com/JonathanGun",
+       "ai": true,
        "rank": 3,
        "in_lang": 2,
-       "value": 1376256,
-       "version": "Apple clang version 21.0.0 (clang-2100.4.1.1)"
+       "value": 950272,
+       "version": "g++ (Debian 14.2.0-19) 14.2.0"
       },
       {
        "entry": "a/ai/allround.c",
@@ -368,21 +353,21 @@
        "ai": true,
        "rank": 4,
        "in_lang": 1,
-       "value": 1409024,
-       "version": "Apple clang version 21.0.0 (clang-2100.4.1.1)"
+       "value": 1384448,
+       "version": "gcc (Debian 14.2.0-19) 14.2.0"
       },
       {
-       "entry": "a/ai/tiny_instructions_memory_binary.cpp",
+       "entry": "a/ai/tiny_instructions_memory_binary.go",
        "name": "tiny",
-       "path": "2026/01/a/ai/tiny_instructions_memory_binary.cpp",
-       "lang": "cpp",
+       "path": "2026/01/a/ai/tiny_instructions_memory_binary.go",
+       "lang": "go",
        "author": "joegun",
        "author_url": "https://github.com/JonathanGun",
        "ai": true,
        "rank": 5,
-       "in_lang": 2,
-       "value": 1425408,
-       "version": "g++-16 (Homebrew GCC 16.2.0) 16.2.0"
+       "in_lang": 1,
+       "value": 1503232,
+       "version": "go version go1.24.4 linux/arm64"
       },
       {
        "entry": "a/ai/tiny_instructions_memory_binary.rs",
@@ -394,8 +379,8 @@
        "ai": true,
        "rank": 6,
        "in_lang": 1,
-       "value": 1540096,
-       "version": "rustc 1.99.0 (b940084d7 2026-09-28) (Homebrew)"
+       "value": 1785856,
+       "version": "rustc 1.85.1 (4eb161250 2025-03-15) (built from a source tarball)"
       },
       {
        "entry": "a/ai/json_instructions_memory.sql",
@@ -407,21 +392,8 @@
        "ai": true,
        "rank": 7,
        "in_lang": 1,
-       "value": 3096576,
-       "version": "sqlite3 3.51.0"
-      },
-      {
-       "entry": "a/ai/tiny_instructions_memory_binary.go",
-       "name": "tiny",
-       "path": "2026/01/a/ai/tiny_instructions_memory_binary.go",
-       "lang": "go",
-       "author": "joegun",
-       "author_url": "https://github.com/JonathanGun",
-       "ai": true,
-       "rank": 8,
-       "in_lang": 1,
-       "value": 3932160,
-       "version": "go version go1.27.1 darwin/arm64"
+       "value": 3969024,
+       "version": "sqlite3 3.46.1"
       },
       {
        "entry": "a/ai/fast_instructions_memory.py",
@@ -431,10 +403,10 @@
        "author": "joegun",
        "author_url": "https://github.com/JonathanGun",
        "ai": true,
-       "rank": 9,
+       "rank": 8,
        "in_lang": 1,
-       "value": 14352384,
-       "version": "Python 3.15.2"
+       "value": 8777728,
+       "version": "Python 3.13.5"
       },
       {
        "entry": "a/me/baseline.py",
@@ -444,10 +416,10 @@
        "author": "joegun",
        "author_url": "https://github.com/JonathanGun",
        "ai": false,
-       "rank": 10,
+       "rank": 9,
        "in_lang": 2,
-       "value": 14974976,
-       "version": "Python 3.15.2"
+       "value": 9375744,
+       "version": "Python 3.13.5"
       }
      ],
      "bytes": [
@@ -608,17 +580,19 @@
        "code": "use std::io::*;fn main(){let mut s=String::new();stdin().read_to_string(&mut s);let mut c=[0;1000];for w in s.split_whitespace(){c[w.parse::<usize>().unwrap()]+=1}let mut p=1;for _ in 0..3{let b=(0..1000).max_by_key(|&i|(c[i],!i)).unwrap();p*=b;c[b]=0}print!(\"{p}\")}"
       },
       {
-       "entry": "a/ai/static.s",
-       "name": "static",
-       "path": "2026/01/a/ai/static.s",
+       "entry": "a/ai/bare.s",
+       "name": "bare",
+       "path": "2026/01/a/ai/bare.s",
        "lang": "s",
        "author": "joegun",
        "author_url": "https://github.com/JonathanGun",
        "ai": true,
        "rank": 13,
        "in_lang": 1,
-       "value": 3173
-      },
+       "value": 3667
+      }
+     ],
+     "binary": [
       {
        "entry": "a/ai/bare.s",
        "name": "bare",
@@ -627,39 +601,11 @@
        "author": "joegun",
        "author_url": "https://github.com/JonathanGun",
        "ai": true,
-       "rank": 14,
-       "in_lang": 2,
-       "value": 3740
-      }
-     ],
-     "binary": [
-      {
-       "entry": "a/ai/static.s",
-       "name": "static",
-       "path": "2026/01/a/ai/static.s",
-       "lang": "s",
-       "author": "joegun",
-       "author_url": "https://github.com/JonathanGun",
-       "ai": true,
        "rank": 1,
        "in_lang": 1,
-       "value": 4096,
-       "flags": "-arch x86_64 -static -nostdlib -e _main",
-       "version": "Apple clang version 21.0.0 (clang-2100.4.1.1)"
-      },
-      {
-       "entry": "a/ai/rosetta_binary.c",
-       "name": "rosetta",
-       "path": "2026/01/a/ai/rosetta_binary.c",
-       "lang": "c",
-       "author": "joegun",
-       "author_url": "https://github.com/JonathanGun",
-       "ai": true,
-       "rank": 2,
-       "in_lang": 1,
-       "value": 4112,
-       "flags": "-arch x86_64 -mmacosx-version-min=12 -Os -fno-stack-protector -fno-asynchronous-unwind-tables -fno-unwind-tables -Wl,-dead_strip,-no_function_starts,-no_data_in_code_info,-no_exported_symbols,-no_adhoc_codesign",
-       "version": "Apple clang version 21.0.0 (clang-2100.4.1.1)"
+       "value": 736,
+       "flags": "-static -nostdlib -Wl,-n,--build-id=none",
+       "version": "GNU as 2.44"
       },
       {
        "entry": "a/ai/svc_binary.cpp",
@@ -669,25 +615,11 @@
        "author": "joegun",
        "author_url": "https://github.com/JonathanGun",
        "ai": true,
-       "rank": 3,
+       "rank": 2,
        "in_lang": 1,
-       "value": 16688,
-       "flags": "-std=c++23 -Os -nostdlib++ -Wl,-dead_strip,-no_fixup_chains,-no_exported_symbols,-no_function_starts,-no_data_in_code_info",
-       "version": "g++-16 (Homebrew GCC 16.2.0) 16.2.0"
-      },
-      {
-       "entry": "a/ai/bare.s",
-       "name": "bare",
-       "path": "2026/01/a/ai/bare.s",
-       "lang": "s",
-       "author": "joegun",
-       "author_url": "https://github.com/JonathanGun",
-       "ai": true,
-       "rank": 4,
-       "in_lang": 2,
-       "value": 16760,
-       "flags": "-nostdlib -lSystem -Wl,-no_fixup_chains,-dead_strip,-no_function_starts,-no_data_in_code_info",
-       "version": "Apple clang version 21.0.0 (clang-2100.4.1.1)"
+       "value": 1088,
+       "flags": "-std=c++23 -Os -static -nostdlib -fno-exceptions -fno-asynchronous-unwind-tables -fno-stack-protector -fno-tree-loop-distribute-patterns -Wl,-n,--gc-sections,--build-id=none",
+       "version": "g++ (Debian 14.2.0-19) 14.2.0"
       },
       {
        "entry": "a/ai/tiny_instructions_memory_binary.cpp",
@@ -697,11 +629,11 @@
        "author": "joegun",
        "author_url": "https://github.com/JonathanGun",
        "ai": true,
-       "rank": 5,
+       "rank": 3,
        "in_lang": 2,
-       "value": 33520,
-       "flags": "-std=c++23 -Os -nostdlib++ -fno-exceptions -fno-asynchronous-unwind-tables -Wl,-dead_strip",
-       "version": "g++-16 (Homebrew GCC 16.2.0) 16.2.0"
+       "value": 6088,
+       "flags": "-std=c++23 -Os -nostdlib++ -fno-exceptions -fno-asynchronous-unwind-tables -Wl,--gc-sections,-z,max-page-size=4096",
+       "version": "g++ (Debian 14.2.0-19) 14.2.0"
       },
       {
        "entry": "a/ai/allround.c",
@@ -711,11 +643,11 @@
        "author": "joegun",
        "author_url": "https://github.com/JonathanGun",
        "ai": true,
-       "rank": 6,
-       "in_lang": 2,
-       "value": 50096,
+       "rank": 4,
+       "in_lang": 1,
+       "value": 67608,
        "flags": "-O2",
-       "version": "Apple clang version 21.0.0 (clang-2100.4.1.1)"
+       "version": "gcc (Debian 14.2.0-19) 14.2.0"
       },
       {
        "entry": "a/ai/tiny_instructions_memory_binary.rs",
@@ -725,11 +657,132 @@
        "author": "joegun",
        "author_url": "https://github.com/JonathanGun",
        "ai": true,
+       "rank": 5,
+       "in_lang": 1,
+       "value": 330000,
+       "flags": "--edition 2024 -C opt-level=z -C panic=abort -C lto -C codegen-units=1 -C strip=symbols",
+       "version": "rustc 1.85.1 (4eb161250 2025-03-15) (built from a source tarball)"
+      },
+      {
+       "entry": "a/ai/tiny_instructions_memory_binary.go",
+       "name": "tiny",
+       "path": "2026/01/a/ai/tiny_instructions_memory_binary.go",
+       "lang": "go",
+       "author": "joegun",
+       "author_url": "https://github.com/JonathanGun",
+       "ai": true,
+       "rank": 6,
+       "in_lang": 1,
+       "value": 1067192,
+       "flags": "-trimpath \"-ldflags=-s -w\"",
+       "version": "go version go1.24.4 linux/arm64"
+      }
+     ],
+     "all": [
+      {
+       "entry": "a/ai/stack_memory.cpp",
+       "name": "stack",
+       "path": "2026/01/a/ai/stack_memory.cpp",
+       "lang": "cpp",
+       "author": "joegun",
+       "author_url": "https://github.com/JonathanGun",
+       "ai": true,
+       "rank": 1,
+       "in_lang": 1,
+       "value": 4.472,
+       "instructions": 91337,
+       "memory": 12288,
+       "bytes": 1684
+      },
+      {
+       "entry": "a/ai/bare.s",
+       "name": "bare",
+       "path": "2026/01/a/ai/bare.s",
+       "lang": "s",
+       "author": "joegun",
+       "author_url": "https://github.com/JonathanGun",
+       "ai": true,
+       "rank": 2,
+       "in_lang": 1,
+       "value": 5.036,
+       "instructions": 25672,
+       "memory": 28672,
+       "bytes": 3667
+      },
+      {
+       "entry": "a/ai/syscall_instructions.cpp",
+       "name": "syscall",
+       "path": "2026/01/a/ai/syscall_instructions.cpp",
+       "lang": "cpp",
+       "author": "joegun",
+       "author_url": "https://github.com/JonathanGun",
+       "ai": true,
+       "rank": 3,
+       "in_lang": 2,
+       "value": 6.038,
+       "instructions": 96213,
+       "memory": 24576,
+       "bytes": 1968
+      },
+      {
+       "entry": "a/ai/svc_binary.cpp",
+       "name": "svc",
+       "path": "2026/01/a/ai/svc_binary.cpp",
+       "lang": "cpp",
+       "author": "joegun",
+       "author_url": "https://github.com/JonathanGun",
+       "ai": true,
+       "rank": 4,
+       "in_lang": 3,
+       "value": 7.102,
+       "instructions": 162915,
+       "memory": 28672,
+       "bytes": 1621
+      },
+      {
+       "entry": "a/ai/allround.c",
+       "name": "allround",
+       "path": "2026/01/a/ai/allround.c",
+       "lang": "c",
+       "author": "joegun",
+       "author_url": "https://github.com/JonathanGun",
+       "ai": true,
+       "rank": 5,
+       "in_lang": 1,
+       "value": 14.307,
+       "instructions": 245632,
+       "memory": 1384448,
+       "bytes": 182
+      },
+      {
+       "entry": "a/ai/tiny_instructions_memory_binary.cpp",
+       "name": "tiny",
+       "path": "2026/01/a/ai/tiny_instructions_memory_binary.cpp",
+       "lang": "cpp",
+       "author": "joegun",
+       "author_url": "https://github.com/JonathanGun",
+       "ai": true,
+       "rank": 6,
+       "in_lang": 4,
+       "value": 22.528,
+       "instructions": 254817,
+       "memory": 950272,
+       "bytes": 998
+      },
+      {
+       "entry": "a/ai/golf_bytes.rs",
+       "name": "golf",
+       "path": "2026/01/a/ai/golf_bytes.rs",
+       "lang": "rs",
+       "author": "joegun",
+       "author_url": "https://github.com/JonathanGun",
+       "ai": true,
        "rank": 7,
        "in_lang": 1,
-       "value": 286072,
-       "flags": "--edition 2024 -C opt-level=z -C panic=abort -C lto -C codegen-units=1 -C strip=symbols",
-       "version": "rustc 1.99.0 (b940084d7 2026-09-28) (Homebrew)"
+       "value": 23.189,
+       "instructions": 533944,
+       "memory": 1855488,
+       "bytes": 266
       },
       {
        "entry": "a/ai/tiny_instructions_memory_binary.go",
@@ -741,56 +794,40 @@
        "ai": true,
        "rank": 8,
        "in_lang": 1,
-       "value": 1213640,
-       "flags": "-trimpath \"-ldflags=-s -w\"",
-       "version": "go version go1.27.1 darwin/arm64"
-      }
-     ],
-     "all": [
-      {
-       "entry": "a/ai/static.s",
-       "name": "static",
-       "path": "2026/01/a/ai/static.s",
-       "lang": "s",
-       "author": "joegun",
-       "author_url": "https://github.com/JonathanGun",
-       "ai": true,
-       "rank": 1,
-       "in_lang": 1,
-       "value": 3.618,
-       "instructions": 3432898,
-       "memory": 290816,
-       "bytes": 3173
+       "value": 31.717,
+       "instructions": 605394,
+       "memory": 1503232,
+       "bytes": 741
       },
       {
-       "entry": "a/ai/allround.c",
-       "name": "allround",
-       "path": "2026/01/a/ai/allround.c",
-       "lang": "c",
-       "author": "joegun",
-       "author_url": "https://github.com/JonathanGun",
-       "ai": true,
-       "rank": 2,
-       "in_lang": 1,
-       "value": 3.739,
-       "instructions": 13635197,
-       "memory": 1409024,
-       "bytes": 182
-      },
-      {
-       "entry": "a/ai/golf_bytes.rs",
-       "name": "golf",
-       "path": "2026/01/a/ai/golf_bytes.rs",
+       "entry": "a/ai/tiny_instructions_memory_binary.rs",
+       "name": "tiny",
+       "path": "2026/01/a/ai/tiny_instructions_memory_binary.rs",
        "lang": "rs",
        "author": "joegun",
        "author_url": "https://github.com/JonathanGun",
        "ai": true,
-       "rank": 3,
-       "in_lang": 1,
-       "value": 4.79,
-       "instructions": 16372263,
-       "memory": 1687552,
-       "bytes": 266
+       "rank": 9,
+       "in_lang": 2,
+       "value": 33.961,
+       "instructions": 442337,
+       "memory": 1785856,
+       "bytes": 1048
+      },
+      {
+       "entry": "a/ai/golf_bytes.cpp",
+       "name": "golf",
+       "path": "2026/01/a/ai/golf_bytes.cpp",
+       "lang": "cpp",
+       "author": "joegun",
+       "author_url": "https://github.com/JonathanGun",
+       "ai": true,
+       "rank": 10,
+       "in_lang": 5,
+       "value": 49.896,
+       "instructions": 4952672,
+       "memory": 3174400,
+       "bytes": 167
       },
       {
        "entry": "a/ai/golf_bytes.pl",
@@ -800,11 +837,11 @@
        "author": "joegun",
        "author_url": "https://github.com/JonathanGun",
        "ai": true,
-       "rank": 4,
+       "rank": 11,
        "in_lang": 1,
-       "value": 5.592,
-       "instructions": 43025211,
-       "memory": 3997696,
+       "value": 54.393,
+       "instructions": 9577827,
+       "memory": 5222400,
        "bytes": 68
       },
       {
@@ -815,117 +852,12 @@
        "author": "joegun",
        "author_url": "https://github.com/JonathanGun",
        "ai": true,
-       "rank": 5,
-       "in_lang": 1,
-       "value": 6.051,
-       "instructions": 24046567,
-       "memory": 3096576,
-       "bytes": 199
-      },
-      {
-       "entry": "a/ai/tiny_instructions_memory_binary.cpp",
-       "name": "tiny",
-       "path": "2026/01/a/ai/tiny_instructions_memory_binary.cpp",
-       "lang": "cpp",
-       "author": "joegun",
-       "author_url": "https://github.com/JonathanGun",
-       "ai": true,
-       "rank": 6,
-       "in_lang": 1,
-       "value": 6.522,
-       "instructions": 13363033,
-       "memory": 1425408,
-       "bytes": 974
-      },
-      {
-       "entry": "a/ai/json_instructions_memory.sql",
-       "name": "json",
-       "path": "2026/01/a/ai/json_instructions_memory.sql",
-       "lang": "sql",
-       "author": "joegun",
-       "author_url": "https://github.com/JonathanGun",
-       "ai": true,
-       "rank": 7,
-       "in_lang": 2,
-       "value": 7.005,
-       "instructions": 24341514,
-       "memory": 3096576,
-       "bytes": 305
-      },
-      {
-       "entry": "a/ai/tiny_instructions_memory_binary.rs",
-       "name": "tiny",
-       "path": "2026/01/a/ai/tiny_instructions_memory_binary.rs",
-       "lang": "rs",
-       "author": "joegun",
-       "author_url": "https://github.com/JonathanGun",
-       "ai": true,
-       "rank": 8,
-       "in_lang": 2,
-       "value": 7.31,
-       "instructions": 16184905,
-       "memory": 1540096,
-       "bytes": 1048
-      },
-      {
-       "entry": "a/ai/svc_binary.cpp",
-       "name": "svc",
-       "path": "2026/01/a/ai/svc_binary.cpp",
-       "lang": "cpp",
-       "author": "joegun",
-       "author_url": "https://github.com/JonathanGun",
-       "ai": true,
-       "rank": 9,
-       "in_lang": 2,
-       "value": 7.456,
-       "instructions": 12568748,
-       "memory": 1392640,
-       "bytes": 1584
-      },
-      {
-       "entry": "a/ai/stack_memory.cpp",
-       "name": "stack",
-       "path": "2026/01/a/ai/stack_memory.cpp",
-       "lang": "cpp",
-       "author": "joegun",
-       "author_url": "https://github.com/JonathanGun",
-       "ai": true,
-       "rank": 10,
-       "in_lang": 3,
-       "value": 7.652,
-       "instructions": 12549731,
-       "memory": 1359872,
-       "bytes": 1756
-      },
-      {
-       "entry": "a/ai/syscall_instructions.cpp",
-       "name": "syscall",
-       "path": "2026/01/a/ai/syscall_instructions.cpp",
-       "lang": "cpp",
-       "author": "joegun",
-       "author_url": "https://github.com/JonathanGun",
-       "ai": true,
-       "rank": 11,
-       "in_lang": 4,
-       "value": 8.269,
-       "instructions": 12571361,
-       "memory": 1376256,
-       "bytes": 2186
-      },
-      {
-       "entry": "a/ai/tiny_instructions_memory_binary.go",
-       "name": "tiny",
-       "path": "2026/01/a/ai/tiny_instructions_memory_binary.go",
-       "lang": "go",
-       "author": "joegun",
-       "author_url": "https://github.com/JonathanGun",
-       "ai": true,
        "rank": 12,
        "in_lang": 1,
-       "value": 9.397,
-       "instructions": 19046286,
-       "memory": 3932160,
-       "bytes": 741
+       "value": 67.432,
+       "instructions": 8239102,
+       "memory": 3952640,
+       "bytes": 199
       },
       {
        "entry": "a/ai/golf_bytes.go",
@@ -937,70 +869,25 @@
        "ai": true,
        "rank": 13,
        "in_lang": 2,
-       "value": 9.822,
-       "instructions": 70115734,
-       "memory": 4325376,
+       "value": 70.448,
+       "instructions": 13833727,
+       "memory": 2555904,
        "bytes": 209
       },
       {
-       "entry": "a/ai/bare.s",
-       "name": "bare",
-       "path": "2026/01/a/ai/bare.s",
-       "lang": "s",
+       "entry": "a/ai/json_instructions_memory.sql",
+       "name": "json",
+       "path": "2026/01/a/ai/json_instructions_memory.sql",
+       "lang": "sql",
        "author": "joegun",
        "author_url": "https://github.com/JonathanGun",
        "ai": true,
        "rank": 14,
        "in_lang": 2,
-       "value": 9.825,
-       "instructions": 12323629,
-       "memory": 1376256,
-       "bytes": 3740
-      },
-      {
-       "entry": "a/ai/golf_bytes.cpp",
-       "name": "golf",
-       "path": "2026/01/a/ai/golf_bytes.cpp",
-       "lang": "cpp",
-       "author": "joegun",
-       "author_url": "https://github.com/JonathanGun",
-       "ai": true,
-       "rank": 15,
-       "in_lang": 5,
-       "value": 14.723,
-       "instructions": 143405659,
-       "memory": 8912896,
-       "bytes": 167
-      },
-      {
-       "entry": "a/ai/rosetta_binary.c",
-       "name": "rosetta",
-       "path": "2026/01/a/ai/rosetta_binary.c",
-       "lang": "c",
-       "author": "joegun",
-       "author_url": "https://github.com/JonathanGun",
-       "ai": true,
-       "rank": 16,
-       "in_lang": 2,
-       "value": 15.531,
-       "instructions": 50056826,
-       "memory": 3174400,
-       "bytes": 1577
-      },
-      {
-       "entry": "a/ai/golf_bytes.py",
-       "name": "golf",
-       "path": "2026/01/a/ai/golf_bytes.py",
-       "lang": "py",
-       "author": "joegun",
-       "author_url": "https://github.com/JonathanGun",
-       "ai": true,
-       "rank": 17,
-       "in_lang": 1,
-       "value": 15.996,
-       "instructions": 287317820,
-       "memory": 14221312,
-       "bytes": 67
+       "value": 78.271,
+       "instructions": 8372238,
+       "memory": 3969024,
+       "bytes": 305
       },
       {
        "entry": "a/ai/fast_instructions_memory.py",
@@ -1010,12 +897,27 @@
        "author": "joegun",
        "author_url": "https://github.com/JonathanGun",
        "ai": true,
-       "rank": 18,
-       "in_lang": 2,
-       "value": 18.721,
-       "instructions": 148429563,
-       "memory": 14352384,
+       "rank": 15,
+       "in_lang": 1,
+       "value": 149.807,
+       "instructions": 39297062,
+       "memory": 8777728,
        "bytes": 206
+      },
+      {
+       "entry": "a/ai/golf_bytes.py",
+       "name": "golf",
+       "path": "2026/01/a/ai/golf_bytes.py",
+       "lang": "py",
+       "author": "joegun",
+       "author_url": "https://github.com/JonathanGun",
+       "ai": true,
+       "rank": 16,
+       "in_lang": 2,
+       "value": 166.537,
+       "instructions": 164459430,
+       "memory": 8859648,
+       "bytes": 67
       },
       {
        "entry": "a/me/baseline.py",
@@ -1025,11 +927,11 @@
        "author": "joegun",
        "author_url": "https://github.com/JonathanGun",
        "ai": false,
-       "rank": 19,
+       "rank": 17,
        "in_lang": 3,
-       "value": 20.454,
-       "instructions": 167641912,
-       "memory": 14974976,
+       "value": 167.101,
+       "instructions": 46133464,
+       "memory": 9375744,
        "bytes": 228
       }
      ],
@@ -1111,21 +1013,6 @@
     "b": {
      "instructions": [
       {
-       "entry": "b/ai/static.s",
-       "name": "static",
-       "path": "2026/01/b/ai/static.s",
-       "lang": "s",
-       "author": "joegun",
-       "author_url": "https://github.com/JonathanGun",
-       "ai": true,
-       "rank": 1,
-       "in_lang": 1,
-       "value": 3436534,
-       "wall": 0.0,
-       "flags": "-arch x86_64 -static -nostdlib -e _main",
-       "version": "Apple clang version 21.0.0 (clang-2100.4.1.1)"
-      },
-      {
        "entry": "b/ai/bare.s",
        "name": "bare",
        "path": "2026/01/b/ai/bare.s",
@@ -1133,12 +1020,12 @@
        "author": "joegun",
        "author_url": "https://github.com/JonathanGun",
        "ai": true,
-       "rank": 2,
-       "in_lang": 2,
-       "value": 12334285,
-       "wall": 0.01,
-       "flags": "-nostdlib -lSystem -Wl,-no_fixup_chains,-dead_strip,-no_function_starts,-no_data_in_code_info",
-       "version": "Apple clang version 21.0.0 (clang-2100.4.1.1)"
+       "rank": 1,
+       "in_lang": 1,
+       "value": 25195,
+       "wall": 0.000936668,
+       "flags": "-static -nostdlib -Wl,-n,--build-id=none",
+       "version": "GNU as 2.44"
       },
       {
        "entry": "b/ai/syscall_instructions.cpp",
@@ -1148,12 +1035,12 @@
        "author": "joegun",
        "author_url": "https://github.com/JonathanGun",
        "ai": true,
-       "rank": 3,
+       "rank": 2,
        "in_lang": 1,
-       "value": 12345206,
-       "wall": 0.01,
-       "flags": "-std=c++23 -O2 -fno-tree-loop-distribute-patterns -nostdlib -lSystem -fno-exceptions -fno-asynchronous-unwind-tables -fno-stack-protector -Wl,-no_fixup_chains -Wl,-dead_strip",
-       "version": "g++-16 (Homebrew GCC 16.2.0) 16.2.0"
+       "value": 95750,
+       "wall": 0.000909331,
+       "flags": "-std=c++23 -O2 -static -nostdlib -fno-exceptions -fno-asynchronous-unwind-tables -fno-stack-protector -fno-tree-loop-distribute-patterns",
+       "version": "g++ (Debian 14.2.0-19) 14.2.0"
       },
       {
        "entry": "b/ai/allround.c",
@@ -1163,12 +1050,12 @@
        "author": "joegun",
        "author_url": "https://github.com/JonathanGun",
        "ai": true,
-       "rank": 4,
+       "rank": 3,
        "in_lang": 1,
-       "value": 13282816,
-       "wall": 0.01,
+       "value": 241094,
+       "wall": 0.001388853,
        "flags": "-O2",
-       "version": "Apple clang version 21.0.0 (clang-2100.4.1.1)"
+       "version": "gcc (Debian 14.2.0-19) 14.2.0"
       },
       {
        "entry": "b/ai/tiny_instructions_memory_binary.cpp",
@@ -1178,12 +1065,12 @@
        "author": "joegun",
        "author_url": "https://github.com/JonathanGun",
        "ai": true,
-       "rank": 5,
+       "rank": 4,
        "in_lang": 2,
-       "value": 13317447,
-       "wall": 0.01,
-       "flags": "-std=c++23 -Os -nostdlib++ -fno-exceptions -fno-asynchronous-unwind-tables -Wl,-dead_strip",
-       "version": "g++-16 (Homebrew GCC 16.2.0) 16.2.0"
+       "value": 261754,
+       "wall": 0.000954086,
+       "flags": "-std=c++23 -Os -nostdlib++ -fno-exceptions -fno-asynchronous-unwind-tables -Wl,--gc-sections,-z,max-page-size=4096",
+       "version": "g++ (Debian 14.2.0-19) 14.2.0"
       },
       {
        "entry": "b/ai/tiny_instructions_memory_binary.rs",
@@ -1193,12 +1080,12 @@
        "author": "joegun",
        "author_url": "https://github.com/JonathanGun",
        "ai": true,
-       "rank": 6,
+       "rank": 5,
        "in_lang": 1,
-       "value": 16106427,
-       "wall": 0.01,
+       "value": 443881,
+       "wall": 0.001213996,
        "flags": "--edition 2024 -C opt-level=z -C panic=abort -C lto -C codegen-units=1 -C strip=symbols",
-       "version": "rustc 1.99.0 (b940084d7 2026-09-28) (Homebrew)"
+       "version": "rustc 1.85.1 (4eb161250 2025-03-15) (built from a source tarball)"
       },
       {
        "entry": "b/ai/tiny_instructions_memory_binary.go",
@@ -1208,12 +1095,12 @@
        "author": "joegun",
        "author_url": "https://github.com/JonathanGun",
        "ai": true,
-       "rank": 7,
+       "rank": 6,
        "in_lang": 1,
-       "value": 18998657,
-       "wall": 0.01,
+       "value": 591942,
+       "wall": 0.00191284,
        "flags": "-trimpath \"-ldflags=-s -w\"",
-       "version": "go version go1.27.1 darwin/arm64"
+       "version": "go version go1.24.4 linux/arm64"
       },
       {
        "entry": "b/ai/json_instructions_memory.sql",
@@ -1223,11 +1110,11 @@
        "author": "joegun",
        "author_url": "https://github.com/JonathanGun",
        "ai": true,
-       "rank": 8,
+       "rank": 7,
        "in_lang": 1,
-       "value": 24058885,
-       "wall": 0.01,
-       "version": "sqlite3 3.51.0"
+       "value": 8373966,
+       "wall": 0.002767788,
+       "version": "sqlite3 3.46.1"
       },
       {
        "entry": "b/ai/fast_instructions_memory.py",
@@ -1237,11 +1124,11 @@
        "author": "joegun",
        "author_url": "https://github.com/JonathanGun",
        "ai": true,
-       "rank": 9,
+       "rank": 8,
        "in_lang": 1,
-       "value": 152642761,
-       "wall": 0.03,
-       "version": "Python 3.15.2"
+       "value": 39281179,
+       "wall": 0.009502902,
+       "version": "Python 3.13.5"
       },
       {
        "entry": "b/me/baseline.py",
@@ -1251,26 +1138,26 @@
        "author": "joegun",
        "author_url": "https://github.com/JonathanGun",
        "ai": false,
-       "rank": 10,
+       "rank": 9,
        "in_lang": 2,
-       "value": 165782102,
-       "wall": 0.03,
-       "version": "Python 3.15.2"
+       "value": 46131364,
+       "wall": 0.011384404,
+       "version": "Python 3.13.5"
       }
      ],
      "memory": [
       {
-       "entry": "b/ai/static.s",
-       "name": "static",
-       "path": "2026/01/b/ai/static.s",
-       "lang": "s",
+       "entry": "b/ai/stack_memory.cpp",
+       "name": "stack",
+       "path": "2026/01/b/ai/stack_memory.cpp",
+       "lang": "cpp",
        "author": "joegun",
        "author_url": "https://github.com/JonathanGun",
        "ai": true,
        "rank": 1,
        "in_lang": 1,
-       "value": 290816,
-       "version": "Apple clang version 21.0.0 (clang-2100.4.1.1)"
+       "value": 12288,
+       "version": "g++ (Debian 14.2.0-19) 14.2.0"
       },
       {
        "entry": "b/ai/bare.s",
@@ -1281,22 +1168,22 @@
        "author_url": "https://github.com/JonathanGun",
        "ai": true,
        "rank": 2,
-       "in_lang": 2,
-       "value": 1359872,
-       "version": "Apple clang version 21.0.0 (clang-2100.4.1.1)"
+       "in_lang": 1,
+       "value": 28672,
+       "version": "GNU as 2.44"
       },
       {
-       "entry": "b/ai/stack_memory.cpp",
-       "name": "stack",
-       "path": "2026/01/b/ai/stack_memory.cpp",
+       "entry": "b/ai/tiny_instructions_memory_binary.cpp",
+       "name": "tiny",
+       "path": "2026/01/b/ai/tiny_instructions_memory_binary.cpp",
        "lang": "cpp",
        "author": "joegun",
        "author_url": "https://github.com/JonathanGun",
        "ai": true,
-       "rank": 2,
-       "in_lang": 1,
-       "value": 1359872,
-       "version": "g++-16 (Homebrew GCC 16.2.0) 16.2.0"
+       "rank": 3,
+       "in_lang": 2,
+       "value": 929792,
+       "version": "g++ (Debian 14.2.0-19) 14.2.0"
       },
       {
        "entry": "b/ai/allround.c",
@@ -1308,21 +1195,21 @@
        "ai": true,
        "rank": 4,
        "in_lang": 1,
-       "value": 1409024,
-       "version": "Apple clang version 21.0.0 (clang-2100.4.1.1)"
+       "value": 1400832,
+       "version": "gcc (Debian 14.2.0-19) 14.2.0"
       },
       {
-       "entry": "b/ai/tiny_instructions_memory_binary.cpp",
+       "entry": "b/ai/tiny_instructions_memory_binary.go",
        "name": "tiny",
-       "path": "2026/01/b/ai/tiny_instructions_memory_binary.cpp",
-       "lang": "cpp",
+       "path": "2026/01/b/ai/tiny_instructions_memory_binary.go",
+       "lang": "go",
        "author": "joegun",
        "author_url": "https://github.com/JonathanGun",
        "ai": true,
-       "rank": 4,
-       "in_lang": 2,
-       "value": 1409024,
-       "version": "g++-16 (Homebrew GCC 16.2.0) 16.2.0"
+       "rank": 5,
+       "in_lang": 1,
+       "value": 1478656,
+       "version": "go version go1.24.4 linux/arm64"
       },
       {
        "entry": "b/ai/tiny_instructions_memory_binary.rs",
@@ -1334,8 +1221,8 @@
        "ai": true,
        "rank": 6,
        "in_lang": 1,
-       "value": 1523712,
-       "version": "rustc 1.99.0 (b940084d7 2026-09-28) (Homebrew)"
+       "value": 1802240,
+       "version": "rustc 1.85.1 (4eb161250 2025-03-15) (built from a source tarball)"
       },
       {
        "entry": "b/ai/json_instructions_memory.sql",
@@ -1347,21 +1234,8 @@
        "ai": true,
        "rank": 7,
        "in_lang": 1,
-       "value": 3096576,
-       "version": "sqlite3 3.51.0"
-      },
-      {
-       "entry": "b/ai/tiny_instructions_memory_binary.go",
-       "name": "tiny",
-       "path": "2026/01/b/ai/tiny_instructions_memory_binary.go",
-       "lang": "go",
-       "author": "joegun",
-       "author_url": "https://github.com/JonathanGun",
-       "ai": true,
-       "rank": 8,
-       "in_lang": 1,
-       "value": 3981312,
-       "version": "go version go1.27.1 darwin/arm64"
+       "value": 3960832,
+       "version": "sqlite3 3.46.1"
       },
       {
        "entry": "b/ai/fast_instructions_memory.py",
@@ -1371,10 +1245,10 @@
        "author": "joegun",
        "author_url": "https://github.com/JonathanGun",
        "ai": true,
-       "rank": 9,
+       "rank": 8,
        "in_lang": 1,
-       "value": 14368768,
-       "version": "Python 3.15.2"
+       "value": 8773632,
+       "version": "Python 3.13.5"
       },
       {
        "entry": "b/me/baseline.py",
@@ -1384,10 +1258,10 @@
        "author": "joegun",
        "author_url": "https://github.com/JonathanGun",
        "ai": false,
-       "rank": 10,
+       "rank": 9,
        "in_lang": 2,
-       "value": 14925824,
-       "version": "Python 3.15.2"
+       "value": 9367552,
+       "version": "Python 3.13.5"
       }
      ],
      "bytes": [
@@ -1548,17 +1422,19 @@
        "code": "use std::io::*;fn main(){let mut s=String::new();stdin().read_to_string(&mut s);let mut c=[0;1000];for w in s.split_whitespace(){c[w.parse::<usize>().unwrap()]+=1}let mut p=1;for _ in 0..3{let b=(1..1000).filter(|&i|c[i]>0).min_by_key(|&i|c[i]).unwrap();p*=b;c[b]=0}print!(\"{p}\")}"
       },
       {
-       "entry": "b/ai/static.s",
-       "name": "static",
-       "path": "2026/01/b/ai/static.s",
+       "entry": "b/ai/bare.s",
+       "name": "bare",
+       "path": "2026/01/b/ai/bare.s",
        "lang": "s",
        "author": "joegun",
        "author_url": "https://github.com/JonathanGun",
        "ai": true,
        "rank": 13,
        "in_lang": 1,
-       "value": 3352
-      },
+       "value": 3770
+      }
+     ],
+     "binary": [
       {
        "entry": "b/ai/bare.s",
        "name": "bare",
@@ -1567,39 +1443,11 @@
        "author": "joegun",
        "author_url": "https://github.com/JonathanGun",
        "ai": true,
-       "rank": 14,
-       "in_lang": 2,
-       "value": 3843
-      }
-     ],
-     "binary": [
-      {
-       "entry": "b/ai/static.s",
-       "name": "static",
-       "path": "2026/01/b/ai/static.s",
-       "lang": "s",
-       "author": "joegun",
-       "author_url": "https://github.com/JonathanGun",
-       "ai": true,
        "rank": 1,
        "in_lang": 1,
-       "value": 4096,
-       "flags": "-arch x86_64 -static -nostdlib -e _main",
-       "version": "Apple clang version 21.0.0 (clang-2100.4.1.1)"
-      },
-      {
-       "entry": "b/ai/rosetta_binary.c",
-       "name": "rosetta",
-       "path": "2026/01/b/ai/rosetta_binary.c",
-       "lang": "c",
-       "author": "joegun",
-       "author_url": "https://github.com/JonathanGun",
-       "ai": true,
-       "rank": 2,
-       "in_lang": 1,
-       "value": 4112,
-       "flags": "-arch x86_64 -mmacosx-version-min=12 -Os -fno-stack-protector -fno-asynchronous-unwind-tables -fno-unwind-tables -Wl,-dead_strip,-no_function_starts,-no_data_in_code_info,-no_exported_symbols,-no_adhoc_codesign",
-       "version": "Apple clang version 21.0.0 (clang-2100.4.1.1)"
+       "value": 744,
+       "flags": "-static -nostdlib -Wl,-n,--build-id=none",
+       "version": "GNU as 2.44"
       },
       {
        "entry": "b/ai/svc_binary.cpp",
@@ -1609,25 +1457,11 @@
        "author": "joegun",
        "author_url": "https://github.com/JonathanGun",
        "ai": true,
-       "rank": 3,
+       "rank": 2,
        "in_lang": 1,
-       "value": 16688,
-       "flags": "-std=c++23 -Os -nostdlib++ -Wl,-dead_strip,-no_fixup_chains,-no_exported_symbols,-no_function_starts,-no_data_in_code_info",
-       "version": "g++-16 (Homebrew GCC 16.2.0) 16.2.0"
-      },
-      {
-       "entry": "b/ai/bare.s",
-       "name": "bare",
-       "path": "2026/01/b/ai/bare.s",
-       "lang": "s",
-       "author": "joegun",
-       "author_url": "https://github.com/JonathanGun",
-       "ai": true,
-       "rank": 4,
-       "in_lang": 2,
-       "value": 16760,
-       "flags": "-nostdlib -lSystem -Wl,-no_fixup_chains,-dead_strip,-no_function_starts,-no_data_in_code_info",
-       "version": "Apple clang version 21.0.0 (clang-2100.4.1.1)"
+       "value": 1072,
+       "flags": "-std=c++23 -Os -static -nostdlib -fno-exceptions -fno-asynchronous-unwind-tables -fno-stack-protector -fno-tree-loop-distribute-patterns -Wl,-n,--gc-sections,--build-id=none",
+       "version": "g++ (Debian 14.2.0-19) 14.2.0"
       },
       {
        "entry": "b/ai/tiny_instructions_memory_binary.cpp",
@@ -1637,11 +1471,11 @@
        "author": "joegun",
        "author_url": "https://github.com/JonathanGun",
        "ai": true,
-       "rank": 5,
+       "rank": 3,
        "in_lang": 2,
-       "value": 33520,
-       "flags": "-std=c++23 -Os -nostdlib++ -fno-exceptions -fno-asynchronous-unwind-tables -Wl,-dead_strip",
-       "version": "g++-16 (Homebrew GCC 16.2.0) 16.2.0"
+       "value": 6088,
+       "flags": "-std=c++23 -Os -nostdlib++ -fno-exceptions -fno-asynchronous-unwind-tables -Wl,--gc-sections,-z,max-page-size=4096",
+       "version": "g++ (Debian 14.2.0-19) 14.2.0"
       },
       {
        "entry": "b/ai/allround.c",
@@ -1651,11 +1485,11 @@
        "author": "joegun",
        "author_url": "https://github.com/JonathanGun",
        "ai": true,
-       "rank": 6,
-       "in_lang": 2,
-       "value": 50096,
+       "rank": 4,
+       "in_lang": 1,
+       "value": 67608,
        "flags": "-O2",
-       "version": "Apple clang version 21.0.0 (clang-2100.4.1.1)"
+       "version": "gcc (Debian 14.2.0-19) 14.2.0"
       },
       {
        "entry": "b/ai/tiny_instructions_memory_binary.rs",
@@ -1665,11 +1499,132 @@
        "author": "joegun",
        "author_url": "https://github.com/JonathanGun",
        "ai": true,
+       "rank": 5,
+       "in_lang": 1,
+       "value": 330000,
+       "flags": "--edition 2024 -C opt-level=z -C panic=abort -C lto -C codegen-units=1 -C strip=symbols",
+       "version": "rustc 1.85.1 (4eb161250 2025-03-15) (built from a source tarball)"
+      },
+      {
+       "entry": "b/ai/tiny_instructions_memory_binary.go",
+       "name": "tiny",
+       "path": "2026/01/b/ai/tiny_instructions_memory_binary.go",
+       "lang": "go",
+       "author": "joegun",
+       "author_url": "https://github.com/JonathanGun",
+       "ai": true,
+       "rank": 6,
+       "in_lang": 1,
+       "value": 1067192,
+       "flags": "-trimpath \"-ldflags=-s -w\"",
+       "version": "go version go1.24.4 linux/arm64"
+      }
+     ],
+     "all": [
+      {
+       "entry": "b/ai/stack_memory.cpp",
+       "name": "stack",
+       "path": "2026/01/b/ai/stack_memory.cpp",
+       "lang": "cpp",
+       "author": "joegun",
+       "author_url": "https://github.com/JonathanGun",
+       "ai": true,
+       "rank": 1,
+       "in_lang": 1,
+       "value": 4.57,
+       "instructions": 87449,
+       "memory": 12288,
+       "bytes": 1760
+      },
+      {
+       "entry": "b/ai/bare.s",
+       "name": "bare",
+       "path": "2026/01/b/ai/bare.s",
+       "lang": "s",
+       "author": "joegun",
+       "author_url": "https://github.com/JonathanGun",
+       "ai": true,
+       "rank": 2,
+       "in_lang": 1,
+       "value": 5.161,
+       "instructions": 25195,
+       "memory": 28672,
+       "bytes": 3770
+      },
+      {
+       "entry": "b/ai/syscall_instructions.cpp",
+       "name": "syscall",
+       "path": "2026/01/b/ai/syscall_instructions.cpp",
+       "lang": "cpp",
+       "author": "joegun",
+       "author_url": "https://github.com/JonathanGun",
+       "ai": true,
+       "rank": 3,
+       "in_lang": 2,
+       "value": 6.19,
+       "instructions": 95750,
+       "memory": 24576,
+       "bytes": 1997
+      },
+      {
+       "entry": "b/ai/svc_binary.cpp",
+       "name": "svc",
+       "path": "2026/01/b/ai/svc_binary.cpp",
+       "lang": "cpp",
+       "author": "joegun",
+       "author_url": "https://github.com/JonathanGun",
+       "ai": true,
+       "rank": 4,
+       "in_lang": 3,
+       "value": 7.39,
+       "instructions": 169852,
+       "memory": 28672,
+       "bytes": 1642
+      },
+      {
+       "entry": "b/ai/allround.c",
+       "name": "allround",
+       "path": "2026/01/b/ai/allround.c",
+       "lang": "c",
+       "author": "joegun",
+       "author_url": "https://github.com/JonathanGun",
+       "ai": true,
+       "rank": 5,
+       "in_lang": 1,
+       "value": 14.949,
+       "instructions": 241094,
+       "memory": 1400832,
+       "bytes": 196
+      },
+      {
+       "entry": "b/ai/tiny_instructions_memory_binary.cpp",
+       "name": "tiny",
+       "path": "2026/01/b/ai/tiny_instructions_memory_binary.cpp",
+       "lang": "cpp",
+       "author": "joegun",
+       "author_url": "https://github.com/JonathanGun",
+       "ai": true,
+       "rank": 6,
+       "in_lang": 4,
+       "value": 23.218,
+       "instructions": 261754,
+       "memory": 929792,
+       "bytes": 1019
+      },
+      {
+       "entry": "b/ai/golf_bytes.rs",
+       "name": "golf",
+       "path": "2026/01/b/ai/golf_bytes.rs",
+       "lang": "rs",
+       "author": "joegun",
+       "author_url": "https://github.com/JonathanGun",
+       "ai": true,
        "rank": 7,
        "in_lang": 1,
-       "value": 286072,
-       "flags": "--edition 2024 -C opt-level=z -C panic=abort -C lto -C codegen-units=1 -C strip=symbols",
-       "version": "rustc 1.99.0 (b940084d7 2026-09-28) (Homebrew)"
+       "value": 23.858,
+       "instructions": 517940,
+       "memory": 1855488,
+       "bytes": 280
       },
       {
        "entry": "b/ai/tiny_instructions_memory_binary.go",
@@ -1681,56 +1636,40 @@
        "ai": true,
        "rank": 8,
        "in_lang": 1,
-       "value": 1213640,
-       "flags": "-trimpath \"-ldflags=-s -w\"",
-       "version": "go version go1.27.1 darwin/arm64"
-      }
-     ],
-     "all": [
-      {
-       "entry": "b/ai/static.s",
-       "name": "static",
-       "path": "2026/01/b/ai/static.s",
-       "lang": "s",
-       "author": "joegun",
-       "author_url": "https://github.com/JonathanGun",
-       "ai": true,
-       "rank": 1,
-       "in_lang": 1,
-       "value": 3.741,
-       "instructions": 3436534,
-       "memory": 290816,
-       "bytes": 3352
+       "value": 32.288,
+       "instructions": 591942,
+       "memory": 1478656,
+       "bytes": 762
       },
       {
-       "entry": "b/ai/allround.c",
-       "name": "allround",
-       "path": "2026/01/b/ai/allround.c",
-       "lang": "c",
-       "author": "joegun",
-       "author_url": "https://github.com/JonathanGun",
-       "ai": true,
-       "rank": 2,
-       "in_lang": 1,
-       "value": 3.856,
-       "instructions": 13282816,
-       "memory": 1409024,
-       "bytes": 196
-      },
-      {
-       "entry": "b/ai/golf_bytes.rs",
-       "name": "golf",
-       "path": "2026/01/b/ai/golf_bytes.rs",
+       "entry": "b/ai/tiny_instructions_memory_binary.rs",
+       "name": "tiny",
+       "path": "2026/01/b/ai/tiny_instructions_memory_binary.rs",
        "lang": "rs",
        "author": "joegun",
        "author_url": "https://github.com/JonathanGun",
        "ai": true,
-       "rank": 3,
-       "in_lang": 1,
-       "value": 5.039,
-       "instructions": 17492716,
-       "memory": 1671168,
-       "bytes": 280
+       "rank": 9,
+       "in_lang": 2,
+       "value": 35.077,
+       "instructions": 443881,
+       "memory": 1802240,
+       "bytes": 1069
+      },
+      {
+       "entry": "b/ai/golf_bytes.cpp",
+       "name": "golf",
+       "path": "2026/01/b/ai/golf_bytes.cpp",
+       "lang": "cpp",
+       "author": "joegun",
+       "author_url": "https://github.com/JonathanGun",
+       "ai": true,
+       "rank": 10,
+       "in_lang": 5,
+       "value": 52.532,
+       "instructions": 4952663,
+       "memory": 3186688,
+       "bytes": 182
       },
       {
        "entry": "b/ai/golf_bytes.pl",
@@ -1740,11 +1679,11 @@
        "author": "joegun",
        "author_url": "https://github.com/JonathanGun",
        "ai": true,
-       "rank": 4,
+       "rank": 11,
        "in_lang": 1,
-       "value": 5.684,
-       "instructions": 42848095,
-       "memory": 4030464,
+       "value": 55.514,
+       "instructions": 9560714,
+       "memory": 5214208,
        "bytes": 68
       },
       {
@@ -1755,132 +1694,12 @@
        "author": "joegun",
        "author_url": "https://github.com/JonathanGun",
        "ai": true,
-       "rank": 5,
-       "in_lang": 1,
-       "value": 6.154,
-       "instructions": 24687154,
-       "memory": 3096576,
-       "bytes": 195
-      },
-      {
-       "entry": "b/ai/tiny_instructions_memory_binary.cpp",
-       "name": "tiny",
-       "path": "2026/01/b/ai/tiny_instructions_memory_binary.cpp",
-       "lang": "cpp",
-       "author": "joegun",
-       "author_url": "https://github.com/JonathanGun",
-       "ai": true,
-       "rank": 6,
-       "in_lang": 1,
-       "value": 6.634,
-       "instructions": 13317447,
-       "memory": 1409024,
-       "bytes": 995
-      },
-      {
-       "entry": "b/ai/json_instructions_memory.sql",
-       "name": "json",
-       "path": "2026/01/b/ai/json_instructions_memory.sql",
-       "lang": "sql",
-       "author": "joegun",
-       "author_url": "https://github.com/JonathanGun",
-       "ai": true,
-       "rank": 7,
-       "in_lang": 2,
-       "value": 7.075,
-       "instructions": 24058885,
-       "memory": 3096576,
-       "bytes": 304
-      },
-      {
-       "entry": "b/ai/tiny_instructions_memory_binary.rs",
-       "name": "tiny",
-       "path": "2026/01/b/ai/tiny_instructions_memory_binary.rs",
-       "lang": "rs",
-       "author": "joegun",
-       "author_url": "https://github.com/JonathanGun",
-       "ai": true,
-       "rank": 8,
-       "in_lang": 2,
-       "value": 7.43,
-       "instructions": 16106427,
-       "memory": 1523712,
-       "bytes": 1069
-      },
-      {
-       "entry": "b/ai/svc_binary.cpp",
-       "name": "svc",
-       "path": "2026/01/b/ai/svc_binary.cpp",
-       "lang": "cpp",
-       "author": "joegun",
-       "author_url": "https://github.com/JonathanGun",
-       "ai": true,
-       "rank": 9,
-       "in_lang": 2,
-       "value": 7.653,
-       "instructions": 12826155,
-       "memory": 1392640,
-       "bytes": 1605
-      },
-      {
-       "entry": "b/ai/stack_memory.cpp",
-       "name": "stack",
-       "path": "2026/01/b/ai/stack_memory.cpp",
-       "lang": "cpp",
-       "author": "joegun",
-       "author_url": "https://github.com/JonathanGun",
-       "ai": true,
-       "rank": 10,
-       "in_lang": 3,
-       "value": 7.937,
-       "instructions": 12836777,
-       "memory": 1359872,
-       "bytes": 1832
-      },
-      {
-       "entry": "b/ai/syscall_instructions.cpp",
-       "name": "syscall",
-       "path": "2026/01/b/ai/syscall_instructions.cpp",
-       "lang": "cpp",
-       "author": "joegun",
-       "author_url": "https://github.com/JonathanGun",
-       "ai": true,
-       "rank": 11,
-       "in_lang": 4,
-       "value": 8.379,
-       "instructions": 12345206,
-       "memory": 1376256,
-       "bytes": 2215
-      },
-      {
-       "entry": "b/ai/tiny_instructions_memory_binary.go",
-       "name": "tiny",
-       "path": "2026/01/b/ai/tiny_instructions_memory_binary.go",
-       "lang": "go",
-       "author": "joegun",
-       "author_url": "https://github.com/JonathanGun",
-       "ai": true,
        "rank": 12,
        "in_lang": 1,
-       "value": 9.659,
-       "instructions": 18998657,
-       "memory": 3981312,
-       "bytes": 762
-      },
-      {
-       "entry": "b/ai/bare.s",
-       "name": "bare",
-       "path": "2026/01/b/ai/bare.s",
-       "lang": "s",
-       "author": "joegun",
-       "author_url": "https://github.com/JonathanGun",
-       "ai": true,
-       "rank": 13,
-       "in_lang": 2,
-       "value": 10.026,
-       "instructions": 12334285,
-       "memory": 1359872,
-       "bytes": 3843
+       "value": 68.415,
+       "instructions": 8240570,
+       "memory": 3948544,
+       "bytes": 195
       },
       {
        "entry": "b/ai/golf_bytes.go",
@@ -1890,42 +1709,27 @@
        "author": "joegun",
        "author_url": "https://github.com/JonathanGun",
        "ai": true,
-       "rank": 14,
+       "rank": 13,
        "in_lang": 2,
-       "value": 10.255,
-       "instructions": 70490698,
-       "memory": 4489216,
+       "value": 71.95,
+       "instructions": 13395794,
+       "memory": 2527232,
        "bytes": 218
       },
       {
-       "entry": "b/ai/golf_bytes.cpp",
-       "name": "golf",
-       "path": "2026/01/b/ai/golf_bytes.cpp",
-       "lang": "cpp",
+       "entry": "b/ai/json_instructions_memory.sql",
+       "name": "json",
+       "path": "2026/01/b/ai/json_instructions_memory.sql",
+       "lang": "sql",
        "author": "joegun",
        "author_url": "https://github.com/JonathanGun",
        "ai": true,
-       "rank": 15,
-       "in_lang": 5,
-       "value": 15.249,
-       "instructions": 139823686,
-       "memory": 8912896,
-       "bytes": 182
-      },
-      {
-       "entry": "b/ai/rosetta_binary.c",
-       "name": "rosetta",
-       "path": "2026/01/b/ai/rosetta_binary.c",
-       "lang": "c",
-       "author": "joegun",
-       "author_url": "https://github.com/JonathanGun",
-       "ai": true,
-       "rank": 16,
+       "rank": 14,
        "in_lang": 2,
-       "value": 15.857,
-       "instructions": 50927862,
-       "memory": 3133440,
-       "bytes": 1598
+       "value": 79.837,
+       "instructions": 8373966,
+       "memory": 3960832,
+       "bytes": 304
       },
       {
        "entry": "b/ai/fast_instructions_memory.py",
@@ -1935,11 +1739,11 @@
        "author": "joegun",
        "author_url": "https://github.com/JonathanGun",
        "ai": true,
-       "rank": 17,
+       "rank": 15,
        "in_lang": 1,
-       "value": 18.742,
-       "instructions": 152642761,
-       "memory": 14368768,
+       "value": 149.473,
+       "instructions": 39281179,
+       "memory": 8773632,
        "bytes": 192
       },
       {
@@ -1950,11 +1754,11 @@
        "author": "joegun",
        "author_url": "https://github.com/JonathanGun",
        "ai": false,
-       "rank": 18,
+       "rank": 16,
        "in_lang": 2,
-       "value": 20.692,
-       "instructions": 165782102,
-       "memory": 14925824,
+       "value": 170.934,
+       "instructions": 46131364,
+       "memory": 9367552,
        "bytes": 229
       },
       {
@@ -1965,11 +1769,11 @@
        "author": "joegun",
        "author_url": "https://github.com/JonathanGun",
        "ai": true,
-       "rank": 19,
+       "rank": 17,
        "in_lang": 3,
-       "value": 21.706,
-       "instructions": 717856277,
-       "memory": 14237696,
+       "value": 250.778,
+       "instructions": 549596262,
+       "memory": 8884224,
        "bytes": 64
       }
      ],

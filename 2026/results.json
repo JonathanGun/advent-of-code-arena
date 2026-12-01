@@ -1,23 +1,25 @@
 {
  "01/a/ai/allround.c": {
-  "binary": 50096,
+  "binary": 67608,
   "bytes": 182,
   "flags": "-O2",
-  "instructions": 13635197,
-  "memory": 1409024,
+  "image": "aoc-arena:47948fb7796c",
+  "instructions": 245632,
+  "memory": 1384448,
   "sha256": "78bff48e8ee3862dec99092383059d2d3d26f07c0c17a966ebf33591b42c79eb",
-  "version": "Apple clang version 21.0.0 (clang-2100.4.1.1)",
-  "wall": 0.01
+  "version": "gcc (Debian 14.2.0-19) 14.2.0",
+  "wall": 0.007252028
  },
  "01/a/ai/bare.s": {
-  "binary": 16760,
-  "bytes": 3740,
-  "flags": "-nostdlib -lSystem -Wl,-no_fixup_chains,-dead_strip,-no_function_starts,-no_data_in_code_info",
-  "instructions": 12323629,
-  "memory": 1376256,
-  "sha256": "bc5ebedbb678fc99537c6060db4efb1a3f4919053102f2b0f9dbb49f72070469",
-  "version": "Apple clang version 21.0.0 (clang-2100.4.1.1)",
-  "wall": 0.01
+  "binary": 736,
+  "bytes": 3667,
+  "flags": "-static -nostdlib -Wl,-n,--build-id=none",
+  "image": "aoc-arena:47948fb7796c",
+  "instructions": 25672,
+  "memory": 28672,
+  "sha256": "ae65a40eb849e6d4089cd26f1daca0b490aee21df257c4ea922b1a4a657b43f2",
+  "version": "GNU as 2.44",
+  "wall": 0.002412454
  },
  "01/a/ai/baseline.aheui": {
   "sha256": "c16992320cfa69f27afae36f5f4819da9521a5c09ac3d863ecf46c8afd5d2cd4",
@@ -53,213 +55,198 @@
  },
  "01/a/ai/fast_instructions_memory.py": {
   "bytes": 206,
-  "instructions": 148429563,
-  "memory": 14352384,
+  "image": "aoc-arena:47948fb7796c",
+  "instructions": 39297062,
+  "memory": 8777728,
   "sha256": "1bb74ad67d86f36afd588a9c987d8cca62429db0d57f7e8f6cf2a6409e17dd10",
-  "version": "Python 3.15.2",
-  "wall": 0.03
+  "version": "Python 3.13.5",
+  "wall": 0.010909021
  },
  "01/a/ai/golf_bytes.05ab1e": {
   "bytes": 10,
-  "instructions": 3260242235,
-  "memory": 99581952,
   "sha256": "7a01f202706be809a273f946264abe5d94635f191f0b19ce6756f474c6c5cfeb",
-  "version": "05ab1e c31668b",
-  "wall": 0.26
+  "version": "05ab1e c31668b"
  },
  "01/a/ai/golf_bytes.cpp": {
-  "binary": 50360,
+  "binary": 67608,
   "bytes": 167,
   "flags": "-std=c++23 -O2",
-  "instructions": 143405659,
-  "memory": 8912896,
+  "image": "aoc-arena:47948fb7796c",
+  "instructions": 4952672,
+  "memory": 3174400,
   "sha256": "c83ed1497b3b2456b2c0283ae955845484cb56cad533ee3704498ef6b4d31de3",
-  "version": "g++-16 (Homebrew GCC 16.2.0) 16.2.0",
-  "wall": 0.04
+  "version": "g++ (Debian 14.2.0-19) 14.2.0",
+  "wall": 0.001431414
  },
  "01/a/ai/golf_bytes.go": {
-  "binary": 1671736,
+  "binary": 1550168,
   "bytes": 209,
   "flags": "-trimpath \"-ldflags=-s -w\"",
-  "instructions": 70115734,
-  "memory": 4325376,
+  "image": "aoc-arena:47948fb7796c",
+  "instructions": 13833727,
+  "memory": 2555904,
   "sha256": "8c63d3096b19ff1bb42cb1249163a79b682b67106bb8f6c645dba09eb2dbc753",
-  "version": "go version go1.27.1 darwin/arm64",
-  "wall": 0.01
+  "version": "go version go1.24.4 linux/arm64",
+  "wall": 0.004187992
  },
  "01/a/ai/golf_bytes.jelly": {
   "bytes": 14,
-  "instructions": 1180679069,
-  "memory": 20692992,
   "sha256": "da204468494b2107f024b84af7a16ddc3511fcfecd2bf77280c9bc3a3d6ed4b0",
-  "version": "jelly 0.1.31",
-  "wall": 0.13
+  "version": "jelly 0.1.31"
  },
  "01/a/ai/golf_bytes.pl": {
   "bytes": 68,
-  "instructions": 43025211,
-  "memory": 3997696,
+  "image": "aoc-arena:47948fb7796c",
+  "instructions": 9577827,
+  "memory": 5222400,
   "sha256": "e6796ef56e85957da7fbd3a6e09ee4ccd48c68ea8c778f7c4e6eb11d409cd9e0",
-  "version": "perl 5.34.1",
-  "wall": 0.01
+  "version": "perl 5.40.1",
+  "wall": 0.00249762
  },
  "01/a/ai/golf_bytes.py": {
   "bytes": 67,
-  "instructions": 287317820,
-  "memory": 14221312,
+  "image": "aoc-arena:47948fb7796c",
+  "instructions": 164459430,
+  "memory": 8859648,
   "sha256": "f6fbaf333a9af78679e5946c4d09a00ba50f8c2a87d81ad5764793384158acaf",
-  "version": "Python 3.15.2",
-  "wall": 0.04
+  "version": "Python 3.13.5",
+  "wall": 0.012339185
  },
  "01/a/ai/golf_bytes.rs": {
-  "binary": 359672,
+  "binary": 395616,
   "bytes": 266,
   "flags": "--edition 2024 -C opt-level=3",
-  "instructions": 16372263,
-  "memory": 1687552,
+  "image": "aoc-arena:47948fb7796c",
+  "instructions": 533944,
+  "memory": 1855488,
   "sha256": "38b2c9cbb277fd470292146b2c1f472206b8ed63e9900ad9501efe833126a3f2",
-  "version": "rustc 1.99.0 (b940084d7 2026-09-28) (Homebrew)",
-  "wall": 0.01
+  "version": "rustc 1.85.1 (4eb161250 2025-03-15) (built from a source tarball)",
+  "wall": 0.00119504
  },
  "01/a/ai/golf_bytes.sh": {
   "bytes": 36,
-  "instructions": 24474577,
-  "memory": 2080768,
   "sha256": "1ea09619bf6300f897ca89daf1577664aa4da80fcae975b8e32415d0507011c9",
-  "version": "bash 3.2.57",
-  "wall": 0.06
+  "version": "bash 3.2.57"
  },
  "01/a/ai/golf_bytes.sql": {
   "bytes": 199,
-  "instructions": 24046567,
-  "memory": 3096576,
+  "image": "aoc-arena:47948fb7796c",
+  "instructions": 8239102,
+  "memory": 3952640,
   "sha256": "ccd65dde267ac70d89fab9a7f82301e3f57cac4ce894a22600af6d2627f29150",
-  "version": "sqlite3 3.51.0",
-  "wall": 0.01
+  "version": "sqlite3 3.46.1",
+  "wall": 0.003228994
  },
  "01/a/ai/golf_bytes.vy": {
   "bytes": 10,
-  "instructions": 13258861619,
-  "memory": 88342528,
   "sha256": "70884c6a2fcc668ec1f7b60311f656883543089adf943ac6e5888b446e390219",
-  "version": "vyxal 2.22.4.3",
-  "wall": 0.74
+  "version": "vyxal 2.22.4.3"
  },
  "01/a/ai/json_instructions_memory.sql": {
   "bytes": 305,
-  "instructions": 24341514,
-  "memory": 3096576,
+  "image": "aoc-arena:47948fb7796c",
+  "instructions": 8372238,
+  "memory": 3969024,
   "sha256": "d643bd26a46bbeb198430d33a26576b739facd52b9b250d4d9c84447fdd5da0a",
-  "version": "sqlite3 3.51.0",
-  "wall": 0.01
- },
- "01/a/ai/rosetta_binary.c": {
-  "binary": 4112,
-  "bytes": 1577,
-  "flags": "-arch x86_64 -mmacosx-version-min=12 -Os -fno-stack-protector -fno-asynchronous-unwind-tables -fno-unwind-tables -Wl,-dead_strip,-no_function_starts,-no_data_in_code_info,-no_exported_symbols,-no_adhoc_codesign",
-  "instructions": 50056826,
-  "memory": 3174400,
-  "sha256": "dca071de247ec44aea1f09a0bf30d489a1b8bdafcbd24244ee1be43964196612",
-  "version": "Apple clang version 21.0.0 (clang-2100.4.1.1)",
-  "wall": 0.01
+  "version": "sqlite3 3.46.1",
+  "wall": 0.00261262
  },
  "01/a/ai/stack_memory.cpp": {
-  "binary": 16776,
-  "bytes": 1756,
-  "flags": "-std=c++23 -Os -nostdlib++ -fno-exceptions -fno-asynchronous-unwind-tables -fno-tree-loop-distribute-patterns -Wl,-dead_strip -Wl,-no_fixup_chains -Wl,-no_function_starts -Wl,-no_data_in_code_info",
-  "instructions": 12549731,
-  "memory": 1359872,
-  "sha256": "d462f6a6b4b0ae2298c8d6cd5116de6702379a3e4c4a0fed6ae5cfe9fcb5d183",
-  "version": "g++-16 (Homebrew GCC 16.2.0) 16.2.0",
-  "wall": 0.01
- },
- "01/a/ai/static.s": {
-  "binary": 4096,
-  "bytes": 3173,
-  "flags": "-arch x86_64 -static -nostdlib -e _main",
-  "instructions": 3432898,
-  "memory": 290816,
-  "sha256": "f99084514eb56b01124cc6baee526459d87b5434b10f61809691d2dbd05fc3cd",
-  "version": "Apple clang version 21.0.0 (clang-2100.4.1.1)",
-  "wall": 0.0
+  "binary": 1176,
+  "bytes": 1684,
+  "flags": "-std=c++23 -Os -static -nostdlib -fno-exceptions -fno-asynchronous-unwind-tables -fno-stack-protector -fno-tree-loop-distribute-patterns",
+  "image": "aoc-arena:47948fb7796c",
+  "instructions": 91337,
+  "memory": 12288,
+  "sha256": "5d8bfd9e15c5cd3f72662815ed9f1e73bf3805dcba9a3ec08e461ba4533b6806",
+  "version": "g++ (Debian 14.2.0-19) 14.2.0",
+  "wall": 0.000676665
  },
  "01/a/ai/svc_binary.cpp": {
-  "binary": 16688,
-  "bytes": 1584,
-  "flags": "-std=c++23 -Os -nostdlib++ -Wl,-dead_strip,-no_fixup_chains,-no_exported_symbols,-no_function_starts,-no_data_in_code_info",
-  "instructions": 12568748,
-  "memory": 1392640,
-  "sha256": "2dabe2c5e2080a4695e36102ac5f75cb30d5673a01c2ee756b2eb856a2525ced",
-  "version": "g++-16 (Homebrew GCC 16.2.0) 16.2.0",
-  "wall": 0.01
+  "binary": 1088,
+  "bytes": 1621,
+  "flags": "-std=c++23 -Os -static -nostdlib -fno-exceptions -fno-asynchronous-unwind-tables -fno-stack-protector -fno-tree-loop-distribute-patterns -Wl,-n,--gc-sections,--build-id=none",
+  "image": "aoc-arena:47948fb7796c",
+  "instructions": 162915,
+  "memory": 28672,
+  "sha256": "3f9b41310d1dc667315f786e94471120c5ccb9db82108f6a75a8980f947c6705",
+  "version": "g++ (Debian 14.2.0-19) 14.2.0",
+  "wall": 0.000755915
  },
  "01/a/ai/syscall_instructions.cpp": {
-  "binary": 16784,
-  "bytes": 2186,
-  "flags": "-std=c++23 -O2 -fno-tree-loop-distribute-patterns -nostdlib -lSystem -fno-exceptions -fno-asynchronous-unwind-tables -fno-stack-protector -Wl,-no_fixup_chains -Wl,-dead_strip",
-  "instructions": 12571361,
-  "memory": 1376256,
-  "sha256": "bcbdb9e9de880d489bfbab6eba2ea441d7cde010f45a685b557fb89c1bff802a",
-  "version": "g++-16 (Homebrew GCC 16.2.0) 16.2.0",
-  "wall": 0.01
+  "binary": 1248,
+  "bytes": 1968,
+  "flags": "-std=c++23 -O2 -static -nostdlib -fno-exceptions -fno-asynchronous-unwind-tables -fno-stack-protector -fno-tree-loop-distribute-patterns",
+  "image": "aoc-arena:47948fb7796c",
+  "instructions": 96213,
+  "memory": 24576,
+  "sha256": "d77537e862cf7a1567e52c8cda3148171cb5ea9ff05516a4be57108bce388d2c",
+  "version": "g++ (Debian 14.2.0-19) 14.2.0",
+  "wall": 0.000646999
  },
  "01/a/ai/tiny_instructions_memory_binary.cpp": {
-  "binary": 33520,
-  "bytes": 974,
-  "flags": "-std=c++23 -Os -nostdlib++ -fno-exceptions -fno-asynchronous-unwind-tables -Wl,-dead_strip",
-  "instructions": 13363033,
-  "memory": 1425408,
-  "sha256": "54a101e018344c57013b0c81d4babf56fb8c6e629e890135061d8f1fa8b705a3",
-  "version": "g++-16 (Homebrew GCC 16.2.0) 16.2.0",
-  "wall": 0.01
+  "binary": 6088,
+  "bytes": 998,
+  "flags": "-std=c++23 -Os -nostdlib++ -fno-exceptions -fno-asynchronous-unwind-tables -Wl,--gc-sections,-z,max-page-size=4096",
+  "image": "aoc-arena:47948fb7796c",
+  "instructions": 254817,
+  "memory": 950272,
+  "sha256": "b6524db5b07ac0bc993963c43fa25c4a359a51ef7d8d07c1d539eb9efc6c97b2",
+  "version": "g++ (Debian 14.2.0-19) 14.2.0",
+  "wall": 0.001162456
  },
  "01/a/ai/tiny_instructions_memory_binary.go": {
-  "binary": 1213640,
+  "binary": 1067192,
   "bytes": 741,
   "flags": "-trimpath \"-ldflags=-s -w\"",
-  "instructions": 19046286,
-  "memory": 3932160,
+  "image": "aoc-arena:47948fb7796c",
+  "instructions": 605394,
+  "memory": 1503232,
   "sha256": "6e1bfb483af2d6e4cca67032f843810cf4232efd8bc1f4517cdd983ea438a1aa",
-  "version": "go version go1.27.1 darwin/arm64",
-  "wall": 0.01
+  "version": "go version go1.24.4 linux/arm64",
+  "wall": 0.001129831
  },
  "01/a/ai/tiny_instructions_memory_binary.rs": {
-  "binary": 286072,
+  "binary": 330000,
   "bytes": 1048,
   "flags": "--edition 2024 -C opt-level=z -C panic=abort -C lto -C codegen-units=1 -C strip=symbols",
-  "instructions": 16184905,
-  "memory": 1540096,
+  "image": "aoc-arena:47948fb7796c",
+  "instructions": 442337,
+  "memory": 1785856,
   "sha256": "fa6ea7c37699d5968e3f8eb97c8b415ace2babf834a6aa65bea7dc0094ce07d1",
-  "version": "rustc 1.99.0 (b940084d7 2026-09-28) (Homebrew)",
-  "wall": 0.01
+  "version": "rustc 1.85.1 (4eb161250 2025-03-15) (built from a source tarball)",
+  "wall": 0.001719606
  },
  "01/a/me/baseline.py": {
   "bytes": 228,
-  "instructions": 167641912,
-  "memory": 14974976,
+  "image": "aoc-arena:47948fb7796c",
+  "instructions": 46133464,
+  "memory": 9375744,
   "sha256": "201061a4a63dd1a206951e60b206bb14c56e8c2e99a13e1ff8f66f53ea71aa46",
-  "version": "Python 3.15.2",
-  "wall": 0.03
+  "version": "Python 3.13.5",
+  "wall": 0.013050897
  },
  "01/b/ai/allround.c": {
-  "binary": 50096,
+  "binary": 67608,
   "bytes": 196,
   "flags": "-O2",
-  "instructions": 13282816,
-  "memory": 1409024,
+  "image": "aoc-arena:47948fb7796c",
+  "instructions": 241094,
+  "memory": 1400832,
   "sha256": "3ba9775349e7ef5f3d63a89534bdc8225cde5e2daf957ffed2ab140ee21c8989",
-  "version": "Apple clang version 21.0.0 (clang-2100.4.1.1)",
-  "wall": 0.01
+  "version": "gcc (Debian 14.2.0-19) 14.2.0",
+  "wall": 0.001388853
  },
  "01/b/ai/bare.s": {
-  "binary": 16760,
-  "bytes": 3843,
-  "flags": "-nostdlib -lSystem -Wl,-no_fixup_chains,-dead_strip,-no_function_starts,-no_data_in_code_info",
-  "instructions": 12334285,
-  "memory": 1359872,
-  "sha256": "7465042ccd3841ba16be1658e715e8c3fc6ca46c6a914c734a0b6b69d3a251a8",
-  "version": "Apple clang version 21.0.0 (clang-2100.4.1.1)",
-  "wall": 0.01
+  "binary": 744,
+  "bytes": 3770,
+  "flags": "-static -nostdlib -Wl,-n,--build-id=none",
+  "image": "aoc-arena:47948fb7796c",
+  "instructions": 25195,
+  "memory": 28672,
+  "sha256": "af9f41f13efd15b763e3cf9045239ac683205ff91126897a8d80e425ce835b19",
+  "version": "GNU as 2.44",
+  "wall": 0.000936668
  },
  "01/b/ai/baseline.aheui": {
   "sha256": "d076345e818cc34bc78d8968db60303e7f6e9e5576c64fa05074d1726b91237f",
@@ -295,192 +282,175 @@
  },
  "01/b/ai/fast_instructions_memory.py": {
   "bytes": 192,
-  "instructions": 152642761,
-  "memory": 14368768,
+  "image": "aoc-arena:47948fb7796c",
+  "instructions": 39281179,
+  "memory": 8773632,
   "sha256": "b5711778ed62fd7d248d0ceb66de918e8ff0a7b9f1ce822af32a2cce1bca5225",
-  "version": "Python 3.15.2",
-  "wall": 0.03
+  "version": "Python 3.13.5",
+  "wall": 0.009502902
  },
  "01/b/ai/golf_bytes.05ab1e": {
   "bytes": 9,
-  "instructions": 3190103090,
-  "memory": 100909056,
   "sha256": "8243d6895b1221546c45d0955f95dcb88e40fbc6b4dda578d4025c22b02adb9f",
-  "version": "05ab1e c31668b",
-  "wall": 0.25
+  "version": "05ab1e c31668b"
  },
  "01/b/ai/golf_bytes.cpp": {
-  "binary": 50360,
+  "binary": 67608,
   "bytes": 182,
   "flags": "-std=c++23 -O2",
-  "instructions": 139823686,
-  "memory": 8912896,
+  "image": "aoc-arena:47948fb7796c",
+  "instructions": 4952663,
+  "memory": 3186688,
   "sha256": "3a4522f38619e09de2f0dfb9cf9784d66a7e4c4b3aa98fe8a500c7405d0bae03",
-  "version": "g++-16 (Homebrew GCC 16.2.0) 16.2.0",
-  "wall": 0.03
+  "version": "g++ (Debian 14.2.0-19) 14.2.0",
+  "wall": 0.002496252
  },
  "01/b/ai/golf_bytes.go": {
-  "binary": 1671736,
+  "binary": 1550168,
   "bytes": 218,
   "flags": "-trimpath \"-ldflags=-s -w\"",
-  "instructions": 70490698,
-  "memory": 4489216,
+  "image": "aoc-arena:47948fb7796c",
+  "instructions": 13395794,
+  "memory": 2527232,
   "sha256": "463e7f26989d5458bf15cc72a889f60fbc47117443b4ab334c788091850860c7",
-  "version": "go version go1.27.1 darwin/arm64",
-  "wall": 0.02
+  "version": "go version go1.24.4 linux/arm64",
+  "wall": 0.003516265
  },
  "01/b/ai/golf_bytes.jelly": {
   "bytes": 13,
-  "instructions": 1180061775,
-  "memory": 20545536,
   "sha256": "901b429ac9fb6177bd75768f39852f49711247e0fc0d674c542e46e1f2cbd0e8",
-  "version": "jelly 0.1.31",
-  "wall": 0.14
+  "version": "jelly 0.1.31"
  },
  "01/b/ai/golf_bytes.pl": {
   "bytes": 68,
-  "instructions": 42848095,
-  "memory": 4030464,
+  "image": "aoc-arena:47948fb7796c",
+  "instructions": 9560714,
+  "memory": 5214208,
   "sha256": "adc0bd1f3cc0a2aabb573729f325d127c2f6e9a997d947818e454a3233ee4bc9",
-  "version": "perl 5.34.1",
-  "wall": 0.01
+  "version": "perl 5.40.1",
+  "wall": 0.00201452
  },
  "01/b/ai/golf_bytes.py": {
   "bytes": 64,
-  "instructions": 717856277,
-  "memory": 14237696,
+  "image": "aoc-arena:47948fb7796c",
+  "instructions": 549596262,
+  "memory": 8884224,
   "sha256": "99f8db0dfa51648410aa596d7d63ab6f7e86fc48838d016e0df8a0f0d6ba360a",
-  "version": "Python 3.15.2",
-  "wall": 0.05
+  "version": "Python 3.13.5",
+  "wall": 0.036806779
  },
  "01/b/ai/golf_bytes.rs": {
-  "binary": 359672,
+  "binary": 395616,
   "bytes": 280,
   "flags": "--edition 2024 -C opt-level=3",
-  "instructions": 17492716,
-  "memory": 1671168,
+  "image": "aoc-arena:47948fb7796c",
+  "instructions": 517940,
+  "memory": 1855488,
   "sha256": "c6ebb1e76e52c3d1b2f957c3fe22dc07656fbbf7b9f7ed6578b992fc9ffa7346",
-  "version": "rustc 1.99.0 (b940084d7 2026-09-28) (Homebrew)",
-  "wall": 0.01
+  "version": "rustc 1.85.1 (4eb161250 2025-03-15) (built from a source tarball)",
+  "wall": 0.001424775
  },
  "01/b/ai/golf_bytes.sh": {
   "bytes": 33,
-  "instructions": 24180655,
-  "memory": 2080768,
   "sha256": "eb5c8dda4d5d37ea0287e2d0c5fd83a771447d4470cf84d5a0518b4c5e2919c7",
-  "version": "bash 3.2.57",
-  "wall": 0.06
+  "version": "bash 3.2.57"
  },
  "01/b/ai/golf_bytes.sql": {
   "bytes": 195,
-  "instructions": 24687154,
-  "memory": 3096576,
+  "image": "aoc-arena:47948fb7796c",
+  "instructions": 8240570,
+  "memory": 3948544,
   "sha256": "548181553e3194473f24dfea8355fd7f237653804a87cd649273366c37106537",
-  "version": "sqlite3 3.51.0",
-  "wall": 0.01
+  "version": "sqlite3 3.46.1",
+  "wall": 0.003786467
  },
  "01/b/ai/golf_bytes.vy": {
   "bytes": 9,
-  "instructions": 12680284003,
-  "memory": 89833472,
   "sha256": "6081f1ce9f6c3919a8941d306859a7f5f981437aea9fad515c2ee9fc7962ce8d",
-  "version": "vyxal 2.22.4.3",
-  "wall": 0.73
+  "version": "vyxal 2.22.4.3"
  },
  "01/b/ai/json_instructions_memory.sql": {
   "bytes": 304,
-  "instructions": 24058885,
-  "memory": 3096576,
+  "image": "aoc-arena:47948fb7796c",
+  "instructions": 8373966,
+  "memory": 3960832,
   "sha256": "7abf6e8dcef0e0cecc6e7fc636e92fc76845f5107a5bee49f6a4fab0d06191d7",
-  "version": "sqlite3 3.51.0",
-  "wall": 0.01
- },
- "01/b/ai/rosetta_binary.c": {
-  "binary": 4112,
-  "bytes": 1598,
-  "flags": "-arch x86_64 -mmacosx-version-min=12 -Os -fno-stack-protector -fno-asynchronous-unwind-tables -fno-unwind-tables -Wl,-dead_strip,-no_function_starts,-no_data_in_code_info,-no_exported_symbols,-no_adhoc_codesign",
-  "instructions": 50927862,
-  "memory": 3133440,
-  "sha256": "b1214ebf33ecc9dd3d653bf1e68dd438a5e3805e17eeb758ca2aaf1da4f3f662",
-  "version": "Apple clang version 21.0.0 (clang-2100.4.1.1)",
-  "wall": 0.03
+  "version": "sqlite3 3.46.1",
+  "wall": 0.002767788
  },
  "01/b/ai/stack_memory.cpp": {
-  "binary": 16776,
-  "bytes": 1832,
-  "flags": "-std=c++23 -Os -nostdlib++ -fno-exceptions -fno-asynchronous-unwind-tables -fno-tree-loop-distribute-patterns -Wl,-dead_strip -Wl,-no_fixup_chains -Wl,-no_function_starts -Wl,-no_data_in_code_info",
-  "instructions": 12836777,
-  "memory": 1359872,
-  "sha256": "aec50904e01f19b3584fb08499e824b6afba58665a118df66d674e7a60ac0185",
-  "version": "g++-16 (Homebrew GCC 16.2.0) 16.2.0",
-  "wall": 0.01
- },
- "01/b/ai/static.s": {
-  "binary": 4096,
-  "bytes": 3352,
-  "flags": "-arch x86_64 -static -nostdlib -e _main",
-  "instructions": 3436534,
-  "memory": 290816,
-  "sha256": "e5577f35d693c5ede8e1f25c8cb0410d10d482087be61ec1d54d90231c58458a",
-  "version": "Apple clang version 21.0.0 (clang-2100.4.1.1)",
-  "wall": 0.0
+  "binary": 1184,
+  "bytes": 1760,
+  "flags": "-std=c++23 -Os -static -nostdlib -fno-exceptions -fno-asynchronous-unwind-tables -fno-stack-protector -fno-tree-loop-distribute-patterns",
+  "image": "aoc-arena:47948fb7796c",
+  "instructions": 87449,
+  "memory": 12288,
+  "sha256": "d762e05c336bdae01b140ab5d251de8dc7c967a34bf994496bdcd44468844f4b",
+  "version": "g++ (Debian 14.2.0-19) 14.2.0",
+  "wall": 0.001128652
  },
  "01/b/ai/svc_binary.cpp": {
-  "binary": 16688,
-  "bytes": 1605,
-  "flags": "-std=c++23 -Os -nostdlib++ -Wl,-dead_strip,-no_fixup_chains,-no_exported_symbols,-no_function_starts,-no_data_in_code_info",
-  "instructions": 12826155,
-  "memory": 1392640,
-  "sha256": "bbf97db6b4ba1cdf65c7dd987d012987e53bb1716a5468a078375638968fe6cf",
-  "version": "g++-16 (Homebrew GCC 16.2.0) 16.2.0",
-  "wall": 0.01
+  "binary": 1072,
+  "bytes": 1642,
+  "flags": "-std=c++23 -Os -static -nostdlib -fno-exceptions -fno-asynchronous-unwind-tables -fno-stack-protector -fno-tree-loop-distribute-patterns -Wl,-n,--gc-sections,--build-id=none",
+  "image": "aoc-arena:47948fb7796c",
+  "instructions": 169852,
+  "memory": 28672,
+  "sha256": "dbc8d53dbb38a4a612af7814b1e8d785b96c082cd8b7c18e8d84f091b9db910c",
+  "version": "g++ (Debian 14.2.0-19) 14.2.0",
+  "wall": 0.001049683
  },
  "01/b/ai/syscall_instructions.cpp": {
-  "binary": 16784,
-  "bytes": 2215,
-  "flags": "-std=c++23 -O2 -fno-tree-loop-distribute-patterns -nostdlib -lSystem -fno-exceptions -fno-asynchronous-unwind-tables -fno-stack-protector -Wl,-no_fixup_chains -Wl,-dead_strip",
-  "instructions": 12345206,
-  "memory": 1376256,
-  "sha256": "9758510ad17b7730eebc99a402a190949b4f9113ef90d1415414037e425dcb30",
-  "version": "g++-16 (Homebrew GCC 16.2.0) 16.2.0",
-  "wall": 0.01
+  "binary": 1280,
+  "bytes": 1997,
+  "flags": "-std=c++23 -O2 -static -nostdlib -fno-exceptions -fno-asynchronous-unwind-tables -fno-stack-protector -fno-tree-loop-distribute-patterns",
+  "image": "aoc-arena:47948fb7796c",
+  "instructions": 95750,
+  "memory": 24576,
+  "sha256": "c6a90d8b67333030bf4484d1f749fa8c997704361e0b4125f6ad4894ba893ebb",
+  "version": "g++ (Debian 14.2.0-19) 14.2.0",
+  "wall": 0.000909331
  },
  "01/b/ai/tiny_instructions_memory_binary.cpp": {
-  "binary": 33520,
-  "bytes": 995,
-  "flags": "-std=c++23 -Os -nostdlib++ -fno-exceptions -fno-asynchronous-unwind-tables -Wl,-dead_strip",
-  "instructions": 13317447,
-  "memory": 1409024,
-  "sha256": "193234544eb6b50972190d6ce77afd501cc34b455ed03c09f70eeea31eb85fb3",
-  "version": "g++-16 (Homebrew GCC 16.2.0) 16.2.0",
-  "wall": 0.01
+  "binary": 6088,
+  "bytes": 1019,
+  "flags": "-std=c++23 -Os -nostdlib++ -fno-exceptions -fno-asynchronous-unwind-tables -Wl,--gc-sections,-z,max-page-size=4096",
+  "image": "aoc-arena:47948fb7796c",
+  "instructions": 261754,
+  "memory": 929792,
+  "sha256": "67868b31f5e179301593c3cdb82e1fa702e3201ed0b7648a6d0ea119c59b64ea",
+  "version": "g++ (Debian 14.2.0-19) 14.2.0",
+  "wall": 0.000954086
  },
  "01/b/ai/tiny_instructions_memory_binary.go": {
-  "binary": 1213640,
+  "binary": 1067192,
   "bytes": 762,
   "flags": "-trimpath \"-ldflags=-s -w\"",
-  "instructions": 18998657,
-  "memory": 3981312,
+  "image": "aoc-arena:47948fb7796c",
+  "instructions": 591942,
+  "memory": 1478656,
   "sha256": "860657bb452d6b2cce0491301c17f0319a9bb8f705cb698d6c1f0b5b01c82482",
-  "version": "go version go1.27.1 darwin/arm64",
-  "wall": 0.01
+  "version": "go version go1.24.4 linux/arm64",
+  "wall": 0.00191284
  },
  "01/b/ai/tiny_instructions_memory_binary.rs": {
-  "binary": 286072,
+  "binary": 330000,
   "bytes": 1069,
   "flags": "--edition 2024 -C opt-level=z -C panic=abort -C lto -C codegen-units=1 -C strip=symbols",
-  "instructions": 16106427,
-  "memory": 1523712,
+  "image": "aoc-arena:47948fb7796c",
+  "instructions": 443881,
+  "memory": 1802240,
   "sha256": "49dd27caed8feeee0dfc8ccc3c2bd52927159434b58415122858406ebe409042",
-  "version": "rustc 1.99.0 (b940084d7 2026-09-28) (Homebrew)",
-  "wall": 0.01
+  "version": "rustc 1.85.1 (4eb161250 2025-03-15) (built from a source tarball)",
+  "wall": 0.001213996
  },
  "01/b/me/baseline.py": {
   "bytes": 229,
-  "instructions": 165782102,
-  "memory": 14925824,
+  "image": "aoc-arena:47948fb7796c",
+  "instructions": 46131364,
+  "memory": 9367552,
   "sha256": "7c1981393cae408432885b7e3234a83eefe81da39de434984d9181e6c46d4933",
-  "version": "Python 3.15.2",
-  "wall": 0.03
+  "version": "Python 3.13.5",
+  "wall": 0.011384404
  }
 }
