@@ -1,1 +1,194 @@
-{}
+{
+ "01/a.ai.bf": {
+  "sha256": "03242276b069100a6aec4e072a26715629879257da0cace6c62ee243b317cf00",
+  "version": "score.py bf 1"
+ },
+ "01/a.ai.cpp": {
+  "binary": 33744,
+  "bytes": 761,
+  "flags": "-std=c++23 -O2",
+  "instructions": 123899783,
+  "memory": 8912896,
+  "sha256": "3f15372bc4611b31af91558d1275ccf0c76c80f411a320893278878b5c4e345a",
+  "version": "g++-16 (Homebrew GCC 16.2.0) 16.2.0",
+  "wall": 0.01
+ },
+ "01/a.ai.go": {
+  "binary": 1621688,
+  "bytes": 455,
+  "flags": "-trimpath \"-ldflags=-s -w\"",
+  "instructions": 22309319,
+  "memory": 4276224,
+  "sha256": "37400a8e40fdaeb1e02e91c4113ace4398a8c3178a4a1c00d13835e8c9bb4983",
+  "version": "go version go1.27.1 darwin/arm64",
+  "wall": 0.01
+ },
+ "01/a.ai.golf.py": {
+  "bytes": 79,
+  "instructions": 315625238,
+  "memory": 14303232,
+  "sha256": "94b5b6fd6e0301afa47ceb32701cba419ca30952b730585a92f6894244243079",
+  "version": "Python 3.15.2",
+  "wall": 0.04
+ },
+ "01/a.ai.py": {
+  "bytes": 206,
+  "instructions": 148097818,
+  "memory": 14483456,
+  "sha256": "1bb74ad67d86f36afd588a9c987d8cca62429db0d57f7e8f6cf2a6409e17dd10",
+  "version": "Python 3.15.2",
+  "wall": 0.03
+ },
+ "01/a.ai.rs": {
+  "binary": 359496,
+  "bytes": 592,
+  "flags": "--edition 2024 -C opt-level=3",
+  "instructions": 16466135,
+  "memory": 1753088,
+  "sha256": "40b53795a14b59ecdfdf7f6aeb93c7815d7a963f5af0ef1e1ed9beede26eccec",
+  "version": "rustc 1.99.0 (b940084d7 2026-09-28) (Homebrew)",
+  "wall": 0.01
+ },
+ "01/a.ai.sql": {
+  "bytes": 305,
+  "instructions": 24283716,
+  "memory": 3096576,
+  "sha256": "d643bd26a46bbeb198430d33a26576b739facd52b9b250d4d9c84447fdd5da0a",
+  "version": "sqlite3 3.51.0",
+  "wall": 0.01
+ },
+ "01/a.ai.tiny.cpp": {
+  "binary": 33488,
+  "bytes": 974,
+  "flags": "-std=c++23 -Os -nostdlib++ -fno-exceptions -fno-asynchronous-unwind-tables -Wl,-dead_strip",
+  "instructions": 13382639,
+  "memory": 1409024,
+  "sha256": "54a101e018344c57013b0c81d4babf56fb8c6e629e890135061d8f1fa8b705a3",
+  "version": "g++-16 (Homebrew GCC 16.2.0) 16.2.0",
+  "wall": 0.01
+ },
+ "01/a.ai.tiny.go": {
+  "binary": 1213616,
+  "bytes": 741,
+  "flags": "-trimpath \"-ldflags=-s -w\"",
+  "instructions": 18839330,
+  "memory": 3883008,
+  "sha256": "6e1bfb483af2d6e4cca67032f843810cf4232efd8bc1f4517cdd983ea438a1aa",
+  "version": "go version go1.27.1 darwin/arm64",
+  "wall": 0.01
+ },
+ "01/a.ai.tiny.rs": {
+  "binary": 286048,
+  "bytes": 1048,
+  "flags": "--edition 2024 -C opt-level=z -C panic=abort -C lto -C codegen-units=1 -C strip=symbols",
+  "instructions": 16162635,
+  "memory": 1523712,
+  "sha256": "fa6ea7c37699d5968e3f8eb97c8b415ace2babf834a6aa65bea7dc0094ce07d1",
+  "version": "rustc 1.99.0 (b940084d7 2026-09-28) (Homebrew)",
+  "wall": 0.01
+ },
+ "01/a.me.py": {
+  "bytes": 228,
+  "instructions": 167641912,
+  "memory": 14974976,
+  "sha256": "201061a4a63dd1a206951e60b206bb14c56e8c2e99a13e1ff8f66f53ea71aa46",
+  "version": "Python 3.15.2",
+  "wall": 0.03
+ },
+ "01/b.ai.bf": {
+  "sha256": "ee9f5832555414b51d8c8d3412c4a89049b4746f0c6550a3e8fb41e85aaf4fb3",
+  "version": "score.py bf 1"
+ },
+ "01/b.ai.cpp": {
+  "binary": 33744,
+  "bytes": 782,
+  "flags": "-std=c++23 -O2",
+  "instructions": 124088947,
+  "memory": 8912896,
+  "sha256": "e6e7b5d96cee726d30d4348642c6e2fd3d4104a4fd2f84607aaf240bfae24215",
+  "version": "g++-16 (Homebrew GCC 16.2.0) 16.2.0",
+  "wall": 0.02
+ },
+ "01/b.ai.go": {
+  "binary": 1621688,
+  "bytes": 455,
+  "flags": "-trimpath \"-ldflags=-s -w\"",
+  "instructions": 22643720,
+  "memory": 4145152,
+  "sha256": "3105dc63d32f891cf86467b5c579f43d0c226febaa1f516309ec00e8c703c92c",
+  "version": "go version go1.27.1 darwin/arm64",
+  "wall": 0.01
+ },
+ "01/b.ai.golf.py": {
+  "bytes": 78,
+  "instructions": 314669415,
+  "memory": 14336000,
+  "sha256": "076295a04e27003e4e4c84ce63f07f0e09b15edbda7827a5e6ab49dff3ad5161",
+  "version": "Python 3.15.2",
+  "wall": 0.04
+ },
+ "01/b.ai.py": {
+  "bytes": 192,
+  "instructions": 147559657,
+  "memory": 14368768,
+  "sha256": "b5711778ed62fd7d248d0ceb66de918e8ff0a7b9f1ce822af32a2cce1bca5225",
+  "version": "Python 3.15.2",
+  "wall": 0.03
+ },
+ "01/b.ai.rs": {
+  "binary": 359496,
+  "bytes": 573,
+  "flags": "--edition 2024 -C opt-level=3",
+  "instructions": 16372806,
+  "memory": 1769472,
+  "sha256": "b718bc118642ae26a281b342334824350ec5a7310b69506a87205071995f6f77",
+  "version": "rustc 1.99.0 (b940084d7 2026-09-28) (Homebrew)",
+  "wall": 0.01
+ },
+ "01/b.ai.sql": {
+  "bytes": 304,
+  "instructions": 24236113,
+  "memory": 3096576,
+  "sha256": "7abf6e8dcef0e0cecc6e7fc636e92fc76845f5107a5bee49f6a4fab0d06191d7",
+  "version": "sqlite3 3.51.0",
+  "wall": 0.01
+ },
+ "01/b.ai.tiny.cpp": {
+  "binary": 33488,
+  "bytes": 995,
+  "flags": "-std=c++23 -Os -nostdlib++ -fno-exceptions -fno-asynchronous-unwind-tables -Wl,-dead_strip",
+  "instructions": 13201545,
+  "memory": 1409024,
+  "sha256": "193234544eb6b50972190d6ce77afd501cc34b455ed03c09f70eeea31eb85fb3",
+  "version": "g++-16 (Homebrew GCC 16.2.0) 16.2.0",
+  "wall": 0.01
+ },
+ "01/b.ai.tiny.go": {
+  "binary": 1213616,
+  "bytes": 762,
+  "flags": "-trimpath \"-ldflags=-s -w\"",
+  "instructions": 18981532,
+  "memory": 3866624,
+  "sha256": "860657bb452d6b2cce0491301c17f0319a9bb8f705cb698d6c1f0b5b01c82482",
+  "version": "go version go1.27.1 darwin/arm64",
+  "wall": 0.01
+ },
+ "01/b.ai.tiny.rs": {
+  "binary": 286048,
+  "bytes": 1069,
+  "flags": "--edition 2024 -C opt-level=z -C panic=abort -C lto -C codegen-units=1 -C strip=symbols",
+  "instructions": 16758759,
+  "memory": 1523712,
+  "sha256": "49dd27caed8feeee0dfc8ccc3c2bd52927159434b58415122858406ebe409042",
+  "version": "rustc 1.99.0 (b940084d7 2026-09-28) (Homebrew)",
+  "wall": 0.01
+ },
+ "01/b.me.py": {
+  "bytes": 229,
+  "instructions": 165782102,
+  "memory": 14925824,
+  "sha256": "7c1981393cae408432885b7e3234a83eefe81da39de434984d9181e6c46d4933",
+  "version": "Python 3.15.2",
+  "wall": 0.03
+ }
+}

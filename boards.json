@@ -1,0 +1,911 @@
+{
+ "repo": "https://github.com/JonathanGun/advent-of-code-arena",
+ "metrics": [
+  {
+   "key": "instructions",
+   "title": "Instructions"
+  },
+  {
+   "key": "memory",
+   "title": "Peak memory"
+  },
+  {
+   "key": "bytes",
+   "title": "Source bytes"
+  },
+  {
+   "key": "binary",
+   "title": "Binary size"
+  }
+ ],
+ "langs": {
+  "py": {
+   "name": "Python",
+   "free": false
+  },
+  "cpp": {
+   "name": "C++",
+   "free": false
+  },
+  "rs": {
+   "name": "Rust",
+   "free": false
+  },
+  "go": {
+   "name": "Go",
+   "free": false
+  },
+  "sql": {
+   "name": "SQL",
+   "free": false
+  },
+  "bf": {
+   "name": "Brainfuck",
+   "free": true
+  },
+  "png": {
+   "name": "Piet",
+   "free": true
+  }
+ },
+ "years": {
+  "2026": {
+   "01": {
+    "a": {
+     "instructions": [
+      {
+       "entry": "a.ai.tiny.cpp",
+       "path": "2026/01/a.ai.tiny.cpp",
+       "lang": "cpp",
+       "author": "ai",
+       "author_url": null,
+       "rank": 1,
+       "in_lang": 1,
+       "value": 13382639,
+       "wall": 0.01,
+       "flags": "-std=c++23 -Os -nostdlib++ -fno-exceptions -fno-asynchronous-unwind-tables -Wl,-dead_strip",
+       "version": "g++-16 (Homebrew GCC 16.2.0) 16.2.0"
+      },
+      {
+       "entry": "a.ai.tiny.rs",
+       "path": "2026/01/a.ai.tiny.rs",
+       "lang": "rs",
+       "author": "ai",
+       "author_url": null,
+       "rank": 2,
+       "in_lang": 1,
+       "value": 16162635,
+       "wall": 0.01,
+       "flags": "--edition 2024 -C opt-level=z -C panic=abort -C lto -C codegen-units=1 -C strip=symbols",
+       "version": "rustc 1.99.0 (b940084d7 2026-09-28) (Homebrew)"
+      },
+      {
+       "entry": "a.ai.rs",
+       "path": "2026/01/a.ai.rs",
+       "lang": "rs",
+       "author": "ai",
+       "author_url": null,
+       "rank": 3,
+       "in_lang": 2,
+       "value": 16466135,
+       "wall": 0.01,
+       "flags": "--edition 2024 -C opt-level=3",
+       "version": "rustc 1.99.0 (b940084d7 2026-09-28) (Homebrew)"
+      },
+      {
+       "entry": "a.ai.tiny.go",
+       "path": "2026/01/a.ai.tiny.go",
+       "lang": "go",
+       "author": "ai",
+       "author_url": null,
+       "rank": 4,
+       "in_lang": 1,
+       "value": 18839330,
+       "wall": 0.01,
+       "flags": "-trimpath \"-ldflags=-s -w\"",
+       "version": "go version go1.27.1 darwin/arm64"
+      },
+      {
+       "entry": "a.ai.go",
+       "path": "2026/01/a.ai.go",
+       "lang": "go",
+       "author": "ai",
+       "author_url": null,
+       "rank": 5,
+       "in_lang": 2,
+       "value": 22309319,
+       "wall": 0.01,
+       "flags": "-trimpath \"-ldflags=-s -w\"",
+       "version": "go version go1.27.1 darwin/arm64"
+      },
+      {
+       "entry": "a.ai.sql",
+       "path": "2026/01/a.ai.sql",
+       "lang": "sql",
+       "author": "ai",
+       "author_url": null,
+       "rank": 6,
+       "in_lang": 1,
+       "value": 24283716,
+       "wall": 0.01,
+       "version": "sqlite3 3.51.0"
+      },
+      {
+       "entry": "a.ai.cpp",
+       "path": "2026/01/a.ai.cpp",
+       "lang": "cpp",
+       "author": "ai",
+       "author_url": null,
+       "rank": 7,
+       "in_lang": 2,
+       "value": 123899783,
+       "wall": 0.01,
+       "flags": "-std=c++23 -O2",
+       "version": "g++-16 (Homebrew GCC 16.2.0) 16.2.0"
+      },
+      {
+       "entry": "a.ai.py",
+       "path": "2026/01/a.ai.py",
+       "lang": "py",
+       "author": "ai",
+       "author_url": null,
+       "rank": 8,
+       "in_lang": 1,
+       "value": 148097818,
+       "wall": 0.03,
+       "version": "Python 3.15.2"
+      },
+      {
+       "entry": "a.me.py",
+       "path": "2026/01/a.me.py",
+       "lang": "py",
+       "author": "JonathanGun",
+       "author_url": "https://github.com/JonathanGun",
+       "rank": 9,
+       "in_lang": 2,
+       "value": 167641912,
+       "wall": 0.03,
+       "version": "Python 3.15.2"
+      },
+      {
+       "entry": "a.ai.golf.py",
+       "path": "2026/01/a.ai.golf.py",
+       "lang": "py",
+       "author": "ai",
+       "author_url": null,
+       "rank": 10,
+       "in_lang": 3,
+       "value": 315625238,
+       "wall": 0.04,
+       "version": "Python 3.15.2"
+      }
+     ],
+     "memory": [
+      {
+       "entry": "a.ai.tiny.cpp",
+       "path": "2026/01/a.ai.tiny.cpp",
+       "lang": "cpp",
+       "author": "ai",
+       "author_url": null,
+       "rank": 1,
+       "in_lang": 1,
+       "value": 1409024,
+       "version": "g++-16 (Homebrew GCC 16.2.0) 16.2.0"
+      },
+      {
+       "entry": "a.ai.tiny.rs",
+       "path": "2026/01/a.ai.tiny.rs",
+       "lang": "rs",
+       "author": "ai",
+       "author_url": null,
+       "rank": 2,
+       "in_lang": 1,
+       "value": 1523712,
+       "version": "rustc 1.99.0 (b940084d7 2026-09-28) (Homebrew)"
+      },
+      {
+       "entry": "a.ai.rs",
+       "path": "2026/01/a.ai.rs",
+       "lang": "rs",
+       "author": "ai",
+       "author_url": null,
+       "rank": 3,
+       "in_lang": 2,
+       "value": 1753088,
+       "version": "rustc 1.99.0 (b940084d7 2026-09-28) (Homebrew)"
+      },
+      {
+       "entry": "a.ai.sql",
+       "path": "2026/01/a.ai.sql",
+       "lang": "sql",
+       "author": "ai",
+       "author_url": null,
+       "rank": 4,
+       "in_lang": 1,
+       "value": 3096576,
+       "version": "sqlite3 3.51.0"
+      },
+      {
+       "entry": "a.ai.tiny.go",
+       "path": "2026/01/a.ai.tiny.go",
+       "lang": "go",
+       "author": "ai",
+       "author_url": null,
+       "rank": 5,
+       "in_lang": 1,
+       "value": 3883008,
+       "version": "go version go1.27.1 darwin/arm64"
+      },
+      {
+       "entry": "a.ai.go",
+       "path": "2026/01/a.ai.go",
+       "lang": "go",
+       "author": "ai",
+       "author_url": null,
+       "rank": 6,
+       "in_lang": 2,
+       "value": 4276224,
+       "version": "go version go1.27.1 darwin/arm64"
+      },
+      {
+       "entry": "a.ai.cpp",
+       "path": "2026/01/a.ai.cpp",
+       "lang": "cpp",
+       "author": "ai",
+       "author_url": null,
+       "rank": 7,
+       "in_lang": 2,
+       "value": 8912896,
+       "version": "g++-16 (Homebrew GCC 16.2.0) 16.2.0"
+      },
+      {
+       "entry": "a.ai.golf.py",
+       "path": "2026/01/a.ai.golf.py",
+       "lang": "py",
+       "author": "ai",
+       "author_url": null,
+       "rank": 8,
+       "in_lang": 1,
+       "value": 14303232,
+       "version": "Python 3.15.2"
+      },
+      {
+       "entry": "a.ai.py",
+       "path": "2026/01/a.ai.py",
+       "lang": "py",
+       "author": "ai",
+       "author_url": null,
+       "rank": 9,
+       "in_lang": 2,
+       "value": 14483456,
+       "version": "Python 3.15.2"
+      },
+      {
+       "entry": "a.me.py",
+       "path": "2026/01/a.me.py",
+       "lang": "py",
+       "author": "JonathanGun",
+       "author_url": "https://github.com/JonathanGun",
+       "rank": 10,
+       "in_lang": 3,
+       "value": 14974976,
+       "version": "Python 3.15.2"
+      }
+     ],
+     "bytes": [
+      {
+       "entry": "a.ai.golf.py",
+       "path": "2026/01/a.ai.golf.py",
+       "lang": "py",
+       "author": "ai",
+       "author_url": null,
+       "rank": 1,
+       "in_lang": 1,
+       "value": 79
+      },
+      {
+       "entry": "a.ai.py",
+       "path": "2026/01/a.ai.py",
+       "lang": "py",
+       "author": "ai",
+       "author_url": null,
+       "rank": 2,
+       "in_lang": 2,
+       "value": 206
+      },
+      {
+       "entry": "a.me.py",
+       "path": "2026/01/a.me.py",
+       "lang": "py",
+       "author": "JonathanGun",
+       "author_url": "https://github.com/JonathanGun",
+       "rank": 3,
+       "in_lang": 3,
+       "value": 228
+      },
+      {
+       "entry": "a.ai.sql",
+       "path": "2026/01/a.ai.sql",
+       "lang": "sql",
+       "author": "ai",
+       "author_url": null,
+       "rank": 4,
+       "in_lang": 1,
+       "value": 305
+      },
+      {
+       "entry": "a.ai.go",
+       "path": "2026/01/a.ai.go",
+       "lang": "go",
+       "author": "ai",
+       "author_url": null,
+       "rank": 5,
+       "in_lang": 1,
+       "value": 455
+      },
+      {
+       "entry": "a.ai.rs",
+       "path": "2026/01/a.ai.rs",
+       "lang": "rs",
+       "author": "ai",
+       "author_url": null,
+       "rank": 6,
+       "in_lang": 1,
+       "value": 592
+      },
+      {
+       "entry": "a.ai.tiny.go",
+       "path": "2026/01/a.ai.tiny.go",
+       "lang": "go",
+       "author": "ai",
+       "author_url": null,
+       "rank": 7,
+       "in_lang": 2,
+       "value": 741
+      },
+      {
+       "entry": "a.ai.cpp",
+       "path": "2026/01/a.ai.cpp",
+       "lang": "cpp",
+       "author": "ai",
+       "author_url": null,
+       "rank": 8,
+       "in_lang": 1,
+       "value": 761
+      },
+      {
+       "entry": "a.ai.tiny.cpp",
+       "path": "2026/01/a.ai.tiny.cpp",
+       "lang": "cpp",
+       "author": "ai",
+       "author_url": null,
+       "rank": 9,
+       "in_lang": 2,
+       "value": 974
+      },
+      {
+       "entry": "a.ai.tiny.rs",
+       "path": "2026/01/a.ai.tiny.rs",
+       "lang": "rs",
+       "author": "ai",
+       "author_url": null,
+       "rank": 10,
+       "in_lang": 2,
+       "value": 1048
+      }
+     ],
+     "binary": [
+      {
+       "entry": "a.ai.tiny.cpp",
+       "path": "2026/01/a.ai.tiny.cpp",
+       "lang": "cpp",
+       "author": "ai",
+       "author_url": null,
+       "rank": 1,
+       "in_lang": 1,
+       "value": 33488,
+       "flags": "-std=c++23 -Os -nostdlib++ -fno-exceptions -fno-asynchronous-unwind-tables -Wl,-dead_strip",
+       "version": "g++-16 (Homebrew GCC 16.2.0) 16.2.0"
+      },
+      {
+       "entry": "a.ai.cpp",
+       "path": "2026/01/a.ai.cpp",
+       "lang": "cpp",
+       "author": "ai",
+       "author_url": null,
+       "rank": 2,
+       "in_lang": 2,
+       "value": 33744,
+       "flags": "-std=c++23 -O2",
+       "version": "g++-16 (Homebrew GCC 16.2.0) 16.2.0"
+      },
+      {
+       "entry": "a.ai.tiny.rs",
+       "path": "2026/01/a.ai.tiny.rs",
+       "lang": "rs",
+       "author": "ai",
+       "author_url": null,
+       "rank": 3,
+       "in_lang": 1,
+       "value": 286048,
+       "flags": "--edition 2024 -C opt-level=z -C panic=abort -C lto -C codegen-units=1 -C strip=symbols",
+       "version": "rustc 1.99.0 (b940084d7 2026-09-28) (Homebrew)"
+      },
+      {
+       "entry": "a.ai.rs",
+       "path": "2026/01/a.ai.rs",
+       "lang": "rs",
+       "author": "ai",
+       "author_url": null,
+       "rank": 4,
+       "in_lang": 2,
+       "value": 359496,
+       "flags": "--edition 2024 -C opt-level=3",
+       "version": "rustc 1.99.0 (b940084d7 2026-09-28) (Homebrew)"
+      },
+      {
+       "entry": "a.ai.tiny.go",
+       "path": "2026/01/a.ai.tiny.go",
+       "lang": "go",
+       "author": "ai",
+       "author_url": null,
+       "rank": 5,
+       "in_lang": 1,
+       "value": 1213616,
+       "flags": "-trimpath \"-ldflags=-s -w\"",
+       "version": "go version go1.27.1 darwin/arm64"
+      },
+      {
+       "entry": "a.ai.go",
+       "path": "2026/01/a.ai.go",
+       "lang": "go",
+       "author": "ai",
+       "author_url": null,
+       "rank": 6,
+       "in_lang": 2,
+       "value": 1621688,
+       "flags": "-trimpath \"-ldflags=-s -w\"",
+       "version": "go version go1.27.1 darwin/arm64"
+      }
+     ],
+     "free": [
+      {
+       "entry": "a.ai.bf",
+       "path": "2026/01/a.ai.bf",
+       "lang": "bf",
+       "author": "ai",
+       "author_url": null
+      }
+     ]
+    },
+    "b": {
+     "instructions": [
+      {
+       "entry": "b.ai.tiny.cpp",
+       "path": "2026/01/b.ai.tiny.cpp",
+       "lang": "cpp",
+       "author": "ai",
+       "author_url": null,
+       "rank": 1,
+       "in_lang": 1,
+       "value": 13201545,
+       "wall": 0.01,
+       "flags": "-std=c++23 -Os -nostdlib++ -fno-exceptions -fno-asynchronous-unwind-tables -Wl,-dead_strip",
+       "version": "g++-16 (Homebrew GCC 16.2.0) 16.2.0"
+      },
+      {
+       "entry": "b.ai.rs",
+       "path": "2026/01/b.ai.rs",
+       "lang": "rs",
+       "author": "ai",
+       "author_url": null,
+       "rank": 2,
+       "in_lang": 1,
+       "value": 16372806,
+       "wall": 0.01,
+       "flags": "--edition 2024 -C opt-level=3",
+       "version": "rustc 1.99.0 (b940084d7 2026-09-28) (Homebrew)"
+      },
+      {
+       "entry": "b.ai.tiny.rs",
+       "path": "2026/01/b.ai.tiny.rs",
+       "lang": "rs",
+       "author": "ai",
+       "author_url": null,
+       "rank": 3,
+       "in_lang": 2,
+       "value": 16758759,
+       "wall": 0.01,
+       "flags": "--edition 2024 -C opt-level=z -C panic=abort -C lto -C codegen-units=1 -C strip=symbols",
+       "version": "rustc 1.99.0 (b940084d7 2026-09-28) (Homebrew)"
+      },
+      {
+       "entry": "b.ai.tiny.go",
+       "path": "2026/01/b.ai.tiny.go",
+       "lang": "go",
+       "author": "ai",
+       "author_url": null,
+       "rank": 4,
+       "in_lang": 1,
+       "value": 18981532,
+       "wall": 0.01,
+       "flags": "-trimpath \"-ldflags=-s -w\"",
+       "version": "go version go1.27.1 darwin/arm64"
+      },
+      {
+       "entry": "b.ai.go",
+       "path": "2026/01/b.ai.go",
+       "lang": "go",
+       "author": "ai",
+       "author_url": null,
+       "rank": 5,
+       "in_lang": 2,
+       "value": 22643720,
+       "wall": 0.01,
+       "flags": "-trimpath \"-ldflags=-s -w\"",
+       "version": "go version go1.27.1 darwin/arm64"
+      },
+      {
+       "entry": "b.ai.sql",
+       "path": "2026/01/b.ai.sql",
+       "lang": "sql",
+       "author": "ai",
+       "author_url": null,
+       "rank": 6,
+       "in_lang": 1,
+       "value": 24236113,
+       "wall": 0.01,
+       "version": "sqlite3 3.51.0"
+      },
+      {
+       "entry": "b.ai.cpp",
+       "path": "2026/01/b.ai.cpp",
+       "lang": "cpp",
+       "author": "ai",
+       "author_url": null,
+       "rank": 7,
+       "in_lang": 2,
+       "value": 124088947,
+       "wall": 0.02,
+       "flags": "-std=c++23 -O2",
+       "version": "g++-16 (Homebrew GCC 16.2.0) 16.2.0"
+      },
+      {
+       "entry": "b.ai.py",
+       "path": "2026/01/b.ai.py",
+       "lang": "py",
+       "author": "ai",
+       "author_url": null,
+       "rank": 8,
+       "in_lang": 1,
+       "value": 147559657,
+       "wall": 0.03,
+       "version": "Python 3.15.2"
+      },
+      {
+       "entry": "b.me.py",
+       "path": "2026/01/b.me.py",
+       "lang": "py",
+       "author": "JonathanGun",
+       "author_url": "https://github.com/JonathanGun",
+       "rank": 9,
+       "in_lang": 2,
+       "value": 165782102,
+       "wall": 0.03,
+       "version": "Python 3.15.2"
+      },
+      {
+       "entry": "b.ai.golf.py",
+       "path": "2026/01/b.ai.golf.py",
+       "lang": "py",
+       "author": "ai",
+       "author_url": null,
+       "rank": 10,
+       "in_lang": 3,
+       "value": 314669415,
+       "wall": 0.04,
+       "version": "Python 3.15.2"
+      }
+     ],
+     "memory": [
+      {
+       "entry": "b.ai.tiny.cpp",
+       "path": "2026/01/b.ai.tiny.cpp",
+       "lang": "cpp",
+       "author": "ai",
+       "author_url": null,
+       "rank": 1,
+       "in_lang": 1,
+       "value": 1409024,
+       "version": "g++-16 (Homebrew GCC 16.2.0) 16.2.0"
+      },
+      {
+       "entry": "b.ai.tiny.rs",
+       "path": "2026/01/b.ai.tiny.rs",
+       "lang": "rs",
+       "author": "ai",
+       "author_url": null,
+       "rank": 2,
+       "in_lang": 1,
+       "value": 1523712,
+       "version": "rustc 1.99.0 (b940084d7 2026-09-28) (Homebrew)"
+      },
+      {
+       "entry": "b.ai.rs",
+       "path": "2026/01/b.ai.rs",
+       "lang": "rs",
+       "author": "ai",
+       "author_url": null,
+       "rank": 3,
+       "in_lang": 2,
+       "value": 1769472,
+       "version": "rustc 1.99.0 (b940084d7 2026-09-28) (Homebrew)"
+      },
+      {
+       "entry": "b.ai.sql",
+       "path": "2026/01/b.ai.sql",
+       "lang": "sql",
+       "author": "ai",
+       "author_url": null,
+       "rank": 4,
+       "in_lang": 1,
+       "value": 3096576,
+       "version": "sqlite3 3.51.0"
+      },
+      {
+       "entry": "b.ai.tiny.go",
+       "path": "2026/01/b.ai.tiny.go",
+       "lang": "go",
+       "author": "ai",
+       "author_url": null,
+       "rank": 5,
+       "in_lang": 1,
+       "value": 3866624,
+       "version": "go version go1.27.1 darwin/arm64"
+      },
+      {
+       "entry": "b.ai.go",
+       "path": "2026/01/b.ai.go",
+       "lang": "go",
+       "author": "ai",
+       "author_url": null,
+       "rank": 6,
+       "in_lang": 2,
+       "value": 4145152,
+       "version": "go version go1.27.1 darwin/arm64"
+      },
+      {
+       "entry": "b.ai.cpp",
+       "path": "2026/01/b.ai.cpp",
+       "lang": "cpp",
+       "author": "ai",
+       "author_url": null,
+       "rank": 7,
+       "in_lang": 2,
+       "value": 8912896,
+       "version": "g++-16 (Homebrew GCC 16.2.0) 16.2.0"
+      },
+      {
+       "entry": "b.ai.golf.py",
+       "path": "2026/01/b.ai.golf.py",
+       "lang": "py",
+       "author": "ai",
+       "author_url": null,
+       "rank": 8,
+       "in_lang": 1,
+       "value": 14336000,
+       "version": "Python 3.15.2"
+      },
+      {
+       "entry": "b.ai.py",
+       "path": "2026/01/b.ai.py",
+       "lang": "py",
+       "author": "ai",
+       "author_url": null,
+       "rank": 9,
+       "in_lang": 2,
+       "value": 14368768,
+       "version": "Python 3.15.2"
+      },
+      {
+       "entry": "b.me.py",
+       "path": "2026/01/b.me.py",
+       "lang": "py",
+       "author": "JonathanGun",
+       "author_url": "https://github.com/JonathanGun",
+       "rank": 10,
+       "in_lang": 3,
+       "value": 14925824,
+       "version": "Python 3.15.2"
+      }
+     ],
+     "bytes": [
+      {
+       "entry": "b.ai.golf.py",
+       "path": "2026/01/b.ai.golf.py",
+       "lang": "py",
+       "author": "ai",
+       "author_url": null,
+       "rank": 1,
+       "in_lang": 1,
+       "value": 78
+      },
+      {
+       "entry": "b.ai.py",
+       "path": "2026/01/b.ai.py",
+       "lang": "py",
+       "author": "ai",
+       "author_url": null,
+       "rank": 2,
+       "in_lang": 2,
+       "value": 192
+      },
+      {
+       "entry": "b.me.py",
+       "path": "2026/01/b.me.py",
+       "lang": "py",
+       "author": "JonathanGun",
+       "author_url": "https://github.com/JonathanGun",
+       "rank": 3,
+       "in_lang": 3,
+       "value": 229
+      },
+      {
+       "entry": "b.ai.sql",
+       "path": "2026/01/b.ai.sql",
+       "lang": "sql",
+       "author": "ai",
+       "author_url": null,
+       "rank": 4,
+       "in_lang": 1,
+       "value": 304
+      },
+      {
+       "entry": "b.ai.go",
+       "path": "2026/01/b.ai.go",
+       "lang": "go",
+       "author": "ai",
+       "author_url": null,
+       "rank": 5,
+       "in_lang": 1,
+       "value": 455
+      },
+      {
+       "entry": "b.ai.rs",
+       "path": "2026/01/b.ai.rs",
+       "lang": "rs",
+       "author": "ai",
+       "author_url": null,
+       "rank": 6,
+       "in_lang": 1,
+       "value": 573
+      },
+      {
+       "entry": "b.ai.tiny.go",
+       "path": "2026/01/b.ai.tiny.go",
+       "lang": "go",
+       "author": "ai",
+       "author_url": null,
+       "rank": 7,
+       "in_lang": 2,
+       "value": 762
+      },
+      {
+       "entry": "b.ai.cpp",
+       "path": "2026/01/b.ai.cpp",
+       "lang": "cpp",
+       "author": "ai",
+       "author_url": null,
+       "rank": 8,
+       "in_lang": 1,
+       "value": 782
+      },
+      {
+       "entry": "b.ai.tiny.cpp",
+       "path": "2026/01/b.ai.tiny.cpp",
+       "lang": "cpp",
+       "author": "ai",
+       "author_url": null,
+       "rank": 9,
+       "in_lang": 2,
+       "value": 995
+      },
+      {
+       "entry": "b.ai.tiny.rs",
+       "path": "2026/01/b.ai.tiny.rs",
+       "lang": "rs",
+       "author": "ai",
+       "author_url": null,
+       "rank": 10,
+       "in_lang": 2,
+       "value": 1069
+      }
+     ],
+     "binary": [
+      {
+       "entry": "b.ai.tiny.cpp",
+       "path": "2026/01/b.ai.tiny.cpp",
+       "lang": "cpp",
+       "author": "ai",
+       "author_url": null,
+       "rank": 1,
+       "in_lang": 1,
+       "value": 33488,
+       "flags": "-std=c++23 -Os -nostdlib++ -fno-exceptions -fno-asynchronous-unwind-tables -Wl,-dead_strip",
+       "version": "g++-16 (Homebrew GCC 16.2.0) 16.2.0"
+      },
+      {
+       "entry": "b.ai.cpp",
+       "path": "2026/01/b.ai.cpp",
+       "lang": "cpp",
+       "author": "ai",
+       "author_url": null,
+       "rank": 2,
+       "in_lang": 2,
+       "value": 33744,
+       "flags": "-std=c++23 -O2",
+       "version": "g++-16 (Homebrew GCC 16.2.0) 16.2.0"
+      },
+      {
+       "entry": "b.ai.tiny.rs",
+       "path": "2026/01/b.ai.tiny.rs",
+       "lang": "rs",
+       "author": "ai",
+       "author_url": null,
+       "rank": 3,
+       "in_lang": 1,
+       "value": 286048,
+       "flags": "--edition 2024 -C opt-level=z -C panic=abort -C lto -C codegen-units=1 -C strip=symbols",
+       "version": "rustc 1.99.0 (b940084d7 2026-09-28) (Homebrew)"
+      },
+      {
+       "entry": "b.ai.rs",
+       "path": "2026/01/b.ai.rs",
+       "lang": "rs",
+       "author": "ai",
+       "author_url": null,
+       "rank": 4,
+       "in_lang": 2,
+       "value": 359496,
+       "flags": "--edition 2024 -C opt-level=3",
+       "version": "rustc 1.99.0 (b940084d7 2026-09-28) (Homebrew)"
+      },
+      {
+       "entry": "b.ai.tiny.go",
+       "path": "2026/01/b.ai.tiny.go",
+       "lang": "go",
+       "author": "ai",
+       "author_url": null,
+       "rank": 5,
+       "in_lang": 1,
+       "value": 1213616,
+       "flags": "-trimpath \"-ldflags=-s -w\"",
+       "version": "go version go1.27.1 darwin/arm64"
+      },
+      {
+       "entry": "b.ai.go",
+       "path": "2026/01/b.ai.go",
+       "lang": "go",
+       "author": "ai",
+       "author_url": null,
+       "rank": 6,
+       "in_lang": 2,
+       "value": 1621688,
+       "flags": "-trimpath \"-ldflags=-s -w\"",
+       "version": "go version go1.27.1 darwin/arm64"
+      }
+     ],
+     "free": [
+      {
+       "entry": "b.ai.bf",
+       "path": "2026/01/b.ai.bf",
+       "lang": "bf",
+       "author": "ai",
+       "author_url": null
+      }
+     ]
+    }
+   }
+  }
+ }
+}

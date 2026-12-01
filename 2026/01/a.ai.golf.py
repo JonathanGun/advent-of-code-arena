@@ -1,0 +1,1 @@
+t=open(0).read().split();print(eval('*'.join(sorted(set(t),key=t.count)[-3:])))
