@@ -1,0 +1,55 @@
+# Contributing
+
+Anyone can put a solution on the boards. A contribution is one or more entry files in a
+pull request. The maintainer runs the scoring, so you don't need to commit any results.
+
+## Submit an entry
+
+1. Fork the repository and clone your fork.
+2. Solve the puzzle and save your solution as
+   `<year>/<DD>/<part>.<your-github-username>[.<tag>].<ext>`, for example
+   `2026/01/a.octocat.py` or `2026/01/b.octocat.golf.py`.
+   - `part` is `a` or `b`. Each part is its own file.
+   - `tag` is optional free text, for when you have several entries in one language
+     (`fast`, `golf`, `tiny`).
+   - `me` and `ai` are reserved author names.
+   - The extension must be one of the languages listed in the [README](README.md#languages).
+3. Follow the contract: read the whole puzzle input from **stdin** and print **only the
+   answer** on stdout.
+4. Test it on your own puzzle input. Put your `input` and `answers` files in the day
+   folder; both are gitignored, so they won't end up in your PR. Then run:
+
+   ```sh
+   python3 score.py 2026/01/a.octocat.py
+   ```
+
+   `score.py` needs macOS. On other systems, check the answer by hand, e.g.
+   `python3 2026/01/a.octocat.py < 2026/01/input`.
+5. Open a pull request that adds only your entry files. Do not commit `input`, `answers`,
+   `results.json` or `RESULTS.md`.
+
+## What happens next
+
+- **Review.** Your code will run on the maintainer's machine, so it gets read first. Golfed
+  code is welcome. Obfuscated code, network access, reading any file other than stdin, or
+  anything that looks unsafe gets the PR closed.
+- **Scoring.** After merging, the maintainer runs `score.py` with his own puzzle input. If
+  your entry produces his accepted answer too, it appears on the boards with your GitHub
+  username linked to your profile. If it doesn't, you'll hear about it in the PR.
+- **Numbers.** Every official number is measured on the maintainer's machine, so it won't
+  match what your machine reports. That keeps all entries comparable.
+
+## Rules
+
+- Submit your own work. AI-written entries go under the reserved `ai` author, and only the
+  maintainer adds those.
+- No hardcoded answers, no network access, no reading files from disk. Your solution should
+  work for any player's input.
+- Entries are spoilers by nature. Don't open PRs for a puzzle before it unlocks.
+- By contributing, you agree to release your entry under the repository's
+  [MIT License](LICENSE).
+
+## Improving the runner
+
+Issues and pull requests for `score.py` are welcome too. Keep it a single file that uses
+only the Python standard library, and run `python3 selftest.py` before you open the PR.

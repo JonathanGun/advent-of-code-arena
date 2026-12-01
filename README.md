@@ -1,0 +1,125 @@
+# advent-of-code-arena
+
+Advent of Code, golfed on every metric I can measure.
+
+An AI can solve an Advent of Code puzzle in seconds, so solving it is no longer the
+interesting part. Here every puzzle becomes several competitions, each decided by one
+number where lower wins: how many CPU instructions the solution retires, its peak memory,
+its source size. Entries come from me, from an AI, and from anyone who sends a pull
+request, in any supported language.
+
+[Contributing](CONTRIBUTING.md) · [License](LICENSE)
+
+## The scored track
+
+Every passing entry appears on every board that applies to it, so each board has its own
+winner: a golfed one-liner tops Source bytes and a careful solution tops Instructions.
+
+| Board | What is measured | Applies to |
+|---|---|---|
+| Instructions | "instructions retired" from macOS `/usr/bin/time -l` | every scored entry |
+| Peak memory | "maximum resident set size" from the same run | every scored entry |
+| Source bytes | exact file size, nothing trimmed | every scored entry |
+
+Wall time is shown next to instructions but never ranked, because it changes from run to
+run. Instruction counts are steady, so speed is ranked by those.
+
+Boards exist per day and per part. Each board ranks every language together (`#`) and
+every language on its own (`in lang`). An interpreted language carries its interpreter's
+startup (an empty Python script already retires about 145 million instructions), so
+compare across languages with that in mind.
+
+## Languages
+
+| Extension | Language | Run |
+|---|---|---|
+| `.py` | Python 3 | `python3 entry.py < input` |
+
+## Quick start
+
+Requirements: macOS (the numbers come from its `/usr/bin/time -l`) and Python 3. Nothing
+to install: `score.py` is one file that uses only the standard library.
+
+```sh
+python3 score.py                    # score every day of the current year
+python3 score.py 2026 1             # score one day
+python3 score.py 2026/01/a.me.py    # re-measure one entry and print all its numbers
+python3 score.py 2026 --force       # re-measure everything, ignoring the cache
+python3 selftest.py                 # check score.py itself
+```
+
+Each run updates `<year>/results.json` and regenerates `<year>/RESULTS.md`. It exits
+non-zero if any entry failed.
+
+## Writing an entry
+
+An entry is one file:
+
+```
+<year>/<DD>/<part>.<author>[.<tag>].<ext>
+
+2026/01/a.me.py          part a, my solution
+2026/01/b.me.golf.py     part b, my golfed variant (the tag is free text)
+2026/01/a.ai.py          part a, written by an AI
+2026/01/a.octocat.py     part a, contributed by GitHub user octocat
+```
+
+- `part` is `a` or `b`. The two parts are separate entries.
+- `author` is `me` (the maintainer, [JonathanGun](https://github.com/JonathanGun)), `ai`,
+  or a contributor's GitHub username. The boards link each author to their GitHub profile.
+- `tag` is optional and lets one author have several entries in one language.
+- The language comes from the extension.
+
+The contract: **read the puzzle input on stdin and print only the answer on stdout.**
+Entries are copied to `build/` and run from there, so reading `input` from disk does not
+work.
+
+## How scoring works
+
+1. `score.py` finds every entry in the day folders and runs it with the day's `input` on
+   stdin.
+2. The output, stripped of surrounding whitespace, must equal the matching line of
+   `answers` (line 1 is part a, line 2 is part b). An entry that fails, crashes, or runs
+   past 60 seconds never appears on a board.
+3. Only passing entries get a record in `results.json`: the file's sha256, the tool
+   version and the numbers. An unchanged entry is not run again; `--force` re-runs
+   everything. If you fix a typo in `answers`, use `--force`, because cached records are
+   not re-checked.
+4. `RESULTS.md` is regenerated from `results.json` on every run.
+
+All official numbers come from the maintainer's machine (macOS on Apple silicon) and the
+maintainer's puzzle input, so every entry is measured under the same conditions.
+
+## Fair play
+
+- **Inputs and answers are never committed.** Advent of Code asks players not to share
+  their inputs, so `input` and `answers` are in `.gitignore`. `results.json` and
+  `RESULTS.md` never contain program output.
+- **AI entries come only after my own solve** for that part, so the AI can't spoil the
+  puzzle for me. This is a promise, not something the tooling enforces.
+- Hardcoded answers, network access and reading files other than stdin are not allowed.
+
+## Repository layout
+
+```
+score.py            the runner: one file, Python stdlib only
+selftest.py         end-to-end checks for score.py
+<year>/
+  RESULTS.md        generated boards, committed
+  results.json      raw measurements, committed
+  <DD>/
+    input           your puzzle input (gitignored)
+    answers         accepted answers, line 1 = part a, line 2 = part b (gitignored)
+    a.me.py ...     entries
+docs/design.md      why the arena works the way it does
+```
+
+## Contributing
+
+Pull requests with new entries are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) for
+how to name, test and submit one, and what happens after you open the PR.
+
+## License
+
+[MIT](LICENSE). Advent of Code puzzles and inputs belong to
+[Eric Wastl](https://adventofcode.com/about) and are not part of this repository.

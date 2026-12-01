@@ -1,0 +1,243 @@
+#!/usr/bin/env python3
+"""advent-of-code-arena runner.
+
+    python3 score.py [year] [day] [--force]   score a year (default: this year), or one day
+    python3 score.py <entry path>             re-measure one entry, e.g. 2026/01/a.me.py
+
+Python stdlib only. macOS only: the numbers come from `/usr/bin/time -l`.
+"""
+import datetime
+import hashlib
+import json
+import os
+import re
+import shutil
+import signal
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+TIMEOUT = 60  # seconds per entry
+OWNER = "JonathanGun"  # the GitHub user behind the `me` author
+ENTRY = re.compile(r"^([ab])\.([A-Za-z0-9-]+)(?:\.(.+))?\.([^.]+)$")
+
+LANGS = {
+    "py": {"name": "Python", "run": ["python3", "{src}"], "version": ["python3", "--version"]},
+}
+
+# (record key, board title, extra columns shown when any row on the board has them)
+METRICS = [
+    ("instructions", "Instructions", ["wall", "version"]),
+    ("memory", "Peak memory (bytes)", ["version"]),
+    ("bytes", "Source bytes", []),
+]
+
+
+class EntryError(Exception):
+    pass
+
+
+def expand(argv, **subs):
+    out = []
+    for arg in argv:
+        for k, v in subs.items():
+            arg = arg.replace("{" + k + "}", str(v))
+        out.append(arg)
+    return out
+
+
+_versions = {}
+
+
+def version(ext):
+    if ext not in _versions:
+        p = subprocess.run(LANGS[ext]["version"], capture_output=True, text=True)
+        _versions[ext] = (p.stdout or p.stderr).splitlines()[0].strip()
+    return _versions[ext]
+
+
+def measure(cmd, stdin_path, cwd):
+    """Run cmd under /usr/bin/time -l with the input on stdin. Returns stdout and the numbers."""
+    with tempfile.TemporaryDirectory() as tmp, open(stdin_path, "rb") as fin:
+        report = Path(tmp) / "time"
+        # The report goes to its own file so an entry's stderr can't corrupt it.
+        p = subprocess.Popen(["/usr/bin/time", "-l", "-o", report, *cmd], stdin=fin,
+                             stdout=subprocess.PIPE, stderr=subprocess.PIPE, cwd=cwd,
+                             start_new_session=True)
+        try:
+            out, err = p.communicate(timeout=TIMEOUT)
+        except subprocess.TimeoutExpired:
+            os.killpg(p.pid, signal.SIGKILL)  # kill time *and* the entry under it
+            p.communicate()
+            raise EntryError(f"timed out after {TIMEOUT} s")
+        if p.returncode:
+            tail = err.decode(errors="replace").strip().splitlines()[-1:]
+            raise EntryError(f"exit code {p.returncode}" + (f": {tail[0]}" if tail else ""))
+        text = report.read_text()
+    return out.decode(errors="replace"), {
+        "instructions": int(re.search(r"(\d+)\s+instructions retired", text)[1]),
+        "memory": int(re.search(r"(\d+)\s+maximum resident set size", text)[1]),
+        "wall": float(re.search(r"([\d.]+) real", text)[1]),
+    }
+
+
+def run_entry(src, ext, stdin_path, work):
+    """Copy the entry into work/ and run it from there, so `input` isn't reachable by a relative path."""
+    work.mkdir(parents=True, exist_ok=True)
+    copy = work / src.name
+    shutil.copyfile(src, copy)
+    out, rec = measure(expand(LANGS[ext]["run"], src=copy.name), stdin_path, work)
+    rec["bytes"] = src.stat().st_size
+    return out, rec
+
+
+def summary(rec):
+    parts = [f"{k} {rec[k]:,}" for k, _, _ in METRICS if k in rec]
+    if "wall" in rec:
+        parts.append(f"wall {rec['wall']:.2f} s")
+    return " · ".join(parts) or "solved"
+
+
+def score_day(year_dir, day, results, force=False, only=None):
+    """Score one day folder in place in `results`. Returns False if any entry failed."""
+    day_dir = year_dir / day
+    answers_path, stdin_path = day_dir / "answers", day_dir / "input"
+    answers = [s.strip() for s in answers_path.read_text().splitlines()] if answers_path.exists() else []
+    ok, seen = True, set()
+    for src in sorted(day_dir.iterdir()):
+        name = src.name
+        if not src.is_file() or name in ("input", "answers") or name.startswith(".") or name.endswith(".md"):
+            continue
+        m = ENTRY.match(name)
+        if not m or m[4] not in LANGS:
+            print(f"{day}/{name}  warning: not an entry, want <a|b>.<author>[.<tag>].<ext>"
+                  f" with ext one of: {' '.join(LANGS)}")
+            continue
+        key = f"{day}/{name}"
+        seen.add(key)
+        if only and src.resolve() != only:
+            continue
+        sha = hashlib.sha256(src.read_bytes()).hexdigest()
+        old = results.get(key)
+        if old and old["sha256"] == sha and not force:
+            print(f"{key}  cached")
+            continue
+        results.pop(key, None)  # a changed entry keeps no record unless it passes again
+        part = "ab".index(m[1])
+        want = answers[part] if part < len(answers) else ""
+        if not want or not stdin_path.exists():
+            print(f"{key}  pending (no {'input' if want else 'answer for part ' + m[1]} yet)")
+            continue
+        try:
+            out, rec = run_entry(src, m[4], stdin_path, year_dir.parent / "build" / year_dir.name / day)
+            got = out.strip()
+            if got != want:
+                raise EntryError(f"wrong answer (got {got[:60]!r}, want {want!r})")
+        except EntryError as e:
+            print(f"{key}  FAIL: {e}")
+            ok = False
+            continue
+        results[key] = {"sha256": sha, "version": version(m[4]), **rec}
+        print(f"{key}  ok  {summary(rec)}")
+    if not only:
+        for key in [k for k in results if k.startswith(day + "/") and k not in seen]:
+            del results[key]
+    return ok
+
+
+# ---------------------------------------------------------------- RESULTS.md
+
+def parse_key(key):
+    day, name = key.split("/")
+    part, author, tag, ext = ENTRY.match(name).groups()
+    return day, part, author, ext
+
+
+def author_cell(author):
+    if author == "ai":
+        return "ai"
+    user = OWNER if author == "me" else author
+    return f"[{user}](https://github.com/{user})"
+
+
+def cell(col, rec):
+    v = rec.get(col, "")
+    if col == "wall":
+        return f"{v:.2f} s"
+    return str(v).replace("|", "\\|")
+
+
+def render_board(metric, title, extras, board):
+    board.sort(key=lambda kr: (kr[1][metric], kr[0]))
+    cols = [c for c in extras if any(c in rec for _, rec in board)]
+    lines = [f"**{title}**", "",
+             "| # | in lang | entry | author | lang | " + " | ".join([title.split(" (")[0].lower()] + cols) + " |",
+             "|--:|--:|---|---|---|--:|" + "".join("--:|" if c == "wall" else "---|" for c in cols)]
+    for key, rec in board:
+        day, part, author, ext = parse_key(key)
+        v = rec[metric]
+        rank = 1 + sum(r[metric] < v for _, r in board)
+        in_lang = 1 + sum(r[metric] < v for k, r in board if parse_key(k)[3] == ext)
+        row = [str(rank), str(in_lang), key.split("/")[1], author_cell(author), LANGS[ext]["name"], f"{v:,}"]
+        lines.append("| " + " | ".join(row + [cell(c, rec) for c in cols]) + " |")
+    return lines + [""]
+
+
+def render(year, results):
+    lines = [f"# Advent of Code {year}", "",
+             "Generated by `score.py` from `results.json`, so don't edit it by hand. Lower wins on every",
+             "board. `#` ranks across all languages, `in lang` within the entry's language. Wall time",
+             "is shown but never ranked. Every number comes from the maintainer's machine (macOS on",
+             "Apple silicon) through `/usr/bin/time -l`, on the maintainer's puzzle input.", ""]
+    groups = {}
+    for key, rec in results.items():
+        day, part, _, _ = parse_key(key)
+        groups.setdefault((day, part), []).append((key, rec))
+    if not groups:
+        lines += ["No solved entries yet.", ""]
+    shown_day = None
+    for day, part in sorted(groups):
+        if day != shown_day:
+            lines += [f"## Day {day}", ""]
+            shown_day = day
+        lines += [f"### Part {part}", ""]
+        for metric, title, extras in METRICS:
+            board = [kr for kr in groups[day, part] if metric in kr[1]]
+            if board:
+                lines += render_board(metric, title, extras, board)
+    return "\n".join(lines).rstrip() + "\n"
+
+
+# ---------------------------------------------------------------- main
+
+def main(argv):
+    force = "--force" in argv
+    args = [a for a in argv if a != "--force"]
+    only = None
+    if len(args) == 1 and Path(args[0]).is_file():
+        only = Path(args[0]).resolve()
+        year_dir, days, force = only.parent.parent, [only.parent.name], True
+    else:
+        year_dir = ROOT / (args[0] if args else str(datetime.date.today().year))
+        days = [f"{int(args[1]):02d}"] if len(args) > 1 else None
+    if not year_dir.is_dir():
+        sys.exit(f"no {year_dir.name}/ folder")
+    all_days = sorted(d.name for d in year_dir.iterdir() if d.is_dir() and re.fullmatch(r"\d\d", d.name))
+    for day in days or []:
+        if day not in all_days:
+            sys.exit(f"no {year_dir.name}/{day}/ folder")
+    results_path = year_dir / "results.json"
+    results = json.loads(results_path.read_text()) if results_path.exists() else {}
+    if days is None:  # a full run also forgets day folders that are gone
+        days = all_days
+        results = {k: v for k, v in results.items() if k.split("/")[0] in all_days}
+    ok = all([score_day(year_dir, day, results, force, only) for day in days])
+    results_path.write_text(json.dumps(results, indent=1, sort_keys=True) + "\n")
+    (year_dir / "RESULTS.md").write_text(render(year_dir.name, results))
+    return 0 if ok else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

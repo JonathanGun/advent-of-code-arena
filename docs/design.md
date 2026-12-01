@@ -1,0 +1,155 @@
+# advent-of-code-arena: design
+
+Repo name: `advent-of-code-arena` (Jonathan's pick).
+GitHub description: "Advent of Code, golfed on every metric I can measure."
+
+## Intent
+
+Jonathan solves Advent of Code every year. Beyond solving it himself, he wants each
+puzzle to become several competitions, every one scored by a single number that is
+pushed down (or up): his own solution, an AI's solution, the fastest per language and
+overall, the shortest per language and overall. Absurd entries (Brainfuck, Piet) form a
+second, free track: they only have to solve the puzzle, with no number to push. The repo must work unchanged next year: a new
+December means a new year folder and nothing else.
+
+## Goals
+
+- Every entry is tagged with author (`me` for Jonathan, `ai`, or a contributor's GitHub
+  username), language, day and part.
+- An entry only counts if its output matches the accepted answer.
+- Two tracks (changed 2026-12-01 at Jonathan's request):
+  - **Scored track:** Python, C++, Rust, Go, SQL. Boards per day and part, per metric: one
+    global (all languages) and one per language. `me` and `ai` entries share the same
+    boards, with an author column.
+  - **Free track:** Brainfuck and Piet. No metric and no board: a correct entry is listed
+    as solved. For Piet the aim is a beautiful image (symmetry and so on), judged by eye,
+    so `RESULTS.md` embeds the image. For Brainfuck the aim is just to solve it.
+- Metrics in v1 (scored track only):
+
+| Metric | How it is measured | Better | Applies to |
+|---|---|---|---|
+| Instructions | `/usr/bin/time -l` → "instructions retired" | lower | every scored-track entry |
+| Peak memory | `/usr/bin/time -l` → "maximum resident set size" | lower | same as above |
+| Wall time | `/usr/bin/time -l` → "real" | shown only, not ranked (too noisy) | same as above |
+| Source bytes | exact file size, no trimming | lower | text entries |
+| Binary size | size of the binary from the entry's build, after a final `strip` | lower | compiled languages (C++, Rust, Go) |
+
+Free-track entries are not measured: instructions and memory would measure the
+interpreter, not the entry. AI attempts was dropped as a metric on 2026-12-01.
+
+## Non-goals
+
+- A hosted leaderboard or an automated submission pipeline. Others may submit entries by
+  pull request (added 2026-12-01): the maintainer reviews the code, scores it on his own
+  machine and input, and commits the results. Each entry is credited by GitHub username
+  in the author column.
+- Linux support. The runner parses macOS `/usr/bin/time -l` output.
+  Ceiling: on Linux, swap in `perf stat -e instructions` and `/usr/bin/time -v`.
+- Fetching inputs automatically. Paste them in by hand.
+- Migrating past years from Competitive-Programming-Archive.
+- A custom web UI. The generated markdown is the site: GitHub Pages renders it with its
+  built-in Jekyll (added 2026-12-01, to showcase the boards, the solutions and the Piet
+  images).
+
+## Anti-goals (failure even if it technically works)
+
+- The tooling costs more of December than the puzzles do. One runner file, stdlib only.
+- A wrong answer shows up on a board.
+- An input or answer file gets committed. AoC asks players not to share inputs.
+- Ranking by wall-clock time, which changes run to run.
+
+## Constraints
+
+- macOS on Apple silicon. `/usr/bin/time -l` reports instructions retired and max RSS
+  (verified on day 1: 279,896,127 instructions, 18.9 MB RSS for a trivial Python script,
+  almost all of it interpreter startup; this is why per-language boards matter).
+- Installed today: python3, Homebrew GCC (the CP archive Makefile needs it), rustc, go,
+  hyperfine, and sqlite3 (bundled with macOS). Not installed: any Brainfuck or Piet interpreter.
+- Day count per year is not fixed (2025 had 12). The runner reads whatever day folders exist.
+
+## Approaches considered
+
+1. **One Python runner script plus a generated `RESULTS.md` per year.** Fits his existing
+   Python habit, no infrastructure, and next year needs nothing new. **Picked** (my call:
+   he asked to wrap up and handed over the how).
+2. **Make targets in the style of the CP archive Makefile.** Fine for building, awkward
+   for parsing `time` output and writing tables. Rejected.
+3. **Hosted leaderboard with submissions.** Only needed if others compete. Rejected for
+   solo.
+
+## Decided design
+
+**Repo layout**
+
+```
+advent-of-code-arena/
+  README.md        rules for each track (what counts, how it is measured)
+  score.py         the runner, stdlib only
+  _config.yml      GitHub Pages (Jekyll) theme and excludes
+  index.md         generated: site home, one link per year
+  2026/
+    RESULTS.md     generated, committed
+    01/
+      input        gitignored
+      answers      gitignored: line 1 = part a, line 2 = part b
+      a.me.py      part a, my solution
+      a.ai.py      part a, AI solution
+      a.me.golf.py part a, my golf variant (tag after the author is free text)
+      b.me.rs
+      a.me.bf
+      a.me.png     Piet
+```
+
+- File name: `<part>.<author>[.<tag>].<ext>`. Language comes from the extension.
+  The tag allows several entries per author and language (a fast one and a golf one).
+- Contract: every entry reads the puzzle input on stdin and prints only the answer
+  on stdout. Part a and part b are separate entries.
+- The language table (extension → compiler, default flags, run command) is a dict inside
+  `score.py`. A compiled entry may replace the default flags with its own first line,
+  e.g. `// build: -std=c++23 -Os`. Changed 2026-12-01: flags are part of the challenge,
+  because with fixed flags binary size mostly measures the language runtime. The line
+  counts toward source bytes, and the flags used are shown on the boards. The compiler
+  stays fixed per language. Compile time is never measured.
+- `answers` holds what the AoC site accepted. He fills it in after submitting.
+- Runner usage: `score.py [year] [day]`. With no arguments it runs the current year,
+  every day. For each entry it builds, runs, checks the answer and measures.
+  `score.py <entry path>` measures just that entry, always fresh, and prints all its
+  numbers, for iterating on one entry.
+- Stored results (my call, settled after the builder review): raw measurements live in
+  a committed `<year>/results.json`, one record per entry, keyed by entry path and
+  holding a hash of the entry file plus the tool version used. A run measures only
+  entries whose file hash changed or that have no record yet, unless `--force` is given.
+  Running one day leaves the other days' records alone. `RESULTS.md` is always fully
+  regenerated from `results.json`. This keeps reruns fast (Brainfuck through a Python
+  interpreter is slow) and keeps `RESULTS.md` from changing because of run-to-run noise.
+- Tool versions are stored per record, not in one header, because a compiler upgrade
+  mid-December would make a single header wrong. `RESULTS.md` shows each entry's version.
+- Brainfuck semantics: 8-bit wrapping cells, tape unbounded to the right, EOF reads 0.
+  The interpreter lives in `score.py`.
+- Piet: any codel size. The interpreter works it out from the image.
+- SQL is the wrong-tool language (added 2026-12-01): plain-text `.sql` run by the
+  `sqlite3` CLI that ships with macOS, so nothing to install. The entry reads the input
+  with `readfile('/dev/stdin')`. Integers are 64-bit, and recursive CTEs make it a full
+  language. It runs natively, so it is measured like Python and sits on the scored
+  boards. Picked over jq, whose math is in doubles and can silently round answers past
+  2^53, and over a spreadsheet, whose text format (`.fods`) needs LibreOffice installed.
+- AI entries: no note file and no attempt count (dropped 2026-12-01). The model can go in
+  the free-text tag, e.g. `a.ai.opus.py`. He runs the AI only after his own solve, so it
+  can't spoil his. This rule goes in the README and is not enforced.
+- His 2026 day 1 (`Competitive-Programming-Archive/adventofcode/2026/1.py`, untracked
+  there) moves to the new repo as `2026/01/a.me.py` / `b.me.py`, converted to the
+  stdin/stdout contract.
+
+## Left to the builder
+
+- Piet interpreter: use an existing one or write a small one. It only has to produce the
+  output.
+- Exact layout of the `RESULTS.md` tables.
+- Run timeout per entry.
+
+## Ideas parked for later
+
+Distinct characters used, token count, the largest generated input solved in 1 second,
+time from puzzle unlock, wrong submissions, solving at compile time, other esolangs
+for the free track (Befunge, Whitespace, Shakespeare), more wrong-tool solutions (spreadsheet, regex,
+TypeScript types; SQL made it into v1), and a board across all years.
