@@ -38,14 +38,15 @@ every language on its own (`in lang`). An interpreted language includes its inte
 startup (an empty Python script already retires about 145 million instructions), so
 compare across languages with that in mind.
 
-## The free track
+## Esoteric
 
 Some languages turn every number into a measurement of the interpreter rather than the
 entry. Those get no board. An entry only has to print the right answer, and then it is
-listed as solved under its day and part. For Brainfuck, getting there is the whole
-challenge. A Piet program is also a picture, so the aim there is a good-looking one
-(symmetry, patterns, a drawing that happens to run), judged by eye: the results page shows
-every solved Piet image.
+listed as solved under its day and part. For Brainfuck and Befunge, getting there is the
+whole challenge. A Piet program is also a picture, so the aim there is a good-looking one
+(symmetry, patterns, a drawing that happens to run), judged by eye: the website shows every
+solved Piet image, and 🅿🅸🅴🆃 is the same language written in emoji, so it can be pasted
+anywhere as text. A Shakespeare entry is a play, so make it a good read.
 
 ## Languages
 
@@ -61,8 +62,11 @@ every solved Piet image.
 | `.vy` | [Vyxal](https://github.com/Vyxal/Vyxal) 2, golfing; Source bytes only | (not compiled) | `vyxal entry.vy □a` (stdin lines as one list) |
 | `.jelly` | [Jelly](https://github.com/DennisMitchell/jellylanguage), golfing; Source bytes only | (not compiled) | `jelly fu entry.jelly '<stdin as a string>'` |
 | `.05ab1e` | [05AB1E](https://github.com/Adriandmen/05AB1E), golfing; Source bytes only | (not compiled) | `osabie entry.05ab1e` |
-| `.bf` | Brainfuck, free track | (not compiled) | interpreter inside `score.py` |
-| `.png` | [Piet](https://www.dangermouse.net/esoteric/piet.html), free track | (not compiled) | interpreter inside `score.py` |
+| `.bf` | Brainfuck, esoteric | (not compiled) | interpreter inside `score.py` |
+| `.png` | [Piet](https://www.dangermouse.net/esoteric/piet.html), esoteric | (not compiled) | interpreter inside `score.py` |
+| `.piet` | [🅿🅸🅴🆃](https://esolangs.org/wiki/%F0%9F%85%BF%F0%9F%85%B8%F0%9F%85%B4%F0%9F%86%83) (Piet in emoji), esoteric | (not compiled) | interpreter inside `score.py` |
+| `.b93` | [Befunge-93](https://esolangs.org/wiki/Befunge), esoteric | (not compiled) | interpreter inside `score.py` |
+| `.spl` | [Shakespeare](https://esolangs.org/wiki/Shakespeare), esoteric | (not compiled) | `shakespeare run entry.spl` ([shakespearelang](https://pypi.org/project/shakespearelang/), `uv tool install shakespearelang`) |
 
 SQL is the "wrong tool" language: no install, plain-text source, 64-bit integers, and
 recursive CTEs make it a full programming language.
@@ -190,6 +194,37 @@ leaves room:
 - `in(number)` skips whitespace and reads an optionally signed integer. `in(char)` reads
   one character.
 
+### 🅿🅸🅴🆃 entries
+
+Piet with one emoji per codel, run by the same interpreter with the same rules. Hearts are
+light, circles normal, squares dark, and the hues follow Piet's order using red, orange,
+yellow, green, blue and purple emoji:
+
+| | red | yellow | green | cyan | blue | magenta |
+|---|---|---|---|---|---|---|
+| light | ❤ | 🧡 | 💛 | 💚 | 💙 | 💜 |
+| normal | 🔴 | 🟠 | 🟡 | 🟢 | 🔵 | 🟣 |
+| dark | 🟥 | 🟧 | 🟨 | 🟩 | 🟦 | 🟪 |
+
+White is ⚪ (or 🤍 ⬜), black is ⚫ (or 🖤 ⬛). Every row needs the same number of emoji, and
+any other character is an error.
+
+### Befunge entries
+
+Befunge-93, with these choices where the spec leaves room or is too small:
+
+- Stack and cells hold integers of any size, and `p`/`g` reach any coordinate. The IP wraps
+  at the 80×25 field, or at the program's size if it is larger. `g` off the field reads 0.
+- Popping an empty stack gives 0. `/` and `%` round down, and give 0 when dividing by zero.
+- `&` skips whitespace and reads an integer, `~` reads a character, and both push -1 at the
+  end of the input. `.` prints the number followed by a space.
+
+### Shakespeare entries
+
+The play runs on [shakespearelang](https://shakespearelang.com/) (`shakespeare run`).
+`Listen to your heart` fails at the end of the input but `Open your mind` returns -1 there,
+so read the first character of a line with `Open your mind` to see whether input remains.
+
 ## How scoring works
 
 1. `score.py` finds every entry in the day folders, builds it if needed, and runs it 3
@@ -206,7 +241,8 @@ leaves room:
 4. `RESULTS.md` and `boards.json` are regenerated from `results.json` on every run.
    [The website](https://jonathangun.github.io/advent-of-code-arena/) is a static
    `index.html` that reads `boards.json`: pick a season and a day, then one tab per board
-   (each showing its best value) plus the free track, Part A above Part B. The `lang` column
+   (each showing its best value) plus the esoteric tab, Part A above Part B. Click a row for
+   its details, its code (Source bytes entries under 1000 bytes) and a link to the source. The `lang` column
    header filters by language, each author has a profile (`#@name`) with stats and
    achievements, and the **submit** button turns a solution into a pull request. There is no
    server: GitHub Pages serves the files on every push to `main`.

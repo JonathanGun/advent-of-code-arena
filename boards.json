@@ -113,6 +113,21 @@
    "name": "Piet",
    "free": true,
    "boards": []
+  },
+  "piet": {
+   "name": "\ud83c\udd7f\ud83c\udd78\ud83c\udd74\ud83c\udd83",
+   "free": true,
+   "boards": []
+  },
+  "b93": {
+   "name": "Befunge",
+   "free": true,
+   "boards": []
+  },
+  "spl": {
+   "name": "Shakespeare",
+   "free": true,
+   "boards": []
   }
  },
  "years": {
@@ -479,6 +494,15 @@
      ],
      "free": [
       {
+       "entry": "a/ai/baseline.b93",
+       "name": "baseline",
+       "path": "2026/01/a/ai/baseline.b93",
+       "lang": "b93",
+       "author": "joegun",
+       "author_url": "https://github.com/JonathanGun",
+       "ai": true
+      },
+      {
        "entry": "a/ai/baseline.bf",
        "name": "baseline",
        "path": "2026/01/a/ai/baseline.bf",
@@ -488,10 +512,28 @@
        "ai": true
       },
       {
+       "entry": "a/ai/baseline.piet",
+       "name": "baseline",
+       "path": "2026/01/a/ai/baseline.piet",
+       "lang": "piet",
+       "author": "joegun",
+       "author_url": "https://github.com/JonathanGun",
+       "ai": true
+      },
+      {
        "entry": "a/ai/baseline.png",
        "name": "baseline",
        "path": "2026/01/a/ai/baseline.png",
        "lang": "png",
+       "author": "joegun",
+       "author_url": "https://github.com/JonathanGun",
+       "ai": true
+      },
+      {
+       "entry": "a/ai/baseline.spl",
+       "name": "baseline",
+       "path": "2026/01/a/ai/baseline.spl",
+       "lang": "spl",
        "author": "joegun",
        "author_url": "https://github.com/JonathanGun",
        "ai": true
@@ -859,6 +901,15 @@
      ],
      "free": [
       {
+       "entry": "b/ai/baseline.b93",
+       "name": "baseline",
+       "path": "2026/01/b/ai/baseline.b93",
+       "lang": "b93",
+       "author": "joegun",
+       "author_url": "https://github.com/JonathanGun",
+       "ai": true
+      },
+      {
        "entry": "b/ai/baseline.bf",
        "name": "baseline",
        "path": "2026/01/b/ai/baseline.bf",
@@ -868,10 +919,28 @@
        "ai": true
       },
       {
+       "entry": "b/ai/baseline.piet",
+       "name": "baseline",
+       "path": "2026/01/b/ai/baseline.piet",
+       "lang": "piet",
+       "author": "joegun",
+       "author_url": "https://github.com/JonathanGun",
+       "ai": true
+      },
+      {
        "entry": "b/ai/baseline.png",
        "name": "baseline",
        "path": "2026/01/b/ai/baseline.png",
        "lang": "png",
+       "author": "joegun",
+       "author_url": "https://github.com/JonathanGun",
+       "ai": true
+      },
+      {
+       "entry": "b/ai/baseline.spl",
+       "name": "baseline",
+       "path": "2026/01/b/ai/baseline.spl",
+       "lang": "spl",
        "author": "joegun",
        "author_url": "https://github.com/JonathanGun",
        "ai": true

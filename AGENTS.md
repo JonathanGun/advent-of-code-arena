@@ -3,9 +3,9 @@
 Advent of Code, but I'm bored because AI can just solve it in fraction of seconds. So I invented more metrics to achieve
 
 Every AoC puzzle becomes several competitions, each scored by one number where lower
-wins: instructions, peak memory, source bytes, compiled binary size. Brainfuck and Piet
-form a free track: they only have to solve it (Piet should also look good), so they are
-listed as solved, not ranked. Entries come from me (`me`), an AI (`ai`), or a
+wins: instructions, peak memory, source bytes, compiled binary size. Esoteric languages
+(Brainfuck, Piet, 🅿🅸🅴🆃, Befunge, Shakespeare) only have to solve it (Piet should also look
+good, a play should read well), so they are listed as solved, not ranked. Entries come from me (`me`), an AI (`ai`), or a
 contributor (their GitHub username, by pull request), in any language. Boards are per
 day and part, both global and per language.
 The repo works unchanged every year: a new December is a new `<year>/` folder.
@@ -57,5 +57,6 @@ boards.json              generated: every year's ranked boards
 python3, Homebrew GCC (`g++-NN`, Apple clang lacks `<bits/stdc++.h>`), rustc, go,
 hyperfine, sqlite3 (bundled with macOS, runs `.sql` entries), /bin/bash 3.2 and /usr/bin/perl
 (bundled, run `.sh` and `.pl` entries; Bash enters Bytes only), and the golfing languages
-Vyxal and Jelly (`uv tool`) and 05AB1E (`~/.local/bin/osabie`, built from source; Bytes only). No Brainfuck or Piet interpreter is installed. Brainfuck is interpreted inside
-`score.py`. For Piet, see "Left to the builder" in the design.
+Vyxal and Jelly (`uv tool`) and 05AB1E (`~/.local/bin/osabie`, built from source; Bytes only),
+and shakespearelang (`uv tool`, runs `.spl` entries). Brainfuck, Piet, 🅿🅸🅴🆃 and Befunge are
+interpreted inside `score.py`.

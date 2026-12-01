@@ -12,6 +12,7 @@ import hashlib
 import json
 import math
 import os
+import random
 import re
 import shlex
 import shutil
@@ -85,11 +86,18 @@ LANGS = {
               "version": ["sh", "-c", "uv tool list | grep '^jellylanguage '"], "vfmt": lambda s: "jelly " + s.split()[1].lstrip("v")},
     "05ab1e": {"name": "05AB1E", "boards": ["bytes"], "codepage": OSABIE_CP, "run": ["osabie", "{src}"],
                "version": ["sh", "-c", "git -C ~/.local/share/05AB1E rev-parse --short HEAD"], "vfmt": lambda s: "05ab1e " + s},
-    # Free track: checked, never measured (the numbers would describe our interpreter).
+    # Esoteric: checked, never measured (the numbers would describe the interpreter).
     "bf": {"name": "Brainfuck", "free": True, "version": "score.py bf 1",
            "interp": lambda path, stdin: run_bf(path.read_text(errors="replace"), stdin)},
     "png": {"name": "Piet", "free": True, "version": "score.py piet 1",
             "interp": lambda path, stdin: run_piet(*read_png(path), stdin)},
+    "piet": {"name": "🅿🅸🅴🆃", "free": True, "version": "score.py piet 1",
+             "interp": lambda path, stdin: run_piet(*read_emoji_piet(path), stdin, codel=1)},
+    "b93": {"name": "Befunge", "free": True, "version": "score.py befunge 1",
+            "interp": lambda path, stdin: run_befunge(path.read_text(errors="replace"), stdin)},
+    # Shakespeare runs on shakespearelang (`uv tool install shakespearelang`), once, unmeasured.
+    "spl": {"name": "Shakespeare", "free": True, "run": ["shakespeare", "run", "{src}"],
+            "version": ["sh", "-c", "uv tool list | grep '^shakespearelang '"], "vfmt": lambda s: s.replace(" v", " ")},
 }
 
 # (record key, board title, extra columns shown when any row on the board has them)
@@ -133,7 +141,7 @@ class EntryError(Exception):
     pass
 
 
-# ---------------------------------------------------------------- free track interpreters
+# ---------------------------------------------------------------- esoteric interpreters
 
 def run_bf(code, stdin):
     """Brainfuck: 8-bit wrapping cells, tape unbounded to the right, `,` at EOF reads 0.
@@ -201,6 +209,79 @@ def run_bf(code, stdin):
     return bytes(out)
 
 
+def run_befunge(code, stdin):
+    """Befunge-93, with two liberties: cells and the stack hold any integer, and p/g reach any
+    coordinate (the 80x25 field, or the program's size if larger, is only where the IP wraps).
+    Popping an empty stack gives 0, `/` and `%` floor (by zero they give 0), `&` and `~` push -1
+    at EOF, `&` skips whitespace before the number, and `.` prints the number and a space."""
+    lines = code.split("\n")
+    W, H = max(80, *map(len, lines)), max(25, len(lines))
+    grid = {(x, y): ord(c) for y, line in enumerate(lines) for x, c in enumerate(line) if c != " "}
+    text, pos, out, st = stdin.decode(errors="replace"), 0, [], []
+    x = y = dy = 0
+    dx, string, ticks, deadline = 1, False, 0, time.monotonic() + TIMEOUT
+    pop = lambda: st.pop() if st else 0
+    while True:
+        c = grid.get((x, y), 32)
+        ch = chr(c) if 0 <= c < 0x110000 else ""
+        if string:
+            if ch == '"':
+                string = False
+            else:
+                st.append(c)
+        elif ch.isdigit() and ch.isascii():
+            st.append(c - 48)
+        elif ch and ch in "+-*/%`":
+            a, b = pop(), pop()
+            st.append(b + a if ch == "+" else b - a if ch == "-" else b * a if ch == "*" else int(b > a) if ch == "`"
+                      else 0 if not a else b // a if ch == "/" else b % a)
+        elif ch == "!":
+            st.append(int(not pop()))
+        elif ch and ch in "><^v?":
+            dx, dy = {">": (1, 0), "<": (-1, 0), "^": (0, -1), "v": (0, 1)}.get(ch) or random.choice(DIRS)
+        elif ch == "_":
+            dx, dy = (-1, 0) if pop() else (1, 0)
+        elif ch == "|":
+            dx, dy = (0, -1) if pop() else (0, 1)
+        elif ch == '"':
+            string = True
+        elif ch == ":":
+            st += [pop()] * 2
+        elif ch == "\\":
+            a, b = pop(), pop()
+            st += [a, b]
+        elif ch == "$":
+            pop()
+        elif ch == ".":
+            out.append(f"{pop()} ")
+        elif ch == ",":
+            out.append(chr(pop() % 0x110000))
+        elif ch == "#":
+            x, y = (x + dx) % W, (y + dy) % H
+        elif ch == "p":
+            py, px, v = pop(), pop(), pop()
+            grid[px, py] = v
+        elif ch == "g":
+            py, px = pop(), pop()
+            st.append(grid.get((px, py), 32 if 0 <= px < W and 0 <= py < H else 0))
+        elif ch == "&":
+            m = NUMBER.match(text, pos)
+            st.append(int(m[1]) if m else -1)
+            pos = m.end() if m else pos
+        elif ch == "~":
+            st.append(ord(text[pos]) if pos < len(text) else -1)
+            pos += pos < len(text)
+        elif ch == "@":
+            return "".join(out).encode()
+        x, y = (x + dx) % W, (y + dy) % H
+        ticks += 1
+        if not ticks & 0xFFFFF and time.monotonic() > deadline:
+            raise EntryError(f"timed out after {TIMEOUT} s")
+
+
+DIRS = ((1, 0), (-1, 0), (0, -1), (0, 1))
+
+
 def read_png(path):
     """Decode an 8-bit RGB or RGBA PNG. Returns (width, height, row-major RGB tuples)."""
     data = Path(path).read_bytes()
@@ -253,6 +334,25 @@ WHITE, BLACK = (255, 255, 255), (0, 0, 0)
 DX, DY = (1, 0, -1, 0), (0, 1, 0, -1)  # direction pointer: right, down, left, up
 NUMBER = re.compile(r"\s*([+-]?\d+)")
 
+# 🅿🅸🅴🆃 (esolangs.org/wiki/🅿🅸🅴🆃): Piet as emoji, one per codel. Hearts are light, circles
+# normal, squares dark; the six hues run red, orange, yellow, green, blue, purple.
+EMOJI_PIET = {e: rgb for row, light in (("❤🧡💛💚💙💜", 0), ("🔴🟠🟡🟢🔵🟣", 1), ("🟥🟧🟨🟩🟦🟪", 2))
+              for e, rgb in zip(row, [c for c, (_, l) in PIET.items() if l == light])}
+EMOJI_PIET.update({e: WHITE for e in "⚪🤍⬜"} | {e: BLACK for e in "⚫🖤⬛"})
+
+
+def read_emoji_piet(path):
+    """A 🅿🅸🅴🆃 file as (width, height, pixels), one pixel per emoji."""
+    rows = [line.replace("\ufe0f", "").rstrip() for line in path.read_text().splitlines()]
+    rows = [r for r in rows if r]
+    if not rows or len({len(r) for r in rows}) > 1:
+        raise EntryError("rows must all have the same number of emoji (pad with ⚫ or ⚪)")
+    for y, row in enumerate(rows):
+        for x, e in enumerate(row):
+            if e not in EMOJI_PIET:
+                raise EntryError(f"{e!r} at row {y + 1}, column {x + 1} is not a 🅿🅸🅴🆃 colour")
+    return len(rows[0]), len(rows), [EMOJI_PIET[e] for r in rows for e in r]
+
 
 def codel_size(w, h, px):
     """The gcd of every same-colour run along rows and columns."""
@@ -271,11 +371,11 @@ def codel_size(w, h, px):
     return g
 
 
-def run_piet(w, h, px, stdin):
+def run_piet(w, h, px, stdin, codel=None):
     """Piet with any codel size. Colours outside the 20 Piet colours are an error. Commands
     that can't be performed are ignored: too few values, division by zero, in() at EOF.
     div floors and mod takes the divisor's sign. White is crossed as in the 2008 spec."""
-    g = codel_size(w, h, px)
+    g = codel or codel_size(w, h, px)
     W, H = w // g, h // g
     grid = [px[y * g * w + x * g] for y in range(H) for x in range(W)]
     for i, c in enumerate(grid):
@@ -468,13 +568,15 @@ def source_bytes(src, ext):
 
 def run_entry(src, ext, stdin_path, work):
     """Copy the entry into work/ and run it from there, so `input` isn't reachable by a relative path."""
-    if "interp" in LANGS[ext]:  # free track: our own interpreter, nothing measured
+    if "interp" in LANGS[ext]:  # esoteric: our own interpreter, nothing measured
         return LANGS[ext]["interp"](src, stdin_path.read_bytes()).decode(errors="replace"), {}
     work.mkdir(parents=True, exist_ok=True)
     copy = work / src.name
     shutil.copyfile(src, copy)
     binary, flags = build(copy, ext, work) if "build" in LANGS[ext] else (None, None)
     cmd = expand(LANGS[ext]["run"], src=copy.name, bin=binary)
+    if LANGS[ext].get("free"):  # esoteric on an outside interpreter: run once, nothing measured
+        return measure(cmd, stdin_path, work, LANGS[ext].get("env"))[0], {}
     runs = [measure(cmd, stdin_path, work, LANGS[ext].get("env")) for _ in range(RUNS)]
     if len({out for out, _ in runs}) > 1:
         raise EntryError("output differs between runs")
@@ -637,7 +739,7 @@ def render(year_dir, results):
 
 
 def render_free(year_dir, keys):
-    """The free track has no board: one Solved line, then every Piet image, scaled up crisply."""
+    """Esoteric entries have no board: one Solved line, then every Piet image, scaled up crisply."""
     items, images = [], []
     for key in keys:
         _, _, author, ext = parse_key(key)
@@ -646,7 +748,7 @@ def render_free(year_dir, keys):
             w = struct.unpack(">I", (year_dir / key).read_bytes()[16:20])[0]
             images.append(f'<img src="{key}" alt="{key.split("/", 1)[1]}" width="{w * max(1, 320 // w)}"'
                           ' style="image-rendering: pixelated">')
-    return ["**Solved, free track:** " + " · ".join(items), ""] + ([" ".join(images), ""] if images else [])
+    return ["**Solved, esoteric:** " + " · ".join(items), ""] + ([" ".join(images), ""] if images else [])
 
 
 def source_text(path):

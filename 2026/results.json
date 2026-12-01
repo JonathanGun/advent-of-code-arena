@@ -1,11 +1,23 @@
 {
+ "01/a/ai/baseline.b93": {
+  "sha256": "3319c57bdcc342cacb6d8f7b1c7e5cebf1599d9961b017d3adece668baeff913",
+  "version": "score.py befunge 1"
+ },
  "01/a/ai/baseline.bf": {
   "sha256": "03242276b069100a6aec4e072a26715629879257da0cace6c62ee243b317cf00",
   "version": "score.py bf 1"
  },
+ "01/a/ai/baseline.piet": {
+  "sha256": "c1fe86d608bdba174fcda8d1be32bf248fe0aba6784bdbf35303966e73edbaf1",
+  "version": "score.py piet 1"
+ },
  "01/a/ai/baseline.png": {
   "sha256": "cbe9ca60f8fae3c2f28ac694fd0da1fe9376333ec3755268203206c9938c31fa",
   "version": "score.py piet 1"
+ },
+ "01/a/ai/baseline.spl": {
+  "sha256": "445f34c2a8f495381364c002b94ea496d2153e24a76ca235abf517b8867252ae",
+  "version": "shakespearelang 1.0.0"
  },
  "01/a/ai/fast_instructions_memory.py": {
   "bytes": 206,
@@ -147,13 +159,25 @@
   "version": "Python 3.15.2",
   "wall": 0.03
  },
+ "01/b/ai/baseline.b93": {
+  "sha256": "066ed5874fb5a25c12d6326c019ef483e2fbbd53f0c2755cfbf13c4777fb1162",
+  "version": "score.py befunge 1"
+ },
  "01/b/ai/baseline.bf": {
   "sha256": "ee9f5832555414b51d8c8d3412c4a89049b4746f0c6550a3e8fb41e85aaf4fb3",
   "version": "score.py bf 1"
  },
+ "01/b/ai/baseline.piet": {
+  "sha256": "3fff52a72ae1b0b31cc78996718040f505ec36a34a04dc9339931ad6abf01a4f",
+  "version": "score.py piet 1"
+ },
  "01/b/ai/baseline.png": {
   "sha256": "80586f5f9e0bcd12a02b7114b1865213cc0d67517cf8c88586f35e33a88581ae",
   "version": "score.py piet 1"
+ },
+ "01/b/ai/baseline.spl": {
+  "sha256": "92e8f317236fce5e9106e2ae12f288c183ae82e0de2eef3a096e473e97283841",
+  "version": "shakespearelang 1.0.0"
  },
  "01/b/ai/fast_instructions_memory.py": {
   "bytes": 192,

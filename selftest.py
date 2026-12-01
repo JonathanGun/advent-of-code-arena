@@ -143,11 +143,11 @@ check(len(table("03", "a", "Binary size (bytes)")) == 4, "binary board has the 4
 cpp_ranks = sorted(row[1] for row in table("03", "a", "Instructions") if row[4] == "C++")
 check(cpp_ranks == ["1", "2"], f"in-lang ranks for C++: {cpp_ranks}", board())
 
-# ---------------------------------------------------------------- c: Brainfuck (free track)
+# ---------------------------------------------------------------- c: Brainfuck (esoteric)
 sys.path.insert(0, str(TMP))
 import score as arena  # noqa: E402  (the copy, with TIMEOUT = 2)
 check(arena.boards_of("01/a/me/baseline.sh") == {"bytes"} and arena.boards_of("01/a/me/fast_instructions.sh") == set()
-      and arena.boards_of("01/a/me/baseline.png") == set(), "Bash enters Bytes only, the free track no board")
+      and arena.boards_of("01/a/me/baseline.png") == set(), "Bash enters Bytes only, esoteric entries no board")
 check(arena.author_cell("ai") == "[joegun](https://github.com/JonathanGun) (ai)"
       and arena.author_cell("octocat") == "[octocat](https://github.com/octocat)", "ai entries are the owner's, marked")
 
@@ -173,12 +173,12 @@ write("04/answers", "42\n")
 write("04/a/me/baseline.bf", "print 42\n++++++++[>++++++<-]>++++.--.")
 code, out = score("2000", "4")
 check(code == 0 and "04/a/me/baseline.bf  ok  solved" in out, "BF entry solves", out)
-check(set(results()["04/a/me/baseline.bf"]) == {"sha256", "version"}, "free-track record holds no numbers", out)
+check(set(results()["04/a/me/baseline.bf"]) == {"sha256", "version"}, "esoteric record holds no numbers", out)
 day4 = board().split("## Day 04")[1]
-check("**Solved, free track:** [a/me/baseline.bf](" in day4 and "(Brainfuck, [joegun]" in day4, "Solved line", board())
+check("**Solved, esoteric:** [a/me/baseline.bf](" in day4 and "(Brainfuck, [joegun]" in day4, "Solved line", board())
 check(not any(s.startswith("|") and "a/me/baseline.bf" in s for s in board().splitlines()), "BF never on a board", board())
 
-# ---------------------------------------------------------------- d: Piet (free track)
+# ---------------------------------------------------------------- d: Piet, 🅿🅸🅴🆃, Befunge, Shakespeare (esoteric)
 import random  # noqa: E402
 import struct  # noqa: E402
 import zlib  # noqa: E402
@@ -242,6 +242,59 @@ day5 = board().split("## Day 05")[1]
 check('<img src="05/a/me/baseline.png" alt="a/me/baseline.png" width="318" style="image-rendering: pixelated">' in day5,
       "Piet image embedded, scaled crisply", day5)
 check('<img src="05/b/me/big.png" alt="b/me/big.png" width="306"' in day5, "big image scaled", day5)
+
+EMOJI = {rgb: e for e, rgb in reversed(arena.EMOJI_PIET.items())}  # first listed wins: ⚪ and ⚫
+def emoji(rows, scale=1):
+    return "".join("".join(EMOJI[tuple(bytes.fromhex(c))] * scale for c in row.split()) + "\n"
+                   for row in rows for _ in range(scale))
+(Y / "05/prog.piet").write_text(emoji(PROGRAM))
+check(arena.run_piet(*arena.read_emoji_piet(Y / "05/prog.piet"), b"21\n", codel=1) == b"42", "🅿🅸🅴🆃 runs as Piet")
+(Y / "05/big.piet").write_text(emoji(PROGRAM, 3).replace("🔴", "🔴\ufe0f"))
+check(arena.run_piet(*arena.read_emoji_piet(Y / "05/big.piet"), b"21\n", codel=1) == b"378",
+      "🅿🅸🅴🆃 is one codel per emoji, never scaled; U+FE0F ignored")
+for bad in ("🔴🔴\n🔴\n", "🔴🍕\n"):
+    (Y / "05/bad.piet").write_text(bad)
+    try:
+        arena.read_emoji_piet(Y / "05/bad.piet")
+        check(False, f"{bad!r} should raise")
+    except arena.EntryError:
+        pass
+
+check(arena.run_befunge("&&+.@", b"20 22\n") == b"42 ", "Befunge reads numbers and adds")
+check(arena.run_befunge('"olleh",,,,,@', b"") == b"hello", "Befunge string mode")
+check(arena.run_befunge("5099*p099*g.@", b"") == b"5 ", "Befunge p/g reach past the field")
+check(arena.run_befunge("&.@", b"") == b"-1 ", "Befunge & pushes -1 at EOF")
+check(arena.run_befunge("v\n>1#2.@", b"") == b"1 ", "Befunge turns, wraps and bridges")
+try:
+    arena.run_befunge(">", b"")
+    check(False, "an endless Befunge loop should time out")
+except arena.EntryError as e:
+    check("timed out" in str(e), f"Befunge timeout message: {e}")
+
+write("07/input", "21\n")
+write("07/answers", "42\n")
+write("07/a/me/baseline.b93", "&2*.@")
+write("07/a/me/baseline.piet", emoji(PROGRAM))
+write("07/a/me/baseline.spl", """Twice.
+
+Romeo, a doubler.
+Juliet, a reader.
+
+Act I: Doubling.
+
+Scene I: Twice.
+
+[Enter Romeo and Juliet]
+
+Romeo:
+ Listen to your heart! You are twice yourself! Open your heart!
+
+[Exeunt]
+""")
+code, out = score("2000", "7")
+check(code == 0 and all(f"07/a/me/baseline.{x}  ok  solved" in out for x in ("b93", "piet", "spl")),
+      "Befunge, 🅿🅸🅴🆃 and Shakespeare entries solve", out)
+check(set(results()["07/a/me/baseline.spl"]) == {"sha256", "version"}, "Shakespeare runs unmeasured", out)
 
 # ---------------------------------------------------------------- e: GitHub Pages
 site = json.loads((TMP / "boards.json").read_text())

@@ -9,7 +9,7 @@ Jonathan solves Advent of Code every year. Beyond solving it himself, he wants e
 puzzle to become several competitions, every one scored by a single number that is
 pushed down (or up): his own solution, an AI's solution, the fastest per language and
 overall, the shortest per language and overall. Absurd entries (Brainfuck, Piet) form a
-second, free track: they only have to solve the puzzle, with no number to push. The repo must work unchanged next year: a new
+second, esoteric track: they only have to solve the puzzle, with no number to push. The repo must work unchanged next year: a new
 December means a new year folder and nothing else.
 
 ## Goals
@@ -21,7 +21,7 @@ December means a new year folder and nothing else.
   - **Scored track:** Python, C++, Rust, Go, SQL. Boards per day and part, per metric: one
     global (all languages) and one per language. `me` and `ai` entries share the same
     boards, with an author column.
-  - **Free track:** Brainfuck and Piet. No metric and no board: a correct entry is listed
+  - **Esoteric** (first called the free track): Brainfuck, Piet, 🅿🅸🅴🆃, Befunge, Shakespeare. No metric and no board: a correct entry is listed
     as solved. For Piet the aim is a beautiful image (symmetry and so on), judged by eye,
     so `RESULTS.md` embeds the image. For Brainfuck the aim is just to solve it.
 - Metrics in v1 (scored track only):
@@ -56,7 +56,7 @@ interpreter, not the entry. AI attempts was dropped as a metric on 2026-12-01.
 - A web framework or build step for the site. Changed 2026-12-01 at Jonathan's request:
   the rendered markdown read as unstructured, so the site is one static `index.html`
   (minimal, greyscale; season dropdown defaulting to the latest year, day and part pickers,
-  one tab per board showing its best value, a free-track tab, a language filter) that renders a `boards.json` written by `score.py`. Ranking stays in
+  one tab per board showing its best value, an esoteric tab, a language filter) that renders a `boards.json` written by `score.py`. Ranking stays in
   `score.py`; the page only displays. `RESULTS.md` stays for reading on GitHub.
 - A server, ever (decided 2026-12-01, Jonathan's core decision). The site stays static on
   GitHub Pages. Its submit form only builds the file name and opens GitHub's own editor
@@ -171,6 +171,17 @@ advent-of-code-arena/
   ship with macOS. Bash enters Bytes only, because `/usr/bin/time -l` doesn't count the
   instructions of a pipeline's other processes (measured: 51M counted for a pipeline
   whose Python stage alone retires 1.7B).
+- Esoteric (renamed from "free track" 2026-12-01 at Jonathan's request; the code keeps the
+  `free` key). Added the same day, also at his request: Befunge-93 (interpreted in
+  `score.py`, unbounded cells, `p`/`g` anywhere), 🅿🅸🅴🆃 (Piet in emoji, so a program can be
+  pasted as text; read into the Piet interpreter at codel size 1, since detecting the codel
+  size could misread a program whose runs all happen to be even), and Shakespeare (on
+  shakespearelang, run once and not measured, like the others). Whitespace was declined (not
+  interesting) and Lean too (a 1 GB toolchain). Piet++ has no interpreter and an unfinished
+  spec, so it waits.
+- Board rows (changed 2026-12-01 at Jonathan's request): rows start collapsed and a click
+  expands them; the entry name no longer opens GitHub, an explicit "source ↗" link in the
+  expanded row does.
 - Golfing languages (added 2026-12-01 at Jonathan's request, after the Bash golf reached
   36/33 bytes): Vyxal, Jelly and 05AB1E, Source bytes only. Files are UTF-8 (readable on
   GitHub, pasteable in the submit form), and Source bytes counts characters, i.e. the size in
@@ -194,5 +205,6 @@ advent-of-code-arena/
 
 Distinct characters used, token count, the largest generated input solved in 1 second,
 time from puzzle unlock, wrong submissions, solving at compile time, other esolangs
-for the free track (Befunge, Whitespace, Shakespeare), more wrong-tool solutions (spreadsheet, regex,
+(ChromaCode, a colour-image language with number input and memory, looked like the best next
+pick in a survey of esolangs.org's 2D languages), more wrong-tool solutions (spreadsheet, regex,
 TypeScript types; SQL made it into v1), and a board across all years.
