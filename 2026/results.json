@@ -7,6 +7,10 @@
   "sha256": "03242276b069100a6aec4e072a26715629879257da0cace6c62ee243b317cf00",
   "version": "score.py bf 1"
  },
+ "01/a/ai/baseline.bl.png": {
+  "sha256": "02bd4728a16300aab407a3c250923143da82ec53d609ee2377987d6e3ec871b1",
+  "version": "score.py brainloller 1"
+ },
  "01/a/ai/baseline.piet": {
   "sha256": "c1fe86d608bdba174fcda8d1be32bf248fe0aba6784bdbf35303966e73edbaf1",
   "version": "score.py piet 1"
@@ -176,6 +180,10 @@
  "01/b/ai/baseline.bf": {
   "sha256": "ee9f5832555414b51d8c8d3412c4a89049b4746f0c6550a3e8fb41e85aaf4fb3",
   "version": "score.py bf 1"
+ },
+ "01/b/ai/baseline.bl.png": {
+  "sha256": "e2d306ff15684d5a94e2674eacfc78ea1a4f9b76f0e0fdc0eb7c5a67ef1098f7",
+  "version": "score.py brainloller 1"
  },
  "01/b/ai/baseline.piet": {
   "sha256": "3fff52a72ae1b0b31cc78996718040f505ec36a34a04dc9339931ad6abf01a4f",

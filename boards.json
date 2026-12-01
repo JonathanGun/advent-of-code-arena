@@ -124,6 +124,21 @@
    "free": true,
    "boards": []
   },
+  "bl.png": {
+   "name": "Brainloller",
+   "free": true,
+   "boards": []
+  },
+  "chroma.png": {
+   "name": "ChromaCode",
+   "free": true,
+   "boards": []
+  },
+  "aheui": {
+   "name": "Aheui",
+   "free": true,
+   "boards": []
+  },
   "spl": {
    "name": "Shakespeare",
    "free": true,
@@ -718,6 +733,15 @@
        "name": "baseline",
        "path": "2026/01/a/ai/baseline.bf",
        "lang": "bf",
+       "author": "joegun",
+       "author_url": "https://github.com/JonathanGun",
+       "ai": true
+      },
+      {
+       "entry": "a/ai/baseline.bl.png",
+       "name": "baseline",
+       "path": "2026/01/a/ai/baseline.bl.png",
+       "lang": "bl.png",
        "author": "joegun",
        "author_url": "https://github.com/JonathanGun",
        "ai": true
@@ -1336,6 +1360,15 @@
        "name": "baseline",
        "path": "2026/01/b/ai/baseline.bf",
        "lang": "bf",
+       "author": "joegun",
+       "author_url": "https://github.com/JonathanGun",
+       "ai": true
+      },
+      {
+       "entry": "b/ai/baseline.bl.png",
+       "name": "baseline",
+       "path": "2026/01/b/ai/baseline.bl.png",
+       "lang": "bl.png",
        "author": "joegun",
        "author_url": "https://github.com/JonathanGun",
        "ai": true

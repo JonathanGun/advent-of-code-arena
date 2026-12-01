@@ -34,7 +34,7 @@ RUNS = 3
 OWNER = "JonathanGun"  # the GitHub user behind the `me` and `ai` authors
 OWNER_NAME = "joegun"  # how the boards name him
 REPO_URL = f"https://github.com/{OWNER}/advent-of-code-arena"  # entry names link to their source here
-ENTRY = re.compile(r"^([ab])/([A-Za-z0-9-]+)/([^/]+)\.([^./]+)$")  # inside a day folder: <part>/<author>/<name>.<ext>
+ENTRY = re.compile(r"^([ab])/([A-Za-z0-9-]+)/([^/.]+)\.([^/]+)$")  # inside a day folder: <part>/<author>/<name>.<ext>, ext may be chroma.png
 BUILD_LINE = re.compile(r"^\s*//\s*build:(.*)$")  # first line of a compiled entry
 # Highest Homebrew g++-NN, so next December's GCC bump needs no edit here.
 GXX = max(glob.glob("/opt/homebrew/bin/g++-[0-9]*"), key=lambda p: int(p.rsplit("-", 1)[1]), default="g++")
@@ -95,6 +95,13 @@ LANGS = {
              "interp": lambda path, stdin: run_piet(*read_emoji_piet(path), stdin, codel=1)},
     "b93": {"name": "Befunge", "free": True, "version": "score.py befunge 1",
             "interp": lambda path, stdin: run_befunge(path.read_text(errors="replace"), stdin)},
+    # Image languages besides Piet take a double extension so the file still opens as a PNG.
+    "bl.png": {"name": "Brainloller", "free": True, "version": "score.py brainloller 1",
+               "interp": lambda path, stdin: run_bf(brainloller(*read_png(path)), stdin)},
+    "chroma.png": {"name": "ChromaCode", "free": True, "version": "score.py chromacode 1",
+                   "interp": lambda path, stdin: run_chroma(*read_png(path), stdin)},
+    "aheui": {"name": "Aheui", "free": True, "version": "score.py aheui 1",
+              "interp": lambda path, stdin: run_aheui(path.read_text(encoding="utf-8", errors="replace"), stdin)},
     # Shakespeare runs on shakespearelang (`uv tool install shakespearelang`), once, unmeasured.
     "spl": {"name": "Shakespeare", "free": True, "run": ["shakespeare", "run", "{src}"],
             "version": ["sh", "-c", "uv tool list | grep '^shakespearelang '"], "vfmt": lambda s: s.replace(" v", " ")},
@@ -659,6 +666,229 @@ def score_day(year_dir, day, results, force=False, only=None):
     return ok
 
 
+BRAINLOLLER = {(255, 0, 0): ">", (128, 0, 0): "<", (0, 255, 0): "+", (0, 128, 0): "-",
+               (0, 0, 255): ".", (0, 0, 128): ",", (255, 255, 0): "[", (128, 128, 0): "]"}
+
+
+def brainloller(w, h, px):
+    """Brainloller: Brainfuck drawn as pixels. The path from the top-left pixel (heading east) is fixed,
+    since only cyan (turn clockwise) and dark cyan (counterclockwise) steer it, so it reads as one
+    Brainfuck program, which run_bf then runs. Other colours are no-ops; leaving the image ends it."""
+    x = y = dy = 0
+    dx, out, seen = 1, [], set()
+    while 0 <= x < w and 0 <= y < h:
+        if (x, y, dx, dy) in seen:
+            raise EntryError("the path loops forever")
+        seen.add((x, y, dx, dy))
+        c = px[y * w + x]
+        if c == (0, 255, 255):
+            dx, dy = -dy, dx
+        elif c == (0, 128, 128):
+            dx, dy = dy, -dx
+        else:
+            out.append(BRAINLOLLER.get(c, ""))
+        x, y = x + dx, y + dy
+    return "".join(out)
+
+
+CHROMA = {(0, 0, 136): "load", (0, 136, 0): "store", (173, 216, 230): ">", (84, 84, 235): "<", (173, 0, 0): "pop",
+          (255, 145, 0): "dup", (255, 208, 0): "swap", (128, 0, 128): "inc", (255, 192, 203): "dec", (255, 0, 0): "add",
+          (0, 0, 170): "sub", (255, 0, 255): "mul", (160, 160, 160): "div", (92, 92, 92): "mod", (0, 0, 255): "left",
+          (0, 0, 80): "right", (0, 255, 0): "up", (0, 80, 0): "down", (196, 196, 196): "mirror", (64, 224, 208): "random",
+          (255, 255, 255): "skip", (28, 27, 27): "condskip", (0, 255, 255): "printnum", (0, 128, 128): "printchr",
+          (75, 0, 130): "input", (139, 0, 0): "end", (0, 170, 0): "rev"}
+
+
+def run_chroma(w, h, px, stdin):
+    """ChromaCode: a stack, a memory tape and one pixel per instruction, from the top-left heading right.
+    Follows the reference interpreter (github.com/QuantumV2/ChromaCode): sub, div and mod compute
+    top OP second, condskip skips the next pixel when the top is nonzero and keeps it, other colours
+    are no-ops, and the pointer leaving the image is an error (only End stops a program). Where the
+    reference crashes we pick: input at EOF pushes -1, mirror reverses the direction, popping an
+    empty stack is an error."""
+    grid = [CHROMA.get(c) for c in px]
+    lines = stdin.decode(errors="replace").splitlines()[::-1]
+    st, mem, ptr, out = [], {}, 0, []
+    x = y = dy = 0
+    dx, ticks, deadline = 1, 0, time.monotonic() + TIMEOUT
+
+    def pop():
+        if not st:
+            raise EntryError(f"popped an empty stack at pixel ({x}, {y})")
+        return st.pop()
+    while True:
+        if not (0 <= x < w and 0 <= y < h):
+            raise EntryError("the pointer left the image (a ChromaCode program stops only at End)")
+        op, step = grid[y * w + x], 1
+        if op is None:
+            pass
+        elif op == ">":
+            ptr += 1
+        elif op == "<":
+            ptr = max(0, ptr - 1)
+        elif op == "load":
+            st.append(mem.get(ptr, 0))
+        elif op == "store":
+            mem[ptr] = pop()
+        elif op == "dup":
+            v = pop()
+            st += [v, v]
+        elif op == "swap":
+            a, b = pop(), pop()
+            st += [a, b]
+        elif op == "inc":
+            st.append(pop() + 1)
+        elif op == "dec":
+            st.append(pop() - 1)
+        elif op in ("add", "sub", "mul", "div", "mod"):
+            a, b = pop(), pop()  # a is the top
+            if op in ("div", "mod") and b == 0:
+                raise EntryError(f"{op} by zero at pixel ({x}, {y})")
+            st.append(a + b if op == "add" else a - b if op == "sub" else a * b if op == "mul" else a // b if op == "div" else a % b)
+        elif op == "pop":
+            pop()
+        elif op == "rev":
+            st.reverse()
+        elif op == "condskip":
+            step = 2 if st and st[-1] else 1
+        elif op == "skip":
+            step = 2
+        elif op == "printnum":
+            out.append(str(pop()))
+        elif op == "printchr":
+            out.append(chr(pop()))
+        elif op == "input":
+            if not lines:
+                st.append(-1)
+            else:
+                line = lines.pop()
+                try:
+                    st.append(int(line))
+                except ValueError:
+                    st += [ord(c) for c in reversed(line)]
+        elif op == "end":
+            return "".join(out).encode()
+        elif op == "mirror":
+            dx, dy = -dx, -dy
+        elif op == "random":
+            dx, dy = random.choice(((1, 0), (-1, 0), (0, 1), (0, -1)))
+        else:
+            dx, dy = {"left": (-1, 0), "right": (1, 0), "up": (0, -1), "down": (0, 1)}[op]
+        x, y = x + dx * step, y + dy * step
+        ticks += 1
+        if not ticks & 0xFFFFF and time.monotonic() > deadline:
+            raise EntryError(f"timed out after {TIMEOUT} s")
+
+
+# Aheui (아희): a Hangul syllable's first consonant is the command, its vowel moves the cursor, its last consonant
+# is the argument. Strokes pushed by ㅂ for each final (index 21 ㅇ and 27 ㅎ read input instead).
+AHEUI_STROKES = (0, 2, 4, 4, 2, 5, 5, 3, 5, 7, 9, 9, 7, 9, 9, 8, 4, 4, 6, 2, 4, -1, 3, 4, 3, 4, 4, -1)
+AHEUI_MOVE = {0: (0, 1), 2: (0, 2), 4: (0, -1), 6: (0, -2), 8: (-1, 0), 12: (-2, 0), 13: (1, 0), 17: (2, 0)}
+
+
+def run_aheui(code, stdin):
+    """Aheui, after the spec at aheui.readthedocs.io. The cursor starts top-left heading down. The vowel
+    sets the momentum, then a command short of values (or ㅊ popping 0) reverses it. ㅌ ㄴ ㄹ compute
+    second OP top (ㄴ and ㄹ floor, by zero is an error), ㅈ pushes 1 when second >= top. Storage ㅇ is a
+    queue; ㅎ (the extension protocol) isn't supported. Picked where the spec is silent: the code space
+    is a rectangle as wide as the longest line and the cursor wraps around it, number input skips
+    whitespace, input at EOF pushes -1, and numbers print with nothing after them."""
+    from collections import deque
+    lines = code.replace("\r", "").split("\n")
+    h, w = len(lines), max(map(len, lines))
+    grid = [[None] * w for _ in range(h)]
+    for y, line in enumerate(lines):
+        for x, ch in enumerate(line):
+            o = ord(ch) - 0xAC00
+            if 0 <= o < 11172:
+                grid[y][x] = (o // 588, o // 28 % 21, o % 28)
+    stores = [[] for _ in range(28)]
+    stores[21] = deque()
+    text, pos, out = stdin.decode(errors="replace"), 0, []
+    x = y = dx = cur = 0
+    dy, ticks, deadline = 1, 0, time.monotonic() + TIMEOUT
+    while True:
+        cell = grid[y][x]
+        if cell:
+            cmd, vowel, final = cell
+            if vowel in AHEUI_MOVE:
+                dy, dx = AHEUI_MOVE[vowel]
+            elif vowel == 18:
+                dy = -dy
+            elif vowel == 20:
+                dx = -dx
+            elif vowel == 19:
+                dy, dx = -dy, -dx
+            st, back = stores[cur], False
+            q = cur == 21
+            if cur == 27 and cmd in (2, 3, 4, 5, 6, 7, 8, 10, 12, 14, 16, 17):
+                raise EntryError("storage ㅎ (the extension protocol) isn't supported")
+            if cmd == 18:  # ㅎ
+                return "".join(out).encode()
+            elif cmd in (2, 3, 4, 5, 12, 16):  # ㄴ ㄷ ㄸ ㄹ ㅈ ㅌ
+                if len(st) < 2:
+                    back = True
+                else:
+                    a = st.popleft() if q else st.pop()
+                    b = st.popleft() if q else st.pop()
+                    if cmd in (2, 5) and a == 0:
+                        raise EntryError("Aheui division by zero")
+                    st.append(b // a if cmd == 2 else b + a if cmd == 3 else b * a if cmd == 4 else b % a if cmd == 5
+                              else int(b >= a) if cmd == 12 else b - a)
+            elif cmd == 6:  # ㅁ
+                if not st:
+                    back = True
+                else:
+                    v = st.popleft() if q else st.pop()
+                    if final == 21:
+                        out.append(str(v))
+                    elif final == 27:
+                        out.append(chr(v))
+            elif cmd == 7:  # ㅂ
+                if final == 21:
+                    m = NUMBER.match(text, pos)
+                    v, pos = (int(m[1]), m.end()) if m else (-1, len(text))
+                elif final == 27:
+                    v, pos = (ord(text[pos]), pos + 1) if pos < len(text) else (-1, pos)
+                else:
+                    v = AHEUI_STROKES[final]
+                st.append(v)
+            elif cmd == 8:  # ㅃ
+                if not st:
+                    back = True
+                elif q:
+                    st.appendleft(st[0])
+                else:
+                    st.append(st[-1])
+            elif cmd == 17:  # ㅍ
+                if len(st) < 2:
+                    back = True
+                elif q:
+                    st[0], st[1] = st[1], st[0]
+                else:
+                    st[-1], st[-2] = st[-2], st[-1]
+            elif cmd == 9:  # ㅅ
+                cur = final
+            elif cmd == 10:  # ㅆ
+                if not st:
+                    back = True
+                else:
+                    if final == 27:
+                        raise EntryError("storage ㅎ (the extension protocol) isn't supported")
+                    stores[final].append(st.popleft() if q else st.pop())
+            elif cmd == 14:  # ㅊ
+                if not st:
+                    back = True
+                else:
+                    back = (st.popleft() if q else st.pop()) == 0
+            if back:
+                dy, dx = -dy, -dx
+        y, x = (y + dy) % h, (x + dx) % w
+        ticks += 1
+        if not ticks & 0xFFFFF and time.monotonic() > deadline:
+            raise EntryError(f"timed out after {TIMEOUT} s")
+
+
 # ---------------------------------------------------------------- RESULTS.md
 
 def parse_key(key):
@@ -756,7 +986,7 @@ def render_free(year_dir, keys):
     for key in keys:
         _, _, author, ext = parse_key(key)
         items.append(f"{entry_cell(year_dir.name, key)} ({LANGS[ext]['name']}, {author_cell(author)})")
-        if ext == "png" and (year_dir / key).exists():
+        if ext.endswith("png") and (year_dir / key).exists():
             w = struct.unpack(">I", (year_dir / key).read_bytes()[16:20])[0]
             images.append(f'<img src="{key}" alt="{key.split("/", 1)[1]}" width="{w * max(1, 320 // w)}"'
                           ' style="image-rendering: pixelated">')

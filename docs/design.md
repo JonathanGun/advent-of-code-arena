@@ -21,7 +21,7 @@ December means a new year folder and nothing else.
   - **Scored track:** Python, C++, Rust, Go, SQL. Boards per day and part, per metric: one
     global (all languages) and one per language. `me` and `ai` entries share the same
     boards, with an author column.
-  - **Esoteric** (first called the free track): Brainfuck, Piet, 🅿🅸🅴🆃, Befunge, Shakespeare. No metric and no board: a correct entry is listed
+  - **Esoteric** (first called the free track): Brainfuck, Brainloller, Piet, 🅿🅸🅴🆃, Befunge, Shakespeare. No metric and no board: a correct entry is listed
     as solved. For Piet the aim is a beautiful image (symmetry and so on), judged by eye,
     so `RESULTS.md` embeds the image. For Brainfuck the aim is just to solve it.
 - Metrics in v1 (scored track only):

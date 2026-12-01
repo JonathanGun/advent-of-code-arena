@@ -4,7 +4,7 @@ Advent of Code, but I'm bored because AI can just solve it in fraction of second
 
 Every AoC puzzle becomes several competitions, each scored by one number where lower
 wins: instructions, peak memory, source bytes, compiled binary size. Esoteric languages
-(Brainfuck, Piet, 🅿🅸🅴🆃, Befunge, Shakespeare) only have to solve it (Piet should also look
+(Brainfuck, Brainloller, Piet, 🅿🅸🅴🆃, Befunge, Shakespeare) only have to solve it (Piet should also look
 good, a play should read well), so they are listed as solved, not ranked. Entries come from me (`me`), an AI (`ai`), or a
 contributor (their GitHub username, by pull request), in any language. Boards are per
 day and part, both global and per language.
@@ -58,5 +58,5 @@ python3, Homebrew GCC (`g++-NN`, Apple clang lacks `<bits/stdc++.h>`), rustc, go
 hyperfine, sqlite3 (bundled with macOS, runs `.sql` entries), /bin/bash 3.2 and /usr/bin/perl
 (bundled, run `.sh` and `.pl` entries; Bash enters Bytes only), and the golfing languages
 Vyxal and Jelly (`uv tool`) and 05AB1E (`~/.local/bin/osabie`, built from source; Bytes only),
-and shakespearelang (`uv tool`, runs `.spl` entries). Brainfuck, Piet, 🅿🅸🅴🆃 and Befunge are
+and shakespearelang (`uv tool`, runs `.spl` entries). Brainfuck, Brainloller, Piet, 🅿🅸🅴🆃 and Befunge are
 interpreted inside `score.py`.
