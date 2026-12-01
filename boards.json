@@ -887,6 +887,15 @@
      ],
      "free": [
       {
+       "entry": "a/ai/baseline.aheui",
+       "name": "baseline",
+       "path": "2026/01/a/ai/baseline.aheui",
+       "lang": "aheui",
+       "author": "joegun",
+       "author_url": "https://github.com/JonathanGun",
+       "ai": true
+      },
+      {
        "entry": "a/ai/baseline.b93",
        "name": "baseline",
        "path": "2026/01/a/ai/baseline.b93",
@@ -909,6 +918,15 @@
        "name": "baseline",
        "path": "2026/01/a/ai/baseline.bl.png",
        "lang": "bl.png",
+       "author": "joegun",
+       "author_url": "https://github.com/JonathanGun",
+       "ai": true
+      },
+      {
+       "entry": "a/ai/baseline.chroma.png",
+       "name": "baseline",
+       "path": "2026/01/a/ai/baseline.chroma.png",
+       "lang": "chroma.png",
        "author": "joegun",
        "author_url": "https://github.com/JonathanGun",
        "ai": true
@@ -1671,6 +1689,15 @@
      ],
      "free": [
       {
+       "entry": "b/ai/baseline.aheui",
+       "name": "baseline",
+       "path": "2026/01/b/ai/baseline.aheui",
+       "lang": "aheui",
+       "author": "joegun",
+       "author_url": "https://github.com/JonathanGun",
+       "ai": true
+      },
+      {
        "entry": "b/ai/baseline.b93",
        "name": "baseline",
        "path": "2026/01/b/ai/baseline.b93",
@@ -1693,6 +1720,15 @@
        "name": "baseline",
        "path": "2026/01/b/ai/baseline.bl.png",
        "lang": "bl.png",
+       "author": "joegun",
+       "author_url": "https://github.com/JonathanGun",
+       "ai": true
+      },
+      {
+       "entry": "b/ai/baseline.chroma.png",
+       "name": "baseline",
+       "path": "2026/01/b/ai/baseline.chroma.png",
+       "lang": "chroma.png",
        "author": "joegun",
        "author_url": "https://github.com/JonathanGun",
        "ai": true

@@ -9,6 +9,10 @@
   "version": "Apple clang version 21.0.0 (clang-2100.4.1.1)",
   "wall": 0.01
  },
+ "01/a/ai/baseline.aheui": {
+  "sha256": "c16992320cfa69f27afae36f5f4819da9521a5c09ac3d863ecf46c8afd5d2cd4",
+  "version": "score.py aheui 1"
+ },
  "01/a/ai/baseline.b93": {
   "sha256": "3319c57bdcc342cacb6d8f7b1c7e5cebf1599d9961b017d3adece668baeff913",
   "version": "score.py befunge 1"
@@ -20,6 +24,10 @@
  "01/a/ai/baseline.bl.png": {
   "sha256": "02bd4728a16300aab407a3c250923143da82ec53d609ee2377987d6e3ec871b1",
   "version": "score.py brainloller 1"
+ },
+ "01/a/ai/baseline.chroma.png": {
+  "sha256": "028b4118eca47d6308c15c65e48c793abcc2c06c0f4529d5e9dfe92e7f6d1100",
+  "version": "score.py chromacode 1"
  },
  "01/a/ai/baseline.piet": {
   "sha256": "c1fe86d608bdba174fcda8d1be32bf248fe0aba6784bdbf35303966e73edbaf1",
@@ -223,6 +231,10 @@
   "version": "Apple clang version 21.0.0 (clang-2100.4.1.1)",
   "wall": 0.01
  },
+ "01/b/ai/baseline.aheui": {
+  "sha256": "d076345e818cc34bc78d8968db60303e7f6e9e5576c64fa05074d1726b91237f",
+  "version": "score.py aheui 1"
+ },
  "01/b/ai/baseline.b93": {
   "sha256": "066ed5874fb5a25c12d6326c019ef483e2fbbd53f0c2755cfbf13c4777fb1162",
   "version": "score.py befunge 1"
@@ -234,6 +246,10 @@
  "01/b/ai/baseline.bl.png": {
   "sha256": "e2d306ff15684d5a94e2674eacfc78ea1a4f9b76f0e0fdc0eb7c5a67ef1098f7",
   "version": "score.py brainloller 1"
+ },
+ "01/b/ai/baseline.chroma.png": {
+  "sha256": "6d0d9d8c2c6f344f7ffce67da4307accc64fc2ea0c4bed74167c8d85e1eaea83",
+  "version": "score.py chromacode 1"
  },
  "01/b/ai/baseline.piet": {
   "sha256": "3fff52a72ae1b0b31cc78996718040f505ec36a34a04dc9339931ad6abf01a4f",

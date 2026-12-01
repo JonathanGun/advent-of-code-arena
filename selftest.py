@@ -261,6 +261,9 @@ for bad in ("🔴🔴\n🔴\n", "🔴🍕\n"):
         pass
 
 check(arena.run_befunge("&&+.@", b"20 22\n") == b"42 ", "Befunge reads numbers and adds")
+check(arena.run_aheui("방방다망희", b"20 22\n") == b"42", "Aheui reads numbers and adds")
+check(arena.run_aheui("방망희", b"") == b"-1", "Aheui number input pushes -1 at EOF")
+check(arena.run_chroma(3, 1, [(75, 0, 130), (0, 255, 255), (139, 0, 0)], b"42\n") == b"42", "ChromaCode reads and prints a number")
 check(arena.brainloller(2, 2, [(0, 255, 0), (0, 255, 255), (0, 0, 0), (0, 0, 255)]) == "+.", "Brainloller turns clockwise on cyan")
 check(arena.run_befunge('"olleh",,,,,@', b"") == b"hello", "Befunge string mode")
 check(arena.run_befunge("5099*p099*g.@", b"") == b"5 ", "Befunge p/g reach past the field")

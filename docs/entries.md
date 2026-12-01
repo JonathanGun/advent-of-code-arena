@@ -115,6 +115,23 @@ east. Cyan (0,255,255) turns it clockwise and dark cyan (0,128,128) counterclock
 outside the ten is a no-op. Leaving the image ends the program, and a path that comes back to
 the same pixel heading the same way is an error.
 
+### ChromaCode entries
+
+[ChromaCode](https://github.com/QuantumV2/ChromaCode) is a stack language drawn one pixel per
+instruction, in the exact RGB colours of the reference interpreter, starting top-left and heading
+right. It follows that interpreter: `sub`, `div` and `mod` compute top OP second, `condskip` skips the
+next pixel when the top is nonzero and keeps it, and any other colour is a no-op. Only End stops a
+program; leaving the image is an error. Where the reference crashes: input at the end of the input
+pushes -1, mirror reverses the direction, and popping an empty stack is an error.
+
+### Aheui entries
+
+[Aheui](https://aheui.readthedocs.io/) is written in Hangul syllables: the first consonant is the
+command, the vowel moves the cursor and the final consonant is the argument. It follows the spec,
+with these choices where it is silent: the code is a rectangle as wide as its longest line and the
+cursor wraps around it, number input skips whitespace and pushes -1 at the end of the input, numbers
+print with nothing after them, and the ㅎ storage (the extension protocol) is not supported.
+
 ### Befunge entries
 
 Befunge-93, with these choices where the spec leaves room or is too small:
@@ -150,6 +167,8 @@ so read the first character of a line with `Open your mind` to see whether input
 | `.png` | [Piet](https://www.dangermouse.net/esoteric/piet.html), esoteric | (not compiled) | interpreter inside `score.py` |
 | `.piet` | [🅿🅸🅴🆃](https://esolangs.org/wiki/%F0%9F%85%BF%F0%9F%85%B8%F0%9F%85%B4%F0%9F%86%83) (Piet in emoji), esoteric | (not compiled) | interpreter inside `score.py` |
 | `.bl.png` | [Brainloller](https://esolangs.org/wiki/Brainloller) (Brainfuck as pixels), esoteric | (not compiled) | interpreter inside `score.py` |
+| `.chroma.png` | [ChromaCode](https://github.com/QuantumV2/ChromaCode), esoteric | (not compiled) | interpreter inside `score.py` |
+| `.aheui` | [Aheui](https://aheui.readthedocs.io/), esoteric | (not compiled) | interpreter inside `score.py` |
 | `.b93` | [Befunge-93](https://esolangs.org/wiki/Befunge), esoteric | (not compiled) | interpreter inside `score.py` |
 | `.spl` | [Shakespeare](https://esolangs.org/wiki/Shakespeare), esoteric | (not compiled) | `shakespeare run entry.spl` ([shakespearelang](https://pypi.org/project/shakespearelang/), `uv tool install shakespearelang`) |
 

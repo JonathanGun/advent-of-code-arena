@@ -12,7 +12,7 @@ Scores Advent of Code solutions by CPU instructions, peak memory, source bytes a
 ## What it does
 
 - Turns every puzzle part into five boards, each decided by one number where lower wins.
-- Lists solves in esoteric languages (Brainfuck, Brainloller, Piet, 🅿🅸🅴🆃, Befunge, Shakespeare) as solved. They have no board place.
+- Lists solves in esoteric languages (Brainfuck, Brainloller, ChromaCode, Piet, 🅿🅸🅴🆃, Befunge, Aheui, Shakespeare) as solved. They have no board place.
 - Lets the file name pick the boards: `golf_bytes.py` enters Bytes only, `baseline.py` enters every board.
 - Measures every entry on one Mac with `/usr/bin/time -l`, three runs, lowest kept.
 - Keeps any entry whose output doesn't match the accepted answer off every board.
