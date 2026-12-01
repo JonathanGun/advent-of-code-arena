@@ -1,0 +1,10 @@
+title: advent-of-code-arena
+description: Advent of Code, golfed on every metric I can measure.
+theme: jekyll-theme-cayman
+exclude:
+  - docs
+  - build
+  - score.py
+  - selftest.py
+  - AGENTS.md
+  - CLAUDE.md

@@ -8,7 +8,7 @@ number where lower wins: how many CPU instructions the solution retires, its pea
 its source size, its binary size. Entries come from me, from an AI, and from anyone who
 sends a pull request, in any supported language.
 
-[Contributing](CONTRIBUTING.md) · [License](LICENSE)
+**[See the boards](https://jonathangun.github.io/advent-of-code-arena/)** · [Contributing](CONTRIBUTING.md) · [License](LICENSE)
 
 ## The scored track
 
@@ -22,11 +22,11 @@ winner: a golfed one-liner tops Source bytes and a careful solution tops Instruc
 | Source bytes | exact file size, nothing trimmed | every scored entry |
 | Binary size | size of the binary from the entry's build, after `strip` | C++, Rust, Go |
 
-Wall time is shown next to instructions but never ranked, because it changes from run to
-run. Instruction counts are steady, so speed is ranked by those.
+Wall time is shown next to instructions but decides nothing, because it changes from run
+to run. Instruction counts are far steadier, so speed is judged by those.
 
-Boards exist per day and per part. Each board ranks every language together (`#`) and
-every language on its own (`in lang`). An interpreted language carries its interpreter's
+Boards exist per day and per part. Each board lists every language together (`#`) and
+every language on its own (`in lang`). An interpreted language includes its interpreter's
 startup (an empty Python script already retires about 145 million instructions), so
 compare across languages with that in mind.
 
@@ -109,7 +109,7 @@ source bytes, and the boards show the flags each entry used. Every binary goes t
 ### SQL entries
 
 Read the input with `readfile('/dev/stdin')` and print the answer with one `SELECT`. This
-one sums a list of numbers, one per line:
+example sums a list of numbers, one per line:
 
 ```sql
 WITH RECURSIVE lines(rest, total) AS (
@@ -140,13 +140,13 @@ roughly a billion commands.
 [spec](https://www.dangermouse.net/esoteric/piet.html), with these choices where the spec
 leaves room:
 
-- Save the program as an 8-bit RGB or RGBA PNG, not interlaced. Any codel size works:
+- Save the program as a non-interlaced 8-bit RGB or RGBA PNG. Any codel size works:
   `score.py` takes the greatest common divisor of all same-colour runs, so draw it as big
   as you like.
 - Only the 20 Piet colours are allowed. Any other colour is an error that names the pixel.
 - White is crossed as in the 2008 revision of the spec: slide straight, and on hitting a
   wall toggle the codel chooser and turn the direction pointer.
-- A command that can't be carried out is ignored: too few values on the stack, division
+- A command that can't be carried out is ignored. That covers too few values on the stack, division
   by zero, or `in` at the end of the input. To detect the end of the input, push a
   sentinel before reading.
 - `div` rounds down (floor division), and `mod` takes the sign of the divisor.
@@ -163,10 +163,13 @@ leaves room:
    `answers` (line 1 is part a, line 2 is part b). An entry that fails, crashes, or runs
    past 60 seconds never appears on a board.
 3. Only passing entries get a record in `results.json`: the file's sha256, the tool
-   version and the numbers. An unchanged entry is not run again; `--force` re-runs
+   version and the numbers. An unchanged entry is not run again. `--force` re-runs
    everything. If you fix a typo in `answers`, use `--force`, because cached records are
    not re-checked.
-4. `RESULTS.md` is regenerated from `results.json` on every run.
+4. `RESULTS.md` is regenerated from `results.json` on every run, along with `index.md`,
+   the home page. GitHub Pages renders the committed markdown as
+   [the website](https://jonathangun.github.io/advent-of-code-arena/) on every push to
+   `main`, with each entry linked to its source and each Piet image shown.
 
 All official numbers come from the maintainer's machine (macOS on Apple silicon) and the
 maintainer's puzzle input, so every entry is measured under the same conditions.
@@ -185,6 +188,8 @@ maintainer's puzzle input, so every entry is measured under the same conditions.
 ```
 score.py            the runner: one file, Python stdlib only
 selftest.py         end-to-end checks for score.py
+index.md            generated: the website's home page
+_config.yml         GitHub Pages (Jekyll) settings
 build/              entry copies and binaries (gitignored)
 <year>/
   RESULTS.md        generated boards, committed

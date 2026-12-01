@@ -31,6 +31,7 @@ BUILD_TIMEOUT = 300  # compile time is never measured, only bounded
 # ever adds. ponytail: min of 3 runs; raise RUNS if close ranks flip between re-measures.
 RUNS = 3
 OWNER = "JonathanGun"  # the GitHub user behind the `me` author
+REPO_URL = f"https://github.com/{OWNER}/advent-of-code-arena"  # entry names link to their source here
 ENTRY = re.compile(r"^([ab])\.([A-Za-z0-9-]+)(?:\.(.+))?\.([^.]+)$")
 BUILD_LINE = re.compile(r"^\s*//\s*build:(.*)$")  # first line of a compiled entry
 # Highest Homebrew g++-NN, so next December's GCC bump needs no edit here.
@@ -474,6 +475,10 @@ def parse_key(key):
     return day, part, author, ext
 
 
+def entry_cell(year, key):
+    return f"[{key.split('/')[1]}]({REPO_URL}/blob/main/{year}/{key})"
+
+
 def author_cell(author):
     if author == "ai":
         return "ai"
@@ -489,7 +494,7 @@ def cell(col, rec):
     return f"`{v}`" if col == "flags" and v else v
 
 
-def render_board(metric, title, extras, board):
+def render_board(year, metric, title, extras, board):
     board.sort(key=lambda kr: (kr[1][metric], kr[0]))
     cols = [c for c in extras if any(c in rec for _, rec in board)]
     lines = [f"**{title}**", "",
@@ -500,7 +505,7 @@ def render_board(metric, title, extras, board):
         v = rec[metric]
         rank = 1 + sum(r[metric] < v for _, r in board)
         in_lang = 1 + sum(r[metric] < v for k, r in board if parse_key(k)[3] == ext)
-        row = [str(rank), str(in_lang), key.split("/")[1], author_cell(author), LANGS[ext]["name"], f"{v:,}"]
+        row = [str(rank), str(in_lang), entry_cell(year, key), author_cell(author), LANGS[ext]["name"], f"{v:,}"]
         lines.append("| " + " | ".join(row + [cell(c, rec) for c in cols]) + " |")
     return lines + [""]
 
@@ -526,7 +531,7 @@ def render(year_dir, results):
         for metric, title, extras in METRICS:
             board = [kr for kr in groups[day, part] if metric in kr[1]]
             if board:
-                lines += render_board(metric, title, extras, board)
+                lines += render_board(year_dir.name, metric, title, extras, board)
         free = sorted(k for k, _ in groups[day, part] if LANGS[parse_key(k)[3]].get("free"))
         if free:
             lines += render_free(year_dir, free)
@@ -538,12 +543,26 @@ def render_free(year_dir, keys):
     items, images = [], []
     for key in keys:
         _, _, author, ext = parse_key(key)
-        items.append(f"{key.split('/')[1]} ({LANGS[ext]['name']}, {author_cell(author)})")
+        items.append(f"{entry_cell(year_dir.name, key)} ({LANGS[ext]['name']}, {author_cell(author)})")
         if ext == "png" and (year_dir / key).exists():
             w = struct.unpack(">I", (year_dir / key).read_bytes()[16:20])[0]
             images.append(f'<img src="{key}" alt="{key.split("/")[1]}" width="{w * max(1, 320 // w)}"'
                           ' style="image-rendering: pixelated">')
     return ["**Solved, free track:** " + " · ".join(items), ""] + ([" ".join(images), ""] if images else [])
+
+
+def render_index(root):
+    """The GitHub Pages home: one line per year that has results, newest first."""
+    lines = ["# advent-of-code-arena", "", "Advent of Code, golfed on every metric I can measure.", "",
+             "## Results", ""]
+    for d in sorted((d for d in root.iterdir() if re.fullmatch(r"\d{4}", d.name) and (d / "RESULTS.md").exists()),
+                    reverse=True):
+        results = json.loads((d / "results.json").read_text()) if (d / "results.json").exists() else {}
+        days = len({k.split("/")[0] for k in results})
+        lines.append(f"- [{d.name}]({d.name}/RESULTS.md): {len(results)} solved entries across {days} days")
+    lines += ["", "How the boards work, the rules, and how to put your own solution on them:",
+              "[README](README.md) · [Contributing](CONTRIBUTING.md)"]
+    return "\n".join(lines) + "\n"
 
 
 # ---------------------------------------------------------------- main
@@ -572,6 +591,7 @@ def main(argv):
     ok = all([score_day(year_dir, day, results, force, only) for day in days])
     results_path.write_text(json.dumps(results, indent=1, sort_keys=True) + "\n")
     (year_dir / "RESULTS.md").write_text(render(year_dir, results))
+    (year_dir.parent / "index.md").write_text(render_index(year_dir.parent))
     return 0 if ok else 1
 
 

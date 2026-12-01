@@ -167,8 +167,8 @@ code, out = score("2000", "4")
 check(code == 0 and "04/a.me.bf  ok  solved" in out, "BF entry solves", out)
 check(set(results()["04/a.me.bf"]) == {"sha256", "version"}, "free-track record holds no numbers", out)
 day4 = board().split("## Day 04")[1]
-check("**Solved, free track:** a.me.bf (Brainfuck, [JonathanGun]" in day4, "Solved line", board())
-check("| a.me.bf |" not in board(), "BF never on a board", board())
+check("**Solved, free track:** [a.me.bf](" in day4 and "(Brainfuck, [JonathanGun]" in day4, "Solved line", board())
+check(not any(s.startswith("|") and "a.me.bf" in s for s in board().splitlines()), "BF never on a board", board())
 
 # ---------------------------------------------------------------- d: Piet (free track)
 import random  # noqa: E402
@@ -234,6 +234,12 @@ day5 = board().split("## Day 05")[1]
 check('<img src="05/a.me.png" alt="a.me.png" width="318" style="image-rendering: pixelated">' in day5,
       "Piet image embedded, scaled crisply", day5)
 check('<img src="05/b.me.big.png" alt="b.me.big.png" width="306"' in day5, "big image scaled", day5)
+
+# ---------------------------------------------------------------- e: GitHub Pages
+index = (TMP / "index.md").read_text()
+check("- [2000](2000/RESULTS.md): " in index, "index.md links each year", index)
+check("[a.me.cpp](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2000/03/a.me.cpp)" in board(),
+      "entry names link to their source", board())
 
 shutil.rmtree(TMP)
 print("selftest ok")

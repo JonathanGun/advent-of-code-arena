@@ -1,7 +1,7 @@
 # Contributing
 
 Anyone can put a solution on the boards. A contribution is one or more entry files in a
-pull request. The maintainer runs the scoring, so you don't need to commit any results.
+pull request. The maintainer runs the scoring. You don't commit any results.
 
 ## Submit an entry
 
@@ -17,7 +17,7 @@ pull request. The maintainer runs the scoring, so you don't need to commit any r
 3. Follow the contract: read the whole puzzle input from **stdin** and print **only the
    answer** on stdout.
 4. Test it on your own puzzle input. Put your `input` and `answers` files in the day
-   folder; both are gitignored, so they won't end up in your PR. Then run:
+   folder. Both are gitignored, so they stay out of your PR. Then run:
 
    ```sh
    python3 score.py 2026/01/a.octocat.py
@@ -30,14 +30,14 @@ pull request. The maintainer runs the scoring, so you don't need to commit any r
 
 ## What happens next
 
-- **Review.** Your code will run on the maintainer's machine, so it gets read first. Golfed
-  code is welcome. Obfuscated code, network access, reading any file other than stdin, or
-  anything that looks unsafe gets the PR closed.
+- **Review.** Your code runs on the maintainer's machine, so it gets read first. Golfed
+  code is welcome. A PR gets closed for obfuscated code, network access, reading files
+  other than stdin, or anything that looks unsafe.
 - **Scoring.** After merging, the maintainer runs `score.py` with his own puzzle input. If
   your entry produces his accepted answer too, it appears on the boards with your GitHub
   username linked to your profile. If it doesn't, you'll hear about it in the PR.
 - **Numbers.** Every official number is measured on the maintainer's machine, so it won't
-  match what your machine reports. That keeps all entries comparable.
+  match what your machine reports.
 
 ## Rules
 
