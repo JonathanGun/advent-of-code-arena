@@ -58,6 +58,14 @@ interpreter, not the entry. AI attempts was dropped as a metric on 2026-12-01.
   (minimal, greyscale; season dropdown defaulting to the latest year, day and part pickers,
   one tab per board showing its best value, a free-track tab, a language filter) that renders a `boards.json` written by `score.py`. Ranking stays in
   `score.py`; the page only displays. `RESULTS.md` stays for reading on GitHub.
+- A server, ever (decided 2026-12-01, Jonathan's core decision). The site stays static on
+  GitHub Pages. Its submit form only builds the file name and opens GitHub's own editor
+  (`/new/main?filename=...&value=...`), which forks the repo and opens a pull request. Nothing
+  in the browser is trusted: the answer is checked when the maintainer runs `score.py` on
+  his input after reading the code. A GitHub Action could do that check later, but only
+  when he triggers it by hand after review (the input stays a secret, and PR code must not
+  run next to secrets unread). Profiles (`#@name`) and achievements are computed in the
+  page from `boards.json`.
 
 ## Anti-goals (failure even if it technically works)
 
@@ -149,6 +157,13 @@ advent-of-code-arena/
 - AI entries: no note file and no attempt count (dropped 2026-12-01). The model can go in
   the tag, e.g. `a.ai.opus_bytes.py`. He runs the AI only after his own solve, so it
   can't spoil his. This rule goes in the README and is not enforced.
+- Authors on the site (changed 2026-12-01 at Jonathan's request): `me` and `ai` both show as
+  joegun and link to github.com/JonathanGun; AI entries keep a small `ai` mark. File names
+  keep `me` and `ai`, and `joegun` is reserved for contributors.
+- Bash and Perl (added 2026-12-01 for the Bytes board): `/bin/bash` and `/usr/bin/perl`
+  ship with macOS. Bash enters Bytes only, because `/usr/bin/time -l` doesn't count the
+  instructions of a pipeline's other processes (measured: 51M counted for a pipeline
+  whose Python stage alone retires 1.7B).
 - His 2026 day 1 (`Competitive-Programming-Archive/adventofcode/2026/1.py`, untracked
   there) moves to the new repo as `2026/01/a.me.py` / `b.me.py`, converted to the
   stdin/stdout contract.

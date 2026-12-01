@@ -43,7 +43,9 @@ boards.json              generated: every year's ranked boards
 - A compiled entry may set its own build flags on its first line (`// build: ...`);
   otherwise `score.py`'s defaults apply. The compiler is fixed per language. Compile
   time is never measured.
-- Keep `score.py` a single stdlib-only file. The tooling must not cost more of December
+- Keep `score.py` a single stdlib-only file.
+- The website stays static (GitHub Pages). No server: submissions become pull requests
+  through GitHub's editor. The tooling must not cost more of December
   than the puzzles do.
 - AI entries are written only after my own solve for that part.
 - Contributed code runs on my machine when scored. Review a PR's code, including any
@@ -52,5 +54,6 @@ boards.json              generated: every year's ranked boards
 ## Toolchain on this machine
 
 python3, Homebrew GCC (`g++-NN`, Apple clang lacks `<bits/stdc++.h>`), rustc, go,
-hyperfine, sqlite3 (bundled with macOS, runs `.sql` entries). No Brainfuck or Piet interpreter is installed. Brainfuck is interpreted inside
+hyperfine, sqlite3 (bundled with macOS, runs `.sql` entries), /bin/bash 3.2 and /usr/bin/perl
+(bundled, run `.sh` and `.pl` entries; Bash enters Bytes only). No Brainfuck or Piet interpreter is installed. Brainfuck is interpreted inside
 `score.py`. For Piet, see "Left to the builder" in the design.

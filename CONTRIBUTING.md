@@ -3,7 +3,16 @@
 Anyone can put a solution on the boards. A contribution is one or more entry files in a
 pull request. The maintainer runs the scoring. You don't commit any results.
 
-## Submit an entry
+## The quick way: the website
+
+Press **submit** on [the website](https://jonathangun.github.io/advent-of-code-arena/) and fill in
+the day, part, your GitHub username, language, boards, a name and your code. It builds the
+file name and opens GitHub's editor with the file filled in. GitHub forks the repository for
+you and offers to open a pull request. A Piet image goes through GitHub's upload page
+instead. The site is static, so it can't run your code: test it on your own input first
+(step 4 below).
+
+## Submit an entry by hand
 
 1. Fork the repository and clone your fork.
 2. Solve the puzzle and save your solution as
@@ -13,7 +22,7 @@ pull request. The maintainer runs the scoring. You don't commit any results.
    - `tag` is optional: words separated by `_`. Board words (`instructions`, `memory`,
      `bytes`, `binary`) pick the boards you compete on; without any, the entry is a
      baseline on every board. The other words name the entry (`golf`, `tiny`, `fast`).
-   - `me` and `ai` are reserved author names.
+   - `me`, `ai` and `joegun` are reserved author names.
    - The extension must be one of the languages listed in the [README](README.md#languages).
 3. Follow the contract: read the whole puzzle input from **stdin** and print **only the
    answer** on stdout.

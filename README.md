@@ -18,10 +18,13 @@ off Instructions. An entry that picks none is a baseline and appears on every bo
 
 | Board | What is measured | Applies to |
 |---|---|---|
-| Instructions | "instructions retired" from macOS `/usr/bin/time -l` | every scored entry |
-| Peak memory | "maximum resident set size" from the same run | every scored entry |
+| Instructions | "instructions retired" from macOS `/usr/bin/time -l` | every scored entry except Bash |
+| Peak memory | "maximum resident set size" from the same run | every scored entry except Bash |
 | Source bytes | exact file size, nothing trimmed | every scored entry |
 | Binary size | size of the binary from the entry's build, after `strip` | C++, Rust, Go |
+
+Bash competes on Source bytes only: `/usr/bin/time -l` doesn't count the instructions of the
+other programs in a pipeline, so a script could hide its work in them.
 
 Wall time is shown next to instructions but decides nothing, because it changes from run
 to run. Instruction counts are far steadier, so speed is judged by those.
@@ -49,6 +52,8 @@ every solved Piet image.
 | `.rs` | Rust | `--edition 2024 -C opt-level=3` | the binary |
 | `.go` | Go | `-trimpath "-ldflags=-s -w"` | the binary |
 | `.sql` | SQL on SQLite (the `sqlite3` that ships with macOS) | (not compiled) | `sqlite3 :memory: ".read entry.sql"` |
+| `.sh` | Bash 3.2 (`/bin/bash`, ships with macOS), may call the macOS command-line tools; Source bytes only | (not compiled) | `bash entry.sh` |
+| `.pl` | Perl 5 (`/usr/bin/perl`, ships with macOS) | (not compiled) | `perl entry.pl` |
 | `.bf` | Brainfuck, free track | (not compiled) | interpreter inside `score.py` |
 | `.png` | [Piet](https://www.dangermouse.net/esoteric/piet.html), free track | (not compiled) | interpreter inside `score.py` |
 
@@ -86,8 +91,9 @@ An entry is one file:
 ```
 
 - `part` is `a` or `b`. The two parts are separate entries.
-- `author` is `me` (the maintainer, [JonathanGun](https://github.com/JonathanGun)), `ai`,
-  or a contributor's GitHub username. The boards link each author to their GitHub profile.
+- `author` is `me` (the maintainer, [JonathanGun](https://github.com/JonathanGun), shown as
+  joegun), `ai` (also shown as joegun, with an `ai` mark), or a contributor's GitHub
+  username. Every author gets a profile page on the website with their stats and achievements.
 - `tag` is optional: words separated by `_`. Words that name a board (`instructions`,
   `memory`, `bytes`, `binary`) pick the boards the entry enters; with none, it enters every
   board that applies. The other words are the entry's name on the website ("baseline" if
@@ -174,8 +180,11 @@ leaves room:
    not re-checked.
 4. `RESULTS.md` and `boards.json` are regenerated from `results.json` on every run.
    [The website](https://jonathangun.github.io/advent-of-code-arena/) is a static
-   `index.html` that reads `boards.json`: pick a season, day and part, then one tab per board
-   (each showing its best value) plus the free track, with a language filter. GitHub Pages serves it on every push to `main`.
+   `index.html` that reads `boards.json`: pick a season and a day, then one tab per board
+   (each showing its best value) plus the free track, Part A above Part B. The `lang` column
+   header filters by language, each author has a profile (`#@name`) with stats and
+   achievements, and the **submit** button turns a solution into a pull request. There is no
+   server: GitHub Pages serves the files on every push to `main`.
 
 All official numbers come from the maintainer's machine (macOS on Apple silicon) and the
 maintainer's puzzle input, so every entry is measured under the same conditions.
@@ -210,7 +219,8 @@ docs/design.md      why the arena works the way it does
 
 ## Contributing
 
-Pull requests with new entries are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md) for
+Pull requests with new entries are welcome, and the **submit** button on the website opens
+one for you. See [CONTRIBUTING.md](CONTRIBUTING.md) for
 how to name, test and submit one, and what happens after you open the PR.
 
 ## License
