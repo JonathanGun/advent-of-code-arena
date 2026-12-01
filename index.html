@@ -289,9 +289,11 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;",
 let D, S = {page: {a: 0, b: 0}, gap: "lead"};  // gap: to #1 ("lead") or to the entry just above ("next")
 
 const gapHead = () => `<button type="button" class="num gap-h" data-gap title="Click to switch between the gap to #1 and to the entry above">${S.gap === "lead" ? "Δ #1" : "Δ next"} ⇄</button>`;
-function gapOf(tab, rs, i) {  // "+0.9M": how far behind #1, or behind the entry just above
+function gapOf(tab, rs, i) {  // "+6.3%" behind #1 (or the entry just above); the absolute gap is the tooltip
   const ref = S.gap === "lead" ? rs[0] : rs[i - 1];
-  return !i || !ref || rs[i].value === ref.value ? "" : "+" + (tab === "all" ? (rs[i].value - ref.value).toFixed(2) : short(tab, rs[i].value - ref.value));
+  if (!i || !ref || rs[i].value === ref.value) return "";
+  const d = rs[i].value - ref.value, pct = 100 * d / ref.value;
+  return `<span title="+${tab === "all" ? d.toFixed(2) + "×" : short(tab, d)}">+${pct < 10 ? pct.toFixed(1) : Math.round(pct).toLocaleString("en-US")}%</span>`;
 }
 function short(tab, v) {  // 13382639 -> 13.4M, 1409024 -> 1.41 MB, 79 -> 79 B, all-rounder 1.784 -> 1.78×
   if (tab === "all") return v.toFixed(2) + "×";
