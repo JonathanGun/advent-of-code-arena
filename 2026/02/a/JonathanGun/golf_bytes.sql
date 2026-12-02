@@ -1,0 +1,1 @@
+with c as(select readfile('/dev/fd/0')s,0 t union select substr(s,2),t+6-(t+1279%unicode(s)/2)%6 from c)select max(t)from c

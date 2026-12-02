@@ -1,0 +1,1 @@
+print(len(s:=input())*6-max(map('rvbgyo'.find,s)))

@@ -1,0 +1,1 @@
+awk '$0=6*length-6+match("oygbvr","["$0"]")'

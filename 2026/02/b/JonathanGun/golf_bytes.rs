@@ -1,0 +1,1 @@
+use std::io::*;fn main(){let(t,m)=stdin().bytes().fold((0,0),|(t,m),c|(t+6,m.max(100676%c.unwrap()as i32%7)));print!("{}",t-m)}

@@ -1,0 +1,1 @@
+use std::io::*;fn main(){print!("{}",stdin().bytes().fold(0,|t,c|t+6-(t+1279%c.unwrap()as i32/2)%6))}

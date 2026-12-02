@@ -1,0 +1,1 @@
+select 6*length(s)-max(instr('vbgyo',substr(s,value,1)))from(select readfile('/dev/fd/0')s),generate_series(1,length(s))
