@@ -48,8 +48,8 @@ instead. The site is static, so it can't run your code: test it on your own inpu
 - **Review.** Your code runs on the maintainer's machine, so it gets read first. Golfed
   code is welcome. A PR gets closed for obfuscated code, network access, reading files
   other than stdin, or anything that looks unsafe.
-- **Scoring.** After merging, the maintainer runs `score.py` with his own puzzle input. If
-  your entry produces his accepted answer too and passes every test case of its day, it
+- **Scoring.** After merging, the maintainer runs `score.py` with their own puzzle input. If
+  your entry produces their accepted answer too and passes every test case of its day, it
   appears on the boards with your GitHub username linked to your profile. If it doesn't,
   you'll hear about it in the PR.
 - **Numbers.** Every official number is measured on the maintainer's machine, so it won't
