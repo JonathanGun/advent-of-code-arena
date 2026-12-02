@@ -1,5 +1,5 @@
 {
- "01/a/ai/allround.c": {
+ "01/a/JonathanGun/allround.c": {
   "binary": 1344,
   "bytes": 347,
   "flags": "-std=gnu89 -static -nostdlib -Os -N",
@@ -10,7 +10,7 @@
   "version": "gcc (Debian 14.2.0-19) 14.2.0",
   "wall": 0.000977984
  },
- "01/a/ai/bare.s": {
+ "01/a/JonathanGun/bare.s": {
   "binary": 736,
   "bytes": 3667,
   "flags": "-static -nostdlib -Wl,-n,--build-id=none",
@@ -21,39 +21,39 @@
   "version": "GNU as 2.44",
   "wall": 0.002412454
  },
- "01/a/ai/baseline.aheui": {
+ "01/a/JonathanGun/baseline.aheui": {
   "sha256": "c16992320cfa69f27afae36f5f4819da9521a5c09ac3d863ecf46c8afd5d2cd4",
   "version": "score.py aheui 1"
  },
- "01/a/ai/baseline.b93": {
+ "01/a/JonathanGun/baseline.b93": {
   "sha256": "3319c57bdcc342cacb6d8f7b1c7e5cebf1599d9961b017d3adece668baeff913",
   "version": "score.py befunge 1"
  },
- "01/a/ai/baseline.bf": {
+ "01/a/JonathanGun/baseline.bf": {
   "sha256": "03242276b069100a6aec4e072a26715629879257da0cace6c62ee243b317cf00",
   "version": "score.py bf 1"
  },
- "01/a/ai/baseline.bl.png": {
+ "01/a/JonathanGun/baseline.bl.png": {
   "sha256": "02bd4728a16300aab407a3c250923143da82ec53d609ee2377987d6e3ec871b1",
   "version": "score.py brainloller 1"
  },
- "01/a/ai/baseline.chroma.png": {
+ "01/a/JonathanGun/baseline.chroma.png": {
   "sha256": "028b4118eca47d6308c15c65e48c793abcc2c06c0f4529d5e9dfe92e7f6d1100",
   "version": "score.py chromacode 1"
  },
- "01/a/ai/baseline.piet": {
+ "01/a/JonathanGun/baseline.piet": {
   "sha256": "c1fe86d608bdba174fcda8d1be32bf248fe0aba6784bdbf35303966e73edbaf1",
   "version": "score.py piet 1"
  },
- "01/a/ai/baseline.png": {
+ "01/a/JonathanGun/baseline.png": {
   "sha256": "cbe9ca60f8fae3c2f28ac694fd0da1fe9376333ec3755268203206c9938c31fa",
   "version": "score.py piet 1"
  },
- "01/a/ai/baseline.spl": {
+ "01/a/JonathanGun/baseline.spl": {
   "sha256": "445f34c2a8f495381364c002b94ea496d2153e24a76ca235abf517b8867252ae",
   "version": "shakespearelang 1.0.0"
  },
- "01/a/ai/fast_instructions_memory.py": {
+ "01/a/JonathanGun/fast_instructions_memory.py": {
   "bytes": 206,
   "image": "aoc-arena:47948fb7796c",
   "instructions": 39297062,
@@ -62,12 +62,12 @@
   "version": "Python 3.13.5",
   "wall": 0.010909021
  },
- "01/a/ai/golf_bytes.05ab1e": {
+ "01/a/JonathanGun/golf_bytes.05ab1e": {
   "bytes": 10,
   "sha256": "7a01f202706be809a273f946264abe5d94635f191f0b19ce6756f474c6c5cfeb",
   "version": "05ab1e c31668b"
  },
- "01/a/ai/golf_bytes.cpp": {
+ "01/a/JonathanGun/golf_bytes.cpp": {
   "binary": 67608,
   "bytes": 167,
   "flags": "-std=c++23 -O2",
@@ -78,7 +78,7 @@
   "version": "g++ (Debian 14.2.0-19) 14.2.0",
   "wall": 0.001431414
  },
- "01/a/ai/golf_bytes.go": {
+ "01/a/JonathanGun/golf_bytes.go": {
   "binary": 1550168,
   "bytes": 209,
   "flags": "-trimpath \"-ldflags=-s -w\"",
@@ -89,12 +89,12 @@
   "version": "go version go1.24.4 linux/arm64",
   "wall": 0.004187992
  },
- "01/a/ai/golf_bytes.jelly": {
+ "01/a/JonathanGun/golf_bytes.jelly": {
   "bytes": 14,
   "sha256": "da204468494b2107f024b84af7a16ddc3511fcfecd2bf77280c9bc3a3d6ed4b0",
   "version": "jelly 0.1.31"
  },
- "01/a/ai/golf_bytes.pl": {
+ "01/a/JonathanGun/golf_bytes.pl": {
   "bytes": 68,
   "image": "aoc-arena:47948fb7796c",
   "instructions": 9577827,
@@ -103,7 +103,7 @@
   "version": "perl 5.40.1",
   "wall": 0.00249762
  },
- "01/a/ai/golf_bytes.py": {
+ "01/a/JonathanGun/golf_bytes.py": {
   "bytes": 67,
   "image": "aoc-arena:47948fb7796c",
   "instructions": 164459430,
@@ -112,7 +112,7 @@
   "version": "Python 3.13.5",
   "wall": 0.012339185
  },
- "01/a/ai/golf_bytes.rs": {
+ "01/a/JonathanGun/golf_bytes.rs": {
   "binary": 395616,
   "bytes": 266,
   "flags": "--edition 2024 -C opt-level=3",
@@ -123,12 +123,12 @@
   "version": "rustc 1.85.1 (4eb161250 2025-03-15) (built from a source tarball)",
   "wall": 0.00119504
  },
- "01/a/ai/golf_bytes.sh": {
+ "01/a/JonathanGun/golf_bytes.sh": {
   "bytes": 36,
   "sha256": "1ea09619bf6300f897ca89daf1577664aa4da80fcae975b8e32415d0507011c9",
   "version": "bash 3.2.57"
  },
- "01/a/ai/golf_bytes.sql": {
+ "01/a/JonathanGun/golf_bytes.sql": {
   "bytes": 199,
   "image": "aoc-arena:47948fb7796c",
   "instructions": 8239102,
@@ -137,12 +137,12 @@
   "version": "sqlite3 3.46.1",
   "wall": 0.003228994
  },
- "01/a/ai/golf_bytes.vy": {
+ "01/a/JonathanGun/golf_bytes.vy": {
   "bytes": 10,
   "sha256": "70884c6a2fcc668ec1f7b60311f656883543089adf943ac6e5888b446e390219",
   "version": "vyxal 2.22.4.3"
  },
- "01/a/ai/json_instructions_memory.sql": {
+ "01/a/JonathanGun/json_instructions_memory.sql": {
   "bytes": 305,
   "image": "aoc-arena:47948fb7796c",
   "instructions": 8372238,
@@ -151,7 +151,7 @@
   "version": "sqlite3 3.46.1",
   "wall": 0.00261262
  },
- "01/a/ai/nosection_binary.s": {
+ "01/a/JonathanGun/nosection_binary.s": {
   "binary": 284,
   "bytes": 1878,
   "flags": "-static -nostdlib -Wl,-n,-z,nosectionheader,--build-id=none",
@@ -162,7 +162,7 @@
   "version": "GNU as 2.44",
   "wall": 0.000977735
  },
- "01/a/ai/stack_memory.cpp": {
+ "01/a/JonathanGun/stack_memory.cpp": {
   "binary": 1176,
   "bytes": 1684,
   "flags": "-std=c++23 -Os -static -nostdlib -fno-exceptions -fno-asynchronous-unwind-tables -fno-stack-protector -fno-tree-loop-distribute-patterns",
@@ -173,7 +173,7 @@
   "version": "g++ (Debian 14.2.0-19) 14.2.0",
   "wall": 0.000676665
  },
- "01/a/ai/svc_binary.cpp": {
+ "01/a/JonathanGun/svc_binary.cpp": {
   "binary": 1088,
   "bytes": 1621,
   "flags": "-std=c++23 -Os -static -nostdlib -fno-exceptions -fno-asynchronous-unwind-tables -fno-stack-protector -fno-tree-loop-distribute-patterns -Wl,-n,--gc-sections,--build-id=none",
@@ -184,7 +184,7 @@
   "version": "g++ (Debian 14.2.0-19) 14.2.0",
   "wall": 0.000755915
  },
- "01/a/ai/syscall_instructions.cpp": {
+ "01/a/JonathanGun/syscall_instructions.cpp": {
   "binary": 1248,
   "bytes": 1968,
   "flags": "-std=c++23 -O2 -static -nostdlib -fno-exceptions -fno-asynchronous-unwind-tables -fno-stack-protector -fno-tree-loop-distribute-patterns",
@@ -195,7 +195,7 @@
   "version": "g++ (Debian 14.2.0-19) 14.2.0",
   "wall": 0.000646999
  },
- "01/a/ai/tiny_instructions_memory_binary.cpp": {
+ "01/a/JonathanGun/tiny_instructions_memory_binary.cpp": {
   "binary": 6088,
   "bytes": 998,
   "flags": "-std=c++23 -Os -nostdlib++ -fno-exceptions -fno-asynchronous-unwind-tables -Wl,--gc-sections,-z,max-page-size=4096",
@@ -206,7 +206,7 @@
   "version": "g++ (Debian 14.2.0-19) 14.2.0",
   "wall": 0.001162456
  },
- "01/a/ai/tiny_instructions_memory_binary.go": {
+ "01/a/JonathanGun/tiny_instructions_memory_binary.go": {
   "binary": 1067192,
   "bytes": 741,
   "flags": "-trimpath \"-ldflags=-s -w\"",
@@ -217,7 +217,7 @@
   "version": "go version go1.24.4 linux/arm64",
   "wall": 0.001129831
  },
- "01/a/ai/tiny_instructions_memory_binary.rs": {
+ "01/a/JonathanGun/tiny_instructions_memory_binary.rs": {
   "binary": 330000,
   "bytes": 1048,
   "flags": "--edition 2024 -C opt-level=z -C panic=abort -C lto -C codegen-units=1 -C strip=symbols",
@@ -228,7 +228,7 @@
   "version": "rustc 1.85.1 (4eb161250 2025-03-15) (built from a source tarball)",
   "wall": 0.001719606
  },
- "01/a/me/baseline.py": {
+ "01/a/JonathanGun/baseline.py": {
   "bytes": 228,
   "image": "aoc-arena:47948fb7796c",
   "instructions": 46133464,
@@ -237,7 +237,7 @@
   "version": "Python 3.13.5",
   "wall": 0.013050897
  },
- "01/b/ai/allround.c": {
+ "01/b/JonathanGun/allround.c": {
   "binary": 1344,
   "bytes": 347,
   "flags": "-std=gnu89 -static -nostdlib -Os -N",
@@ -248,7 +248,7 @@
   "version": "gcc (Debian 14.2.0-19) 14.2.0",
   "wall": 0.000817189
  },
- "01/b/ai/bare.s": {
+ "01/b/JonathanGun/bare.s": {
   "binary": 744,
   "bytes": 3770,
   "flags": "-static -nostdlib -Wl,-n,--build-id=none",
@@ -259,39 +259,39 @@
   "version": "GNU as 2.44",
   "wall": 0.000936668
  },
- "01/b/ai/baseline.aheui": {
+ "01/b/JonathanGun/baseline.aheui": {
   "sha256": "d076345e818cc34bc78d8968db60303e7f6e9e5576c64fa05074d1726b91237f",
   "version": "score.py aheui 1"
  },
- "01/b/ai/baseline.b93": {
+ "01/b/JonathanGun/baseline.b93": {
   "sha256": "066ed5874fb5a25c12d6326c019ef483e2fbbd53f0c2755cfbf13c4777fb1162",
   "version": "score.py befunge 1"
  },
- "01/b/ai/baseline.bf": {
+ "01/b/JonathanGun/baseline.bf": {
   "sha256": "ee9f5832555414b51d8c8d3412c4a89049b4746f0c6550a3e8fb41e85aaf4fb3",
   "version": "score.py bf 1"
  },
- "01/b/ai/baseline.bl.png": {
+ "01/b/JonathanGun/baseline.bl.png": {
   "sha256": "e2d306ff15684d5a94e2674eacfc78ea1a4f9b76f0e0fdc0eb7c5a67ef1098f7",
   "version": "score.py brainloller 1"
  },
- "01/b/ai/baseline.chroma.png": {
+ "01/b/JonathanGun/baseline.chroma.png": {
   "sha256": "6d0d9d8c2c6f344f7ffce67da4307accc64fc2ea0c4bed74167c8d85e1eaea83",
   "version": "score.py chromacode 1"
  },
- "01/b/ai/baseline.piet": {
+ "01/b/JonathanGun/baseline.piet": {
   "sha256": "3fff52a72ae1b0b31cc78996718040f505ec36a34a04dc9339931ad6abf01a4f",
   "version": "score.py piet 1"
  },
- "01/b/ai/baseline.png": {
+ "01/b/JonathanGun/baseline.png": {
   "sha256": "80586f5f9e0bcd12a02b7114b1865213cc0d67517cf8c88586f35e33a88581ae",
   "version": "score.py piet 1"
  },
- "01/b/ai/baseline.spl": {
+ "01/b/JonathanGun/baseline.spl": {
   "sha256": "92e8f317236fce5e9106e2ae12f288c183ae82e0de2eef3a096e473e97283841",
   "version": "shakespearelang 1.0.0"
  },
- "01/b/ai/fast_instructions_memory.py": {
+ "01/b/JonathanGun/fast_instructions_memory.py": {
   "bytes": 192,
   "image": "aoc-arena:47948fb7796c",
   "instructions": 39281179,
@@ -300,12 +300,12 @@
   "version": "Python 3.13.5",
   "wall": 0.009502902
  },
- "01/b/ai/golf_bytes.05ab1e": {
+ "01/b/JonathanGun/golf_bytes.05ab1e": {
   "bytes": 9,
   "sha256": "8243d6895b1221546c45d0955f95dcb88e40fbc6b4dda578d4025c22b02adb9f",
   "version": "05ab1e c31668b"
  },
- "01/b/ai/golf_bytes.cpp": {
+ "01/b/JonathanGun/golf_bytes.cpp": {
   "binary": 67608,
   "bytes": 182,
   "flags": "-std=c++23 -O2",
@@ -316,7 +316,7 @@
   "version": "g++ (Debian 14.2.0-19) 14.2.0",
   "wall": 0.002496252
  },
- "01/b/ai/golf_bytes.go": {
+ "01/b/JonathanGun/golf_bytes.go": {
   "binary": 1550168,
   "bytes": 218,
   "flags": "-trimpath \"-ldflags=-s -w\"",
@@ -327,12 +327,12 @@
   "version": "go version go1.24.4 linux/arm64",
   "wall": 0.003516265
  },
- "01/b/ai/golf_bytes.jelly": {
+ "01/b/JonathanGun/golf_bytes.jelly": {
   "bytes": 13,
   "sha256": "901b429ac9fb6177bd75768f39852f49711247e0fc0d674c542e46e1f2cbd0e8",
   "version": "jelly 0.1.31"
  },
- "01/b/ai/golf_bytes.pl": {
+ "01/b/JonathanGun/golf_bytes.pl": {
   "bytes": 68,
   "image": "aoc-arena:47948fb7796c",
   "instructions": 9560714,
@@ -341,7 +341,7 @@
   "version": "perl 5.40.1",
   "wall": 0.00201452
  },
- "01/b/ai/golf_bytes.py": {
+ "01/b/JonathanGun/golf_bytes.py": {
   "bytes": 64,
   "image": "aoc-arena:47948fb7796c",
   "instructions": 549596262,
@@ -350,7 +350,7 @@
   "version": "Python 3.13.5",
   "wall": 0.036806779
  },
- "01/b/ai/golf_bytes.rs": {
+ "01/b/JonathanGun/golf_bytes.rs": {
   "binary": 395616,
   "bytes": 280,
   "flags": "--edition 2024 -C opt-level=3",
@@ -361,12 +361,12 @@
   "version": "rustc 1.85.1 (4eb161250 2025-03-15) (built from a source tarball)",
   "wall": 0.001424775
  },
- "01/b/ai/golf_bytes.sh": {
+ "01/b/JonathanGun/golf_bytes.sh": {
   "bytes": 33,
   "sha256": "eb5c8dda4d5d37ea0287e2d0c5fd83a771447d4470cf84d5a0518b4c5e2919c7",
   "version": "bash 3.2.57"
  },
- "01/b/ai/golf_bytes.sql": {
+ "01/b/JonathanGun/golf_bytes.sql": {
   "bytes": 195,
   "image": "aoc-arena:47948fb7796c",
   "instructions": 8240570,
@@ -375,12 +375,12 @@
   "version": "sqlite3 3.46.1",
   "wall": 0.003786467
  },
- "01/b/ai/golf_bytes.vy": {
+ "01/b/JonathanGun/golf_bytes.vy": {
   "bytes": 9,
   "sha256": "6081f1ce9f6c3919a8941d306859a7f5f981437aea9fad515c2ee9fc7962ce8d",
   "version": "vyxal 2.22.4.3"
  },
- "01/b/ai/json_instructions_memory.sql": {
+ "01/b/JonathanGun/json_instructions_memory.sql": {
   "bytes": 304,
   "image": "aoc-arena:47948fb7796c",
   "instructions": 8373966,
@@ -389,7 +389,7 @@
   "version": "sqlite3 3.46.1",
   "wall": 0.002767788
  },
- "01/b/ai/nosection_binary.s": {
+ "01/b/JonathanGun/nosection_binary.s": {
   "binary": 284,
   "bytes": 2006,
   "flags": "-static -nostdlib -Wl,-n,-z,nosectionheader,--build-id=none",
@@ -400,7 +400,7 @@
   "version": "GNU as 2.44",
   "wall": 0.00076977
  },
- "01/b/ai/stack_memory.cpp": {
+ "01/b/JonathanGun/stack_memory.cpp": {
   "binary": 1184,
   "bytes": 1760,
   "flags": "-std=c++23 -Os -static -nostdlib -fno-exceptions -fno-asynchronous-unwind-tables -fno-stack-protector -fno-tree-loop-distribute-patterns",
@@ -411,7 +411,7 @@
   "version": "g++ (Debian 14.2.0-19) 14.2.0",
   "wall": 0.001128652
  },
- "01/b/ai/svc_binary.cpp": {
+ "01/b/JonathanGun/svc_binary.cpp": {
   "binary": 1072,
   "bytes": 1642,
   "flags": "-std=c++23 -Os -static -nostdlib -fno-exceptions -fno-asynchronous-unwind-tables -fno-stack-protector -fno-tree-loop-distribute-patterns -Wl,-n,--gc-sections,--build-id=none",
@@ -422,7 +422,7 @@
   "version": "g++ (Debian 14.2.0-19) 14.2.0",
   "wall": 0.001049683
  },
- "01/b/ai/syscall_instructions.cpp": {
+ "01/b/JonathanGun/syscall_instructions.cpp": {
   "binary": 1280,
   "bytes": 1997,
   "flags": "-std=c++23 -O2 -static -nostdlib -fno-exceptions -fno-asynchronous-unwind-tables -fno-stack-protector -fno-tree-loop-distribute-patterns",
@@ -433,7 +433,7 @@
   "version": "g++ (Debian 14.2.0-19) 14.2.0",
   "wall": 0.000909331
  },
- "01/b/ai/tiny_instructions_memory_binary.cpp": {
+ "01/b/JonathanGun/tiny_instructions_memory_binary.cpp": {
   "binary": 6088,
   "bytes": 1019,
   "flags": "-std=c++23 -Os -nostdlib++ -fno-exceptions -fno-asynchronous-unwind-tables -Wl,--gc-sections,-z,max-page-size=4096",
@@ -444,7 +444,7 @@
   "version": "g++ (Debian 14.2.0-19) 14.2.0",
   "wall": 0.000954086
  },
- "01/b/ai/tiny_instructions_memory_binary.go": {
+ "01/b/JonathanGun/tiny_instructions_memory_binary.go": {
   "binary": 1067192,
   "bytes": 762,
   "flags": "-trimpath \"-ldflags=-s -w\"",
@@ -455,7 +455,7 @@
   "version": "go version go1.24.4 linux/arm64",
   "wall": 0.00191284
  },
- "01/b/ai/tiny_instructions_memory_binary.rs": {
+ "01/b/JonathanGun/tiny_instructions_memory_binary.rs": {
   "binary": 330000,
   "bytes": 1069,
   "flags": "--edition 2024 -C opt-level=z -C panic=abort -C lto -C codegen-units=1 -C strip=symbols",
@@ -466,7 +466,7 @@
   "version": "rustc 1.85.1 (4eb161250 2025-03-15) (built from a source tarball)",
   "wall": 0.001213996
  },
- "01/b/me/baseline.py": {
+ "01/b/JonathanGun/baseline.py": {
   "bytes": 229,
   "image": "aoc-arena:47948fb7796c",
   "instructions": 46131364,

@@ -16,7 +16,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 SEED = 2026_01
 # The maintainer's baselines; `me` is the folder they had before author folders became GitHub usernames.
-REF = [next(p for a in ("JonathanGun", "me") if (p := HERE.parent / part / a / "baseline.py").exists()) for part in "ab"]
+REF = [HERE.parent / part / "JonathanGun" / "baseline.py" for part in "ab"]
 
 
 def ids(rng, width, counts):
