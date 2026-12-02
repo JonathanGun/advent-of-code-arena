@@ -411,7 +411,8 @@ def languages():
           "every esoteric entry is listed as solved", day3["free"])
     check({"entry": "a/octocat/baseline.bf", "name": "baseline", "path": "2000/03/a/octocat/baseline.bf", "lang": "bf",
            "author": "octocat", "author_url": "https://github.com/octocat"} in day3["free"], "an esoteric row", day3["free"])
-    check("**Solved, esoteric:**" in board() and not any(s.startswith("|") and "baseline.bf" in s for s in board().splitlines()),
+    ranked, _, solved = board().split("## Day 03")[1].partition("#### Esoteric (solved, not ranked)")
+    check("baseline.bf" not in ranked and "a/octocat/baseline.bf" in solved,
           "esoteric entries are listed as solved, never on a board", board())
     check(f"[a/octocat/baseline.cpp]({REPO}/blob/main/2000/03/a/octocat/baseline.cpp)" in board(),
           "entry names link to their source on the origin repo", board())
@@ -475,9 +476,8 @@ def interpreters():
     code, out = score("2000", "5")
     check(code == 0 and "05/a/octocat/baseline.png  ok  solved" in out and "05/b/octocat/big.png  ok  solved" in out,
           "Piet entries solve, codel size detected", out)
-    check('<img src="05/a/octocat/baseline.png" alt="a/octocat/baseline.png" width="318" style="image-rendering: pixelated">'
-          in board(), "a Piet image is embedded, scaled crisply", board())
-    check('<img src="05/b/octocat/big.png" alt="b/octocat/big.png" width="306"' in board(), "a big image is scaled", board())
+    check(all(f'<img src="05/{e}" alt="{e}" height="96">' in board() for e in ("a/octocat/baseline.png", "b/octocat/big.png")),
+          "every Piet image gets a preview in the esoteric table", board())
 
 
 def boards():
@@ -506,7 +506,7 @@ def boards():
           "entries appear only on the boards they picked", day6)
     check(day6["bytes"][0]["code"] == "print('arena-a-2')" and "code" not in day6["bytes"][2]
           and not any("code" in row for row in day6["instructions"]), "Bytes rows carry their code when under 1000 bytes", day6)
-    check("a/octocat/golf_bytes.py" not in board().split("## Day 06")[1].split("**Source bytes**")[0],
+    check("a/octocat/golf_bytes.py" not in board().split("## Day 06")[1].split("#### Source bytes")[0],
           "RESULTS.md follows the same boards", board())
     rows = [row for d in data["years"]["2000"].values() for p in d.values() for b in p.values() for row in b]
     check(data["repo"] == REPO and all(row["author_url"] == f"https://github.com/{row['author']}" and "ai" not in row for row in rows),
