@@ -1,14 +1,14 @@
 {
  "01/a/ai/allround.c": {
-  "binary": 67608,
-  "bytes": 182,
-  "flags": "-O2",
+  "binary": 1344,
+  "bytes": 347,
+  "flags": "-std=gnu89 -static -nostdlib -Os -N",
   "image": "aoc-arena:47948fb7796c",
-  "instructions": 245632,
-  "memory": 1384448,
-  "sha256": "78bff48e8ee3862dec99092383059d2d3d26f07c0c17a966ebf33591b42c79eb",
+  "instructions": 28525,
+  "memory": 8192,
+  "sha256": "0f0bd35e6868b739447d4ae8f76ffcbfdb8e9081390f58d079ac09d3d650c901",
   "version": "gcc (Debian 14.2.0-19) 14.2.0",
-  "wall": 0.007252028
+  "wall": 0.000977984
  },
  "01/a/ai/bare.s": {
   "binary": 736,
@@ -151,6 +151,17 @@
   "version": "sqlite3 3.46.1",
   "wall": 0.00261262
  },
+ "01/a/ai/nosection_binary.s": {
+  "binary": 284,
+  "bytes": 1878,
+  "flags": "-static -nostdlib -Wl,-n,-z,nosectionheader,--build-id=none",
+  "image": "aoc-arena:47948fb7796c",
+  "instructions": 36195,
+  "memory": 28672,
+  "sha256": "e30e8e18ff1d2eceaf8a907b25c590f5cf36868cdd2b834845087389901e4867",
+  "version": "GNU as 2.44",
+  "wall": 0.000977735
+ },
  "01/a/ai/stack_memory.cpp": {
   "binary": 1176,
   "bytes": 1684,
@@ -227,15 +238,15 @@
   "wall": 0.013050897
  },
  "01/b/ai/allround.c": {
-  "binary": 67608,
-  "bytes": 196,
-  "flags": "-O2",
+  "binary": 1344,
+  "bytes": 347,
+  "flags": "-std=gnu89 -static -nostdlib -Os -N",
   "image": "aoc-arena:47948fb7796c",
-  "instructions": 241094,
-  "memory": 1400832,
-  "sha256": "3ba9775349e7ef5f3d63a89534bdc8225cde5e2daf957ffed2ab140ee21c8989",
+  "instructions": 28553,
+  "memory": 8192,
+  "sha256": "d00107e7d1296343abc423ab5aad8a7b2ac5b9869088a0d5357ae3379be9053b",
   "version": "gcc (Debian 14.2.0-19) 14.2.0",
-  "wall": 0.001388853
+  "wall": 0.000817189
  },
  "01/b/ai/bare.s": {
   "binary": 744,
@@ -377,6 +388,17 @@
   "sha256": "7abf6e8dcef0e0cecc6e7fc636e92fc76845f5107a5bee49f6a4fab0d06191d7",
   "version": "sqlite3 3.46.1",
   "wall": 0.002767788
+ },
+ "01/b/ai/nosection_binary.s": {
+  "binary": 284,
+  "bytes": 2006,
+  "flags": "-static -nostdlib -Wl,-n,-z,nosectionheader,--build-id=none",
+  "image": "aoc-arena:47948fb7796c",
+  "instructions": 36201,
+  "memory": 28672,
+  "sha256": "c7adc0110b59e881568349e85aac58d43bc514c05c8c2c38d4f48371478f4fe7",
+  "version": "GNU as 2.44",
+  "wall": 0.00076977
  },
  "01/b/ai/stack_memory.cpp": {
   "binary": 1184,
