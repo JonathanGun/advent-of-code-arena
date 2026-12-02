@@ -10,16 +10,15 @@ An entry is one file:
 ```
 <year>/<DD>/<part>/<author>/<name>.<ext>
 
-2026/01/a/me/baseline.py               part a, my baseline: on every board
-2026/01/b/me/golf_bytes.py             part b, "golf", on the Bytes board only
-2026/01/a/ai/tiny_memory_binary.cpp    part a by an AI, "tiny", on Memory and Binary
+2026/01/a/JonathanGun/baseline.py               part a, my baseline: on every board
+2026/01/b/JonathanGun/golf_bytes.py             part b, "golf", on the Bytes board only
+2026/01/a/JonathanGun/tiny_memory_binary.cpp    part a by an AI, "tiny", on Memory and Binary
 2026/01/a/octocat/baseline.py          part a, contributed by GitHub user octocat
 ```
 
 - `part` is `a` or `b`, a folder in the day folder. The two parts are separate entries.
-- `author` is `me` (the maintainer, [JonathanGun](https://github.com/JonathanGun), shown as
-  joegun), `ai` (also shown as joegun, with an `ai` mark), or a contributor's GitHub
-  username, a folder in the part folder. Every author gets a profile page on the website
+- `author` is the GitHub username of whoever wrote it, a folder in the part folder. The
+  maintainer's folder, [JonathanGun](https://github.com/JonathanGun), also holds the AI-written entries. Every author gets a profile page on the website
   with their stats and achievements.
 - `name` is words separated by `_`. Words that name a board (`instructions`, `memory`,
   `bytes`, `binary`) pick the boards the entry enters; with none, it enters every board that

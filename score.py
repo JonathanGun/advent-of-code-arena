@@ -2,7 +2,7 @@
 """advent-of-code-arena runner.
 
     python3 score.py [year] [day] [--force]   score a year (default: this year), or one day
-    python3 score.py <entry path>             re-measure one entry, e.g. 2026/01/a/me/baseline.py
+    python3 score.py <entry path>             re-measure one entry, e.g. 2026/01/a/JonathanGun/baseline.py
 
 Python stdlib only. Needs Docker (OrbStack or Docker Desktop): every measured entry builds and runs
 in one pinned arm64 Linux image (DOCKERFILE below), built on first use. Instructions are Valgrind
@@ -37,9 +37,19 @@ BUILD_TIMEOUT = 300  # compile time is never measured, only bounded
 # (Rust's HashMap) still move it a little, and peak memory moves by a page or two, so each is the
 # minimum of RUNS runs.
 RUNS = 3
-OWNER = "JonathanGun"  # the GitHub user behind the `me` and `ai` authors
-OWNER_NAME = "joegun"  # how the boards name him
-REPO_URL = f"https://github.com/{OWNER}/advent-of-code-arena"  # entry names link to their source here
+
+
+def origin_url():
+    """The GitHub page of this checkout's `origin`, where entry names link to their source. Empty off GitHub."""
+    try:
+        url = subprocess.run(["git", "-C", str(ROOT), "remote", "get-url", "origin"], capture_output=True, text=True).stdout.strip()
+    except OSError:
+        return ""
+    m = re.search(r"github\.com[:/](.+?)(?:\.git)?/?$", url)
+    return f"https://github.com/{m[1]}" if m else ""
+
+
+REPO_URL = origin_url()
 ENTRY = re.compile(r"^([ab])/([A-Za-z0-9-]+)/([^/.]+)\.([^/]+)$")  # inside a day folder: <part>/<author>/<name>.<ext>, ext may be chroma.png
 BUILD_LINE = re.compile(r"^\s*//\s*build:(.*)$")  # first line of a compiled entry
 PLATFORM = "linux/arm64"  # passed every time: a DOCKER_DEFAULT_PLATFORM in the shell must not pick amd64
@@ -201,16 +211,16 @@ BOARDS = [m for m, _, _ in METRICS]
 # The All-rounder: every entry with these three numbers, scored by the geometric mean of value / the best value
 # among them. Binary is left out so interpreted languages can enter. Lower wins, 1.0 = best on all three.
 ALLROUND = ("instructions", "memory", "bytes")
-CODE_SHOWN = 1000  # the website shows the source of Bytes entries shorter than this  # also the name words that pick boards: a/me/golf_bytes.py
+CODE_SHOWN = 1000  # the website shows the source of Bytes entries shorter than this  # also the name words that pick boards: a/JonathanGun/golf_bytes.py
 
 
 def entry_parts(key):
-    """`01/a/ai/golf_bytes.py` (or without the day) -> ("a", "ai", "golf_bytes", "py")"""
+    """`01/a/octocat/golf_bytes.py` (or without the day) -> ("a", "octocat", "golf_bytes", "py")"""
     return ENTRY.match("/".join(key.split("/")[-3:])).groups()
 
 
 def tag_words(key):
-    """`a/ai/tiny_instructions_binary.cpp` -> ["tiny", "instructions", "binary"]"""
+    """`a/octocat/tiny_instructions_binary.cpp` -> ["tiny", "instructions", "binary"]"""
     return [w for w in re.split(r"[._]", entry_parts(key)[2]) if w]
 
 
@@ -1044,15 +1054,13 @@ def entry_cell(year, key):
 
 
 def author_link(author):
-    """(display name, GitHub URL). `me` and `ai` are both the owner; ai entries get a mark beside the name."""
-    if author in ("me", "ai"):
-        return OWNER_NAME, f"https://github.com/{OWNER}"
+    """(display name, GitHub URL). Every author folder, the maintainer's too, is a GitHub username."""
     return author, f"https://github.com/{author}"
 
 
 def author_cell(author):
     name, url = author_link(author)
-    return f"[{name}]({url})" + (" (ai)" if author == "ai" else "")
+    return f"[{name}]({url})"
 
 
 def ranked(metric, board):
@@ -1151,7 +1159,7 @@ def site_data(root):
                 _, _, author, ext = parse_key(key)
                 name, url = author_link(author)
                 return {"entry": key.split("/", 1)[1], "name": label_of(key), "path": f"{d.name}/{key}", "lang": ext,
-                        "author": name, "author_url": url, "ai": author == "ai"}
+                        "author": name, "author_url": url}
             boards = {}
             for metric, _, extras in METRICS:
                 board = [kr for kr in rows if metric in kr[1] and metric in boards_of(kr[0])]

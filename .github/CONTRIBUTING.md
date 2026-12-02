@@ -23,7 +23,7 @@ instead. The site is static, so it can't run your code: test it on your own inpu
      `binary`) pick the boards you compete on; without any, the entry is a baseline on
      every board. The other words name the entry (`golf`, `tiny`, `fast`). Call a plain
      entry `baseline`.
-   - `me`, `ai` and `joegun` are reserved author names.
+   - `author` is your GitHub username, the same rule the maintainer's `JonathanGun` folder follows.
    - The extension must be one of the languages listed in [docs/entries.md](../docs/entries.md#languages).
 3. Follow the contract: read the whole puzzle input from **stdin** and print **only the
    answer** on stdout.
@@ -53,8 +53,8 @@ instead. The site is static, so it can't run your code: test it on your own inpu
 
 ## Rules
 
-- Submit your own work. AI-written entries go under the reserved `ai` author, and only the
-  maintainer adds those.
+- Submit your own work. Only the maintainer adds AI-written entries, under `JonathanGun`, and only
+  after their own solve of that part.
 - No hardcoded answers, no network access, no reading files from disk. Your solution should
   work for any player's input.
 - A `// build:` line may tune optimisation and linking, but must not run other programs or

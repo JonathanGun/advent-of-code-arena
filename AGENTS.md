@@ -5,7 +5,7 @@ Advent of Code, but I'm bored because AI can just solve it in fraction of second
 Every AoC puzzle becomes several competitions, each scored by one number where lower
 wins: instructions, peak memory, source bytes, compiled binary size. Esoteric languages
 (Brainfuck, Brainloller, ChromaCode, Piet, 🅿🅸🅴🆃, Befunge, Aheui, Shakespeare) only have to solve it (Piet should also look
-good, a play should read well), so they are listed as solved, not ranked. Entries come from me (`me`), an AI (`ai`), or a
+good, a play should read well), so they are listed as solved, not ranked. Entries come from me or an AI (both in my GitHub-username folder, `JonathanGun`), or a
 contributor (their GitHub username, by pull request), in any language. Boards are per
 day and part, both global and per language.
 The repo works unchanged every year: a new December is a new `<year>/` folder.
@@ -27,7 +27,7 @@ site/favicon.*, apple-touch-icon.png, og.png   icons and the link preview image
 <year>/results.json      raw measurements, committed
 <year>/<DD>/input        gitignored
 <year>/<DD>/answers      gitignored: line 1 = part a, line 2 = part b
-<year>/<DD>/<part>/<author>/<name>.<ext>   one entry, e.g. a/me/baseline.py, b/ai/golf_bytes.rs, a/ai/baseline.png
+<year>/<DD>/<part>/<author>/<name>.<ext>   one entry, e.g. a/JonathanGun/baseline.py, b/JonathanGun/golf_bytes.rs, a/JonathanGun/baseline.png
                          name words split on _; board words (instructions memory bytes binary)
                          pick the boards, none = baseline on every board, the rest name it
 ```

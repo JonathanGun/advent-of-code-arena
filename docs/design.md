@@ -14,12 +14,12 @@ December means a new year folder and nothing else.
 
 ## Goals
 
-- Every entry is tagged with author (`me` for Jonathan, `ai`, or a contributor's GitHub
-  username), language, day and part.
+- Every entry is tagged with author (a GitHub username: `JonathanGun` for the maintainer and the AI, or the
+  contributor's), language, day and part.
 - An entry only counts if its output matches the accepted answer.
 - Two tracks (changed 2026-12-01 at Jonathan's request):
   - **Scored track:** Python, C, C++, Rust, Go, Assembly, SQL. Boards per day and part, per metric: one
-    global (all languages) and one per language. `me` and `ai` entries share the same
+    global (all languages) and one per language. All authors share the same
     boards, with an author column.
   - **Esoteric** (first called the free track): Brainfuck, Brainloller, ChromaCode, Piet, 🅿🅸🅴🆃, Befunge, Aheui, Shakespeare. No metric and no board: a correct entry is listed
     as solved. For Piet the aim is a beautiful image (symmetry and so on), judged by eye,
@@ -183,11 +183,14 @@ advent-of-code-arena/
   boards. Picked over jq, whose math is in doubles and can silently round answers past
   2^53, and over a spreadsheet, whose text format (`.fods`) needs LibreOffice installed.
 - AI entries: no note file and no attempt count (dropped 2026-12-01). The model can go in
-  the name, e.g. `a/ai/opus_bytes.py`. He runs the AI only after his own solve, so it
+  the name, e.g. `a/JonathanGun/opus_bytes.py`. He runs the AI only after his own solve, so it
   can't spoil his. This rule goes in the README and is not enforced.
 - Authors on the site (changed 2026-12-01 at Jonathan's request): `me` and `ai` both show as
   joegun and link to github.com/JonathanGun; AI entries keep a small `ai` mark. File names
   keep `me` and `ai`, and `joegun` is reserved for contributors.
+- One author folder (changed 2026-12-02 at the maintainer's request): `me` and `ai` merged into
+  `JonathanGun`. Every author folder is a GitHub username, so `score.py` hardcodes no owner (the repo
+  link comes from the git remote) and the site has no `ai` mark. The AI-after-my-solve rule still holds.
 - Bash and Perl (added 2026-12-01 for the Bytes board). Bash enters Bytes only, because
   a pipeline's work happens in other processes (measured on macOS: 51M counted for a
   pipeline whose Python stage alone retires 1.7B). It still runs on the Mac's `/bin/bash`

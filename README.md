@@ -39,11 +39,11 @@ the golfing languages run on your machine instead, so they need macOS and their 
 git clone https://github.com/JonathanGun/advent-of-code-arena && cd advent-of-code-arena
 pbpaste > 2026/01/input                      # your puzzle input, gitignored
 printf '%s\n%s\n' A B > 2026/01/answers      # your accepted answers for part a and part b, gitignored
-python3 score.py 2026/01/a/me/baseline.py
+python3 score.py 2026/01/a/JonathanGun/baseline.py
 ```
 
 ```
-01/a/me/baseline.py  ok  instructions 46,133,464 · memory 9,375,744 · bytes 228 · wall 0.01 s
+01/a/JonathanGun/baseline.py  ok  instructions 46,133,464 · memory 9,375,744 · bytes 228 · wall 0.01 s
 ```
 
 `python3 score.py` with no arguments scores every day of the current year and rewrites
@@ -82,7 +82,7 @@ site/                the site's generated boards.json, icons and link preview im
   <DD>/
     input            your puzzle input (gitignored)
     answers          line 1 = part a, line 2 = part b (gitignored)
-    <a|b>/<author>/<name>.<ext>   one entry, e.g. a/me/baseline.py, b/ai/golf_bytes.rs
+    <a|b>/<author>/<name>.<ext>   one entry, e.g. a/JonathanGun/baseline.py, b/JonathanGun/golf_bytes.rs
 build/               entry copies and binaries (gitignored)
 ```
 
