@@ -3,7 +3,7 @@
 
     python3 score.py [year] [day] [--force]   score a year (default: this year), or one day
     python3 score.py <entry path>             re-measure one entry, e.g. 2026/01/a/JonathanGun/baseline.py
-    python3 score.py [year] --render          rewrite RESULTS.md and site/boards.json from results.json, no runs
+    python3 score.py [year] --render          rewrite RESULTS.md, site/boards.json and README's galleries from results.json, no runs
 
 Python stdlib only. Needs Docker (OrbStack or Docker Desktop): every measured entry builds and runs
 in one pinned arm64 Linux image (DOCKERFILE below), built on first use. Instructions are Valgrind
@@ -14,6 +14,7 @@ machine, unmeasured. An entry counts only if it also passes every case in its da
 import atexit
 import datetime
 import hashlib
+import html
 import json
 import math
 import os
@@ -1223,6 +1224,37 @@ def render_free(year_dir, keys):
     return lines + [""]
 
 
+GALLERIES = ("png", "05ab1e")  # README.md shows these as a calendar of the newest year, between <!-- gallery:EXT --> and <!-- /gallery -->
+
+
+def readme_galleries(year_dir, results):
+    """README.md: a 4-wide calendar per gallery language, a Piet image or the 05AB1E code of each day."""
+    readme, year = year_dir.parent / "README.md", year_dir.name
+    if not readme.exists() or year != max(d.name for d in year_dir.parent.iterdir() if re.fullmatch(r"\d{4}", d.name)):
+        return
+    groups, days = group(results), [f"{d:02d}" for d in range(1, (12 if int(year) >= 2025 else 25) + 1)]
+    site = lambda ext, inner: f'<a href="{SITE_URL}#{year}/lang/{ext}">{inner}</a>' if SITE_URL else inner
+
+    def best(day, part, ext):  # the part's shortest accepted entry in the language
+        return min(((rec.get("bytes", 0), key) for key, rec in groups.get((day, part), []) if parse_key(key)[3] == ext), default=None)
+
+    def cell(day, ext):
+        if ext == "png":  # one painting a day: part b's, or part a's until b is painted
+            pick = best(day, "b", ext) or best(day, "a", ext)
+            img = site(ext, f'<img src="{year}/{pick[1]}" alt="Day {int(day)} in Piet" width="180">') + "<br>" if pick else ""
+            return f'<td align="center" valign="top">{img}<sub>day {int(day)}</sub></td>'
+        code = "".join(f"<br>{part} <code>{html.escape(source_text(year_dir / key).rstrip(chr(10)))}</code> <sub>{n} B</sub>"
+                       for part in "ab" if (pick := best(day, part, ext)) for n, key in [pick])
+        return f'<td valign="top"><sub>day {int(day)}</sub>{code}</td>'
+
+    text = old = readme.read_text()
+    for ext in GALLERIES:
+        table = "\n".join(["<table>"] + ["<tr>" + "".join(cell(d, ext) for d in days[i:i + 4]) + "</tr>" for i in range(0, len(days), 4)] + ["</table>"])
+        text = re.sub(rf"(<!-- gallery:{ext} -->\n).*?(<!-- /gallery -->)", lambda m: m[1] + table + "\n" + m[2], text, flags=re.S)
+    if text != old:
+        readme.write_text(text)
+
+
 def source_text(path):
     return path.read_bytes().decode("utf-8", "replace")
 
@@ -1287,6 +1319,7 @@ def main(argv):
     ok = render_only or all([score_day(year_dir, day, results, force, only) for day in days or all_days])
     results_path.write_text(json.dumps(results, indent=1, sort_keys=True) + "\n")
     (year_dir / "RESULTS.md").write_text(render(year_dir, results))
+    readme_galleries(year_dir, results)
     site = year_dir.parent / "site" / "boards.json"
     site.parent.mkdir(exist_ok=True)
     site.write_text(json.dumps(site_data(year_dir.parent), indent=1) + "\n")

@@ -214,8 +214,9 @@ the `:file.open` + `IO.binread(file, :all)` pair in `lib/reading/reader.ex`.
    unchanged entry is not run again unless the image or the test cases changed. `--force` re-runs
    everything. If you fix a typo in `answers`, use `--force`, because cached records are
    not re-checked.
-4. `RESULTS.md` and `site/boards.json` are regenerated from `results.json` on every run, and
-   `--render` regenerates them without running anything. A record whose entry file is gone is dropped.
+4. `RESULTS.md`, `site/boards.json` and the README's Piet and 05AB1E galleries (newest year only)
+   are regenerated from `results.json` on every run, and `--render` regenerates them without running
+   anything. A record whose entry file is gone is dropped.
    [The website](https://jonathangun.github.io/advent-of-code-arena/) is a static
    `index.html` that reads `site/boards.json`: pick a season and a day, then one tab per board
    (each showing its best value) plus the esoteric tab, Part A above Part B. Click a row for

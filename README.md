@@ -53,6 +53,35 @@ Or this one?! (Piet, a program drawn as an image)
 They all print the same answer. The arena ranks them by what it cost to get there: instructions
 executed, peak memory, source bytes and binary size.
 
+## Galleries
+
+The site's **language** view shows one language across every day. Two of them are kept here,
+and `score.py` refills both whenever it scores a day.
+
+### Piet
+
+Every program is a painting. Each day shows part b's, or part a's until part b is painted.
+
+<!-- gallery:png -->
+<table>
+<tr><td align="center" valign="top"><a href="https://jonathangun.github.io/advent-of-code-arena/#2026/lang/png"><img src="2026/01/b/JonathanGun/baseline.png" alt="Day 1 in Piet" width="180"></a><br><sub>day 1</sub></td><td align="center" valign="top"><a href="https://jonathangun.github.io/advent-of-code-arena/#2026/lang/png"><img src="2026/02/b/JonathanGun/baseline.png" alt="Day 2 in Piet" width="180"></a><br><sub>day 2</sub></td><td align="center" valign="top"><sub>day 3</sub></td><td align="center" valign="top"><sub>day 4</sub></td></tr>
+<tr><td align="center" valign="top"><sub>day 5</sub></td><td align="center" valign="top"><sub>day 6</sub></td><td align="center" valign="top"><sub>day 7</sub></td><td align="center" valign="top"><sub>day 8</sub></td></tr>
+<tr><td align="center" valign="top"><sub>day 9</sub></td><td align="center" valign="top"><sub>day 10</sub></td><td align="center" valign="top"><sub>day 11</sub></td><td align="center" valign="top"><sub>day 12</sub></td></tr>
+</table>
+<!-- /gallery -->
+
+### 05AB1E
+
+The shortest 05AB1E of each part. Its code page counts one byte per character.
+
+<!-- gallery:05ab1e -->
+<table>
+<tr><td valign="top"><sub>day 1</sub><br>a <code>|{γé3.£€нP</code> <sub>10 B</sub><br>b <code>|{γé3£€нP</code> <sub>9 B</sub></td><td valign="top"><sub>day 2</sub><br>a <code>Ç4÷T%8š¥6%6αO</code> <sub>13 B</sub><br>b <code>g6*IÇ4÷T%Í6%à-</code> <sub>14 B</sub></td><td valign="top"><sub>day 3</sub></td><td valign="top"><sub>day 4</sub></td></tr>
+<tr><td valign="top"><sub>day 5</sub></td><td valign="top"><sub>day 6</sub></td><td valign="top"><sub>day 7</sub></td><td valign="top"><sub>day 8</sub></td></tr>
+<tr><td valign="top"><sub>day 9</sub></td><td valign="top"><sub>day 10</sub></td><td valign="top"><sub>day 11</sub></td><td valign="top"><sub>day 12</sub></td></tr>
+</table>
+<!-- /gallery -->
+
 ## What it does
 
 - Turns every puzzle part into five boards, each decided by one number where lower wins.
@@ -64,6 +93,7 @@ executed, peak memory, source bytes and binary size.
 - Publishes a static site with:
   - a board per day and part
   - a language filter
+  - a gallery per language, across every day
   - author profiles with achievements
   - a submit button that opens a pull request
 
@@ -143,7 +173,7 @@ build/               entry copies and binaries (gitignored)
 python3 score.py                   # score every day of the current year
 python3 score.py 2026 1            # score one day
 python3 score.py 2026 --force      # re-measure everything, ignoring the cache
-python3 score.py 2026 --render     # rewrite RESULTS.md and site/boards.json only, nothing runs
+python3 score.py 2026 --render     # rewrite RESULTS.md, site/boards.json and README's galleries, nothing runs
 python3 selftest.py                # check score.py itself
 ```
 

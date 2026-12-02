@@ -512,6 +512,21 @@ def boards():
     check(data["repo"] == REPO and all(row["author_url"] == f"https://github.com/{row['author']}" and "ai" not in row for row in rows),
           "boards.json links the origin repo and each author's GitHub, with no ai mark", data["repo"])
     check(f"[a/octocat/baseline.py]({REPO}/blob/main/2000/06/a/octocat/baseline.py)" in board(), "RESULTS.md links the source", board())
+    readme = TMP / "README.md"  # the galleries: a calendar of the newest year, filled from accepted entries only
+    readme.write_text("x\n<!-- gallery:png -->\nold\n<!-- /gallery -->\n<!-- gallery:05ab1e -->\n<!-- /gallery -->\n")
+    write("03/a/octocat/golf.05ab1e", "1<2\n")
+    recs = {"03/a/octocat/golf.05ab1e": {"bytes": 3}, "03/b/octocat/big.png": {}, "03/a/octocat/old.png": {}}
+    (TMP / "2001").mkdir()
+    arena.readme_galleries(Y, recs)
+    check("old" in readme.read_text(), "an older year leaves README.md alone", readme.read_text())
+    (TMP / "2001").rmdir()
+    arena.readme_galleries(Y, recs)
+    text = readme.read_text()
+    check(text.startswith("x\n<!-- gallery:png -->\n<table>") and "old" not in text and text.count("<td") == 50
+          and '<img src="2000/03/b/octocat/big.png"' in text and "old.png" not in text
+          and "<sub>day 3</sub><br>a <code>1&lt;2</code> <sub>3 B</sub></td>" in text,
+          "README.md gets a 25-day calendar per gallery, part b's painting and the escaped 05AB1E code", text)
+    readme.unlink()
     (TMP / "cp.vy").write_text("λƛ")
     check(arena.source_bytes(TMP / "cp.vy", "vy") == 2, "a golfing language counts one byte per character")
 
