@@ -268,16 +268,29 @@
        "version": "sqlite3 3.46.1"
       },
       {
-       "entry": "a/JonathanGun/fast_instructions_memory.py",
+       "entry": "a/JonathanGun/fast_instructions.py",
        "name": "fast",
-       "path": "2026/01/a/JonathanGun/fast_instructions_memory.py",
+       "path": "2026/01/a/JonathanGun/fast_instructions.py",
        "lang": "py",
        "author": "JonathanGun",
        "author_url": "https://github.com/JonathanGun",
        "rank": 8,
        "in_lang": 1,
-       "value": 39297712,
-       "wall": 0.005612281,
+       "value": 30857473,
+       "wall": 0.005358505,
+       "version": "Python 3.13.5"
+      },
+      {
+       "entry": "a/JonathanGun/allround.py",
+       "name": "allround",
+       "path": "2026/01/a/JonathanGun/allround.py",
+       "lang": "py",
+       "author": "JonathanGun",
+       "author_url": "https://github.com/JonathanGun",
+       "rank": 9,
+       "in_lang": 2,
+       "value": 40219953,
+       "wall": 0.007106825,
        "version": "Python 3.13.5"
       },
       {
@@ -287,8 +300,8 @@
        "lang": "py",
        "author": "JonathanGun",
        "author_url": "https://github.com/JonathanGun",
-       "rank": 9,
-       "in_lang": 2,
+       "rank": 10,
+       "in_lang": 3,
        "value": 46142135,
        "wall": 0.00757325,
        "version": "Python 3.13.5"
@@ -380,15 +393,27 @@
        "version": "sqlite3 3.46.1"
       },
       {
-       "entry": "a/JonathanGun/fast_instructions_memory.py",
-       "name": "fast",
-       "path": "2026/01/a/JonathanGun/fast_instructions_memory.py",
+       "entry": "a/JonathanGun/small_memory.py",
+       "name": "small",
+       "path": "2026/01/a/JonathanGun/small_memory.py",
        "lang": "py",
        "author": "JonathanGun",
        "author_url": "https://github.com/JonathanGun",
        "rank": 8,
        "in_lang": 1,
-       "value": 8769536,
+       "value": 8155136,
+       "version": "Python 3.13.5"
+      },
+      {
+       "entry": "a/JonathanGun/allround.py",
+       "name": "allround",
+       "path": "2026/01/a/JonathanGun/allround.py",
+       "lang": "py",
+       "author": "JonathanGun",
+       "author_url": "https://github.com/JonathanGun",
+       "rank": 9,
+       "in_lang": 2,
+       "value": 8732672,
        "version": "Python 3.13.5"
       },
       {
@@ -398,8 +423,8 @@
        "lang": "py",
        "author": "JonathanGun",
        "author_url": "https://github.com/JonathanGun",
-       "rank": 9,
-       "in_lang": 2,
+       "rank": 10,
+       "in_lang": 3,
        "value": 9371648,
        "version": "Python 3.13.5"
       }
@@ -478,13 +503,25 @@
        "code": "$c{0+$_}++for<>;($a,$b,$c)=sort{$c{$b}<=>$c{$a}}keys%c;print$a*$b*$c"
       },
       {
+       "entry": "a/JonathanGun/allround.py",
+       "name": "allround",
+       "path": "2026/01/a/JonathanGun/allround.py",
+       "lang": "py",
+       "author": "JonathanGun",
+       "author_url": "https://github.com/JonathanGun",
+       "rank": 7,
+       "in_lang": 2,
+       "value": 90,
+       "code": "d={}\nfor x in map(int,open(0)):d[x]=d.get(x,0)+1\n*_,a,b,c=sorted(d,key=d.get)\nprint(a*b*c)"
+      },
+      {
        "entry": "a/JonathanGun/golf_bytes.cpp",
        "name": "golf",
        "path": "2026/01/a/JonathanGun/golf_bytes.cpp",
        "lang": "cpp",
        "author": "JonathanGun",
        "author_url": "https://github.com/JonathanGun",
-       "rank": 7,
+       "rank": 8,
        "in_lang": 1,
        "value": 167,
        "code": "#include<bits/stdc++.h>\nint c[1000],n,p=1;int main(){while(std::cin>>n)c[n]++;for(int k=3;k--;){int b=0;for(n=0;n<1000;n++)if(c[n]>c[b])b=n;p*=b;c[b]=0;}std::cout<<p;}"
@@ -496,7 +533,7 @@
        "lang": "sql",
        "author": "JonathanGun",
        "author_url": "https://github.com/JonathanGun",
-       "rank": 8,
+       "rank": 9,
        "in_lang": 1,
        "value": 199,
        "code": "with t as(select value v from json_each('['||replace(readfile('/dev/stdin'),char(10),',')||']')group by 1 order by count(*)desc,1 limit 3)select a.v*b.v*c.v from t a,t b,t c where a.v<b.v and b.v<c.v"
@@ -508,7 +545,7 @@
        "lang": "go",
        "author": "JonathanGun",
        "author_url": "https://github.com/JonathanGun",
-       "rank": 9,
+       "rank": 10,
        "in_lang": 1,
        "value": 209,
        "code": "package main\nimport.\"fmt\"\nfunc main(){c:=map[int]int{};for{var n int;if _,e:=Scan(&n);e!=nil{break};c[n]++};p:=1;for k:=0;k<3;k++{b:=0;for n,v:=range c{if v>c[b]||v==c[b]&&n<b{b=n}};p*=b;delete(c,b)};Print(p)}"
@@ -520,8 +557,8 @@
        "lang": "py",
        "author": "JonathanGun",
        "author_url": "https://github.com/JonathanGun",
-       "rank": 10,
-       "in_lang": 2,
+       "rank": 11,
+       "in_lang": 3,
        "value": 228,
        "code": "import math\nimport sys\nfrom collections import Counter\n\nN = 3\n\nids = [int(line) for line in sys.stdin]\nsorted_ids = sorted(Counter(ids).items(), key=lambda x: x[1], reverse=True)\nprint(math.prod([x[0] for x in sorted_ids[:N]]))\n"
       },
@@ -532,7 +569,7 @@
        "lang": "rs",
        "author": "JonathanGun",
        "author_url": "https://github.com/JonathanGun",
-       "rank": 11,
+       "rank": 12,
        "in_lang": 1,
        "value": 266,
        "code": "use std::io::*;fn main(){let mut s=String::new();stdin().read_to_string(&mut s);let mut c=[0;1000];for w in s.split_whitespace(){c[w.parse::<usize>().unwrap()]+=1}let mut p=1;for _ in 0..3{let b=(0..1000).max_by_key(|&i|(c[i],!i)).unwrap();p*=b;c[b]=0}print!(\"{p}\")}"
@@ -544,7 +581,7 @@
        "lang": "c",
        "author": "JonathanGun",
        "author_url": "https://github.com/JonathanGun",
-       "rank": 12,
+       "rank": 13,
        "in_lang": 1,
        "value": 383,
        "code": "//build:-std=gnu89 -static -nostdlib -Os -N\nasm(\"s:mov x8,x3;svc 0;ret\");short c[1000];char b[901]={10};u,v,w;_start(n,i){for(;n=s(0,b+1,900,63);)for(n+=n<900,i=b[3]>47;(i?c-5328:c-1528)[b[n-1]+b[n-2]*10+b[n-3]*100]++,n-=3+i;);for(i=1e3;--i;)if((n=c[i]<<10|i)>w)w=n,n>v?w=v,v=n:0,n>u?v=u,u=n:0;u=u%1024*(v%1024)*(w%1024);for(i=20;b[--i]=u%10+48,u/=10;);s(1,b+i,20-i,64);s(0,0,0,93);}"
@@ -556,7 +593,7 @@
        "lang": "s",
        "author": "JonathanGun",
        "author_url": "https://github.com/JonathanGun",
-       "rank": 13,
+       "rank": 14,
        "in_lang": 1,
        "value": 6090
       }
@@ -866,18 +903,46 @@
        "bytes": 305
       },
       {
-       "entry": "a/JonathanGun/fast_instructions_memory.py",
-       "name": "fast",
-       "path": "2026/01/a/JonathanGun/fast_instructions_memory.py",
+       "entry": "a/JonathanGun/allround.py",
+       "name": "allround",
+       "path": "2026/01/a/JonathanGun/allround.py",
        "lang": "py",
        "author": "JonathanGun",
        "author_url": "https://github.com/JonathanGun",
        "rank": 16,
        "in_lang": 1,
-       "value": 266.185,
-       "instructions": 39297712,
-       "memory": 8769536,
-       "bytes": 206
+       "value": 203.262,
+       "instructions": 40219953,
+       "memory": 8732672,
+       "bytes": 90
+      },
+      {
+       "entry": "a/JonathanGun/fast_instructions.py",
+       "name": "fast",
+       "path": "2026/01/a/JonathanGun/fast_instructions.py",
+       "lang": "py",
+       "author": "JonathanGun",
+       "author_url": "https://github.com/JonathanGun",
+       "rank": 17,
+       "in_lang": 2,
+       "value": 228.023,
+       "instructions": 30857473,
+       "memory": 8712192,
+       "bytes": 166
+      },
+      {
+       "entry": "a/JonathanGun/small_memory.py",
+       "name": "small",
+       "path": "2026/01/a/JonathanGun/small_memory.py",
+       "lang": "py",
+       "author": "JonathanGun",
+       "author_url": "https://github.com/JonathanGun",
+       "rank": 18,
+       "in_lang": 3,
+       "value": 287.345,
+       "instructions": 33591054,
+       "memory": 8155136,
+       "bytes": 326
       },
       {
        "entry": "a/JonathanGun/golf_bytes.py",
@@ -886,8 +951,8 @@
        "lang": "py",
        "author": "JonathanGun",
        "author_url": "https://github.com/JonathanGun",
-       "rank": 17,
-       "in_lang": 2,
+       "rank": 19,
+       "in_lang": 4,
        "value": 296.005,
        "instructions": 164462405,
        "memory": 8859648,
@@ -900,8 +965,8 @@
        "lang": "py",
        "author": "JonathanGun",
        "author_url": "https://github.com/JonathanGun",
-       "rank": 18,
-       "in_lang": 3,
+       "rank": 20,
+       "in_lang": 5,
        "value": 296.981,
        "instructions": 46142135,
        "memory": 9371648,
@@ -1076,16 +1141,29 @@
        "version": "sqlite3 3.46.1"
       },
       {
-       "entry": "b/JonathanGun/fast_instructions_memory.py",
+       "entry": "b/JonathanGun/fast_instructions.py",
        "name": "fast",
-       "path": "2026/01/b/JonathanGun/fast_instructions_memory.py",
+       "path": "2026/01/b/JonathanGun/fast_instructions.py",
        "lang": "py",
        "author": "JonathanGun",
        "author_url": "https://github.com/JonathanGun",
        "rank": 8,
        "in_lang": 1,
-       "value": 39281718,
-       "wall": 0.006206514,
+       "value": 30856839,
+       "wall": 0.004633951,
+       "version": "Python 3.13.5"
+      },
+      {
+       "entry": "b/JonathanGun/allround.py",
+       "name": "allround",
+       "path": "2026/01/b/JonathanGun/allround.py",
+       "lang": "py",
+       "author": "JonathanGun",
+       "author_url": "https://github.com/JonathanGun",
+       "rank": 9,
+       "in_lang": 2,
+       "value": 40219763,
+       "wall": 0.00647169,
        "version": "Python 3.13.5"
       },
       {
@@ -1095,8 +1173,8 @@
        "lang": "py",
        "author": "JonathanGun",
        "author_url": "https://github.com/JonathanGun",
-       "rank": 9,
-       "in_lang": 2,
+       "rank": 10,
+       "in_lang": 3,
        "value": 46139686,
        "wall": 0.006773784,
        "version": "Python 3.13.5"
@@ -1188,15 +1266,27 @@
        "version": "sqlite3 3.46.1"
       },
       {
-       "entry": "b/JonathanGun/fast_instructions_memory.py",
-       "name": "fast",
-       "path": "2026/01/b/JonathanGun/fast_instructions_memory.py",
+       "entry": "b/JonathanGun/small_memory.py",
+       "name": "small",
+       "path": "2026/01/b/JonathanGun/small_memory.py",
        "lang": "py",
        "author": "JonathanGun",
        "author_url": "https://github.com/JonathanGun",
        "rank": 8,
        "in_lang": 1,
-       "value": 8769536,
+       "value": 8155136,
+       "version": "Python 3.13.5"
+      },
+      {
+       "entry": "b/JonathanGun/allround.py",
+       "name": "allround",
+       "path": "2026/01/b/JonathanGun/allround.py",
+       "lang": "py",
+       "author": "JonathanGun",
+       "author_url": "https://github.com/JonathanGun",
+       "rank": 9,
+       "in_lang": 2,
+       "value": 8732672,
        "version": "Python 3.13.5"
       },
       {
@@ -1206,8 +1296,8 @@
        "lang": "py",
        "author": "JonathanGun",
        "author_url": "https://github.com/JonathanGun",
-       "rank": 9,
-       "in_lang": 2,
+       "rank": 10,
+       "in_lang": 3,
        "value": 9371648,
        "version": "Python 3.13.5"
       }
@@ -1286,13 +1376,25 @@
        "code": "$c{0+$_}++for<>;($a,$b,$c)=sort{$c{$a}<=>$c{$b}}keys%c;print$a*$b*$c"
       },
       {
+       "entry": "b/JonathanGun/allround.py",
+       "name": "allround",
+       "path": "2026/01/b/JonathanGun/allround.py",
+       "lang": "py",
+       "author": "JonathanGun",
+       "author_url": "https://github.com/JonathanGun",
+       "rank": 7,
+       "in_lang": 2,
+       "value": 90,
+       "code": "d={}\nfor x in map(int,open(0)):d[x]=d.get(x,0)+1\na,b,c,*_=sorted(d,key=d.get)\nprint(a*b*c)"
+      },
+      {
        "entry": "b/JonathanGun/golf_bytes.cpp",
        "name": "golf",
        "path": "2026/01/b/JonathanGun/golf_bytes.cpp",
        "lang": "cpp",
        "author": "JonathanGun",
        "author_url": "https://github.com/JonathanGun",
-       "rank": 7,
+       "rank": 8,
        "in_lang": 1,
        "value": 182,
        "code": "#include<bits/stdc++.h>\nint c[1000],n,p=1;int main(){while(std::cin>>n)c[n]++;for(int k=3;k--;){int b=0;for(n=1;n<1000;n++)if(c[n]&&(!c[b]||c[n]<c[b]))b=n;p*=b;c[b]=0;}std::cout<<p;}"
@@ -1304,7 +1406,7 @@
        "lang": "sql",
        "author": "JonathanGun",
        "author_url": "https://github.com/JonathanGun",
-       "rank": 8,
+       "rank": 9,
        "in_lang": 1,
        "value": 195,
        "code": "with t as(select value v from json_each('['||replace(readfile('/dev/stdin'),char(10),',')||']')group by 1 order by count(*),1 limit 3)select a.v*b.v*c.v from t a,t b,t c where a.v<b.v and b.v<c.v"
@@ -1316,7 +1418,7 @@
        "lang": "go",
        "author": "JonathanGun",
        "author_url": "https://github.com/JonathanGun",
-       "rank": 9,
+       "rank": 10,
        "in_lang": 1,
        "value": 218,
        "code": "package main\nimport.\"fmt\"\nfunc main(){c:=map[int]int{};for{var n int;if _,e:=Scan(&n);e!=nil{break};c[n]++};p:=1;for k:=0;k<3;k++{b:=0;for n,v:=range c{if c[b]==0||v<c[b]||v==c[b]&&n<b{b=n}};p*=b;delete(c,b)};Print(p)}"
@@ -1328,8 +1430,8 @@
        "lang": "py",
        "author": "JonathanGun",
        "author_url": "https://github.com/JonathanGun",
-       "rank": 10,
-       "in_lang": 2,
+       "rank": 11,
+       "in_lang": 3,
        "value": 229,
        "code": "import math\nimport sys\nfrom collections import Counter\n\nN = 3\n\nids = [int(line) for line in sys.stdin]\nsorted_ids = sorted(Counter(ids).items(), key=lambda x: x[1], reverse=False)\nprint(math.prod([x[0] for x in sorted_ids[:N]]))\n"
       },
@@ -1340,7 +1442,7 @@
        "lang": "rs",
        "author": "JonathanGun",
        "author_url": "https://github.com/JonathanGun",
-       "rank": 11,
+       "rank": 12,
        "in_lang": 1,
        "value": 280,
        "code": "use std::io::*;fn main(){let mut s=String::new();stdin().read_to_string(&mut s);let mut c=[0;1000];for w in s.split_whitespace(){c[w.parse::<usize>().unwrap()]+=1}let mut p=1;for _ in 0..3{let b=(1..1000).filter(|&i|c[i]>0).min_by_key(|&i|c[i]).unwrap();p*=b;c[b]=0}print!(\"{p}\")}"
@@ -1352,7 +1454,7 @@
        "lang": "c",
        "author": "JonathanGun",
        "author_url": "https://github.com/JonathanGun",
-       "rank": 12,
+       "rank": 13,
        "in_lang": 1,
        "value": 392,
        "code": "//build:-std=gnu89 -static -nostdlib -Os -N\nasm(\"s:mov x8,x3;svc 0;ret\");short c[1000];char b[901]={10};unsigned u,v,w;_start(n,i){for(;n=s(0,b+1,900,63);)for(n+=n<900,i=b[3]>47;(i?c-5328:c-1528)[b[n-1]+b[n-2]*10+b[n-3]*100]--,n-=3+i;);for(i=1e3;--i;)if((n=c[i]<<10|i)>w)w=n,n>v?w=v,v=n:0,n>u?v=u,u=n:0;u=u%1024*(v%1024)*(w%1024);for(i=20;b[--i]=u%10+48,u/=10;);s(1,b+i,20-i,64);s(0,0,0,93);}"
@@ -1364,7 +1466,7 @@
        "lang": "s",
        "author": "JonathanGun",
        "author_url": "https://github.com/JonathanGun",
-       "rank": 13,
+       "rank": 14,
        "in_lang": 1,
        "value": 6267
       }
@@ -1674,18 +1776,46 @@
        "bytes": 304
       },
       {
-       "entry": "b/JonathanGun/fast_instructions_memory.py",
-       "name": "fast",
-       "path": "2026/01/b/JonathanGun/fast_instructions_memory.py",
+       "entry": "b/JonathanGun/allround.py",
+       "name": "allround",
+       "path": "2026/01/b/JonathanGun/allround.py",
        "lang": "py",
        "author": "JonathanGun",
        "author_url": "https://github.com/JonathanGun",
        "rank": 16,
        "in_lang": 1,
-       "value": 259.662,
-       "instructions": 39281718,
-       "memory": 8769536,
-       "bytes": 192
+       "value": 203.015,
+       "instructions": 40219763,
+       "memory": 8732672,
+       "bytes": 90
+      },
+      {
+       "entry": "b/JonathanGun/fast_instructions.py",
+       "name": "fast",
+       "path": "2026/01/b/JonathanGun/fast_instructions.py",
+       "lang": "py",
+       "author": "JonathanGun",
+       "author_url": "https://github.com/JonathanGun",
+       "rank": 17,
+       "in_lang": 2,
+       "value": 227.393,
+       "instructions": 30856839,
+       "memory": 8724480,
+       "bytes": 165
+      },
+      {
+       "entry": "b/JonathanGun/small_memory.py",
+       "name": "small",
+       "path": "2026/01/b/JonathanGun/small_memory.py",
+       "lang": "py",
+       "author": "JonathanGun",
+       "author_url": "https://github.com/JonathanGun",
+       "rank": 18,
+       "in_lang": 3,
+       "value": 290.236,
+       "instructions": 33607506,
+       "memory": 8155136,
+       "bytes": 337
       },
       {
        "entry": "b/JonathanGun/golf_bytes.py",
@@ -1694,8 +1824,8 @@
        "lang": "py",
        "author": "JonathanGun",
        "author_url": "https://github.com/JonathanGun",
-       "rank": 17,
-       "in_lang": 2,
+       "rank": 19,
+       "in_lang": 4,
        "value": 295.555,
        "instructions": 164462199,
        "memory": 8851456,
@@ -1708,8 +1838,8 @@
        "lang": "py",
        "author": "JonathanGun",
        "author_url": "https://github.com/JonathanGun",
-       "rank": 18,
-       "in_lang": 3,
+       "rank": 20,
+       "in_lang": 5,
        "value": 297.049,
        "instructions": 46139686,
        "memory": 9371648,
@@ -1831,14 +1961,40 @@
        "version": "gcc (Debian 14.2.0-19) 14.2.0"
       },
       {
+       "entry": "a/JonathanGun/fast_instructions.py",
+       "name": "fast",
+       "path": "2026/02/a/JonathanGun/fast_instructions.py",
+       "lang": "py",
+       "author": "JonathanGun",
+       "author_url": "https://github.com/JonathanGun",
+       "rank": 4,
+       "in_lang": 1,
+       "value": 28777431,
+       "wall": 0.004630785,
+       "version": "Python 3.13.5"
+      },
+      {
+       "entry": "a/JonathanGun/allround.py",
+       "name": "allround",
+       "path": "2026/02/a/JonathanGun/allround.py",
+       "lang": "py",
+       "author": "JonathanGun",
+       "author_url": "https://github.com/JonathanGun",
+       "rank": 5,
+       "in_lang": 2,
+       "value": 37141103,
+       "wall": 0.005003291,
+       "version": "Python 3.13.5"
+      },
+      {
        "entry": "a/JonathanGun/baseline.py",
        "name": "baseline",
        "path": "2026/02/a/JonathanGun/baseline.py",
        "lang": "py",
        "author": "JonathanGun",
        "author_url": "https://github.com/JonathanGun",
-       "rank": 4,
-       "in_lang": 1,
+       "rank": 6,
+       "in_lang": 3,
        "value": 38054181,
        "wall": 0.006001043,
        "version": "Python 3.13.5"
@@ -1882,14 +2038,38 @@
        "version": "gcc (Debian 14.2.0-19) 14.2.0"
       },
       {
+       "entry": "a/JonathanGun/small_memory.py",
+       "name": "small",
+       "path": "2026/02/a/JonathanGun/small_memory.py",
+       "lang": "py",
+       "author": "JonathanGun",
+       "author_url": "https://github.com/JonathanGun",
+       "rank": 4,
+       "in_lang": 1,
+       "value": 8081408,
+       "version": "Python 3.13.5"
+      },
+      {
+       "entry": "a/JonathanGun/allround.py",
+       "name": "allround",
+       "path": "2026/02/a/JonathanGun/allround.py",
+       "lang": "py",
+       "author": "JonathanGun",
+       "author_url": "https://github.com/JonathanGun",
+       "rank": 5,
+       "in_lang": 2,
+       "value": 8400896,
+       "version": "Python 3.13.5"
+      },
+      {
        "entry": "a/JonathanGun/baseline.py",
        "name": "baseline",
        "path": "2026/02/a/JonathanGun/baseline.py",
        "lang": "py",
        "author": "JonathanGun",
        "author_url": "https://github.com/JonathanGun",
-       "rank": 4,
-       "in_lang": 1,
+       "rank": 6,
+       "in_lang": 3,
        "value": 8417280,
        "version": "Python 3.13.5"
       }
@@ -1956,6 +2136,18 @@
        "code": "tr roygbv 054321|sed 's/./d&+6%-6+/g;s/.*/0&p/'|dc"
       },
       {
+       "entry": "a/JonathanGun/allround.py",
+       "name": "allround",
+       "path": "2026/02/a/JonathanGun/allround.py",
+       "lang": "py",
+       "author": "JonathanGun",
+       "author_url": "https://github.com/JonathanGun",
+       "rank": 6,
+       "in_lang": 1,
+       "value": 55,
+       "code": "t=0\nfor c in input():t-=(t-183312//ord(c))%6-6\nprint(t)"
+      },
+      {
        "entry": "a/JonathanGun/golf_bytes.py",
        "name": "golf",
        "path": "2026/02/a/JonathanGun/golf_bytes.py",
@@ -1974,7 +2166,7 @@
        "lang": "cpp",
        "author": "JonathanGun",
        "author_url": "https://github.com/JonathanGun",
-       "rank": 7,
+       "rank": 8,
        "in_lang": 1,
        "value": 93,
        "code": "#import<iostream>\nint t;int main(){for(char c;std::cin>>c;)t+=6-(t+1279%c/2)%6;std::cout<<t;}"
@@ -1986,7 +2178,7 @@
        "lang": "rs",
        "author": "JonathanGun",
        "author_url": "https://github.com/JonathanGun",
-       "rank": 8,
+       "rank": 9,
        "in_lang": 1,
        "value": 101,
        "code": "use std::io::*;fn main(){print!(\"{}\",stdin().bytes().fold(0,|t,c|t+6-(t+1279%c.unwrap()as i32/2)%6))}"
@@ -1998,7 +2190,7 @@
        "lang": "go",
        "author": "JonathanGun",
        "author_url": "https://github.com/JonathanGun",
-       "rank": 9,
+       "rank": 10,
        "in_lang": 1,
        "value": 106,
        "code": "package main\nimport.\"fmt\"\nfunc main(){s,t:=\"\",'\u0004';Scan(&s);for _,c:=range s{t+=6-(t+c/4%10)%6};Print(t-4)}"
@@ -2010,7 +2202,7 @@
        "lang": "sql",
        "author": "JonathanGun",
        "author_url": "https://github.com/JonathanGun",
-       "rank": 10,
+       "rank": 11,
        "in_lang": 1,
        "value": 123,
        "code": "with c as(select readfile('/dev/fd/0')s,0 t union select substr(s,2),t+6-(t+1279%unicode(s)/2)%6 from c)select max(t)from c"
@@ -2022,8 +2214,8 @@
        "lang": "py",
        "author": "JonathanGun",
        "author_url": "https://github.com/JonathanGun",
-       "rank": 11,
-       "in_lang": 2,
+       "rank": 12,
+       "in_lang": 3,
        "value": 185,
        "code": "import sys\n\nval = { c: i for i, c in enumerate(\"roygbv\") }\n\ns = sys.stdin.read()\n\nans = 0\ncur = 'r'\nfor c in s:\n    ans += (val[c] - val[cur] - 1) % len(val) + 1\n    cur = c\nprint(ans)\n"
       },
@@ -2034,7 +2226,7 @@
        "lang": "c",
        "author": "JonathanGun",
        "author_url": "https://github.com/JonathanGun",
-       "rank": 12,
+       "rank": 13,
        "in_lang": 1,
        "value": 285,
        "code": "//build:-std=gnu89 -static -nostdlib -O3 -N -funroll-loops\nasm(\"s:mov x8,x3;svc 0;ret\");char b[4097];short u;_start(n,i){for(n=s(0,b+1,b,63);i++<n;)u+=(char)(b[i]*52^36)<=(char)(b[i-1]*52^36);u=6*u+(5375001360>>b[n]%12*3&7);for(i=9;b[--i]=u%10+48,u/=10;);s(1,b+i,9-i,64);s(0,0,0,93);}\n"
@@ -2046,7 +2238,7 @@
        "lang": "c",
        "author": "JonathanGun",
        "author_url": "https://github.com/JonathanGun",
-       "rank": 13,
+       "rank": 14,
        "in_lang": 2,
        "value": 641,
        "code": "#include <stdio.h>\n#include <string.h>\n\n// Day 2 part a: walk the colour wheel r -> o -> y -> g -> b -> v -> r, starting on r.\n// Each colour costs the forward steps from the current one to it, 1 to 6 (the same colour is a full turn).\nint main(void) {\n    const char *wheel = \"roygbv\";\n    long total = 0;\n    int cur = 0;  // r\n    for (int ch; (ch = getchar()) != EOF;) {\n        const char *p = ch ? strchr(wheel, ch) : NULL;\n        if (!p)\n            continue;  // a trailing newline, if there is one\n        int v = p - wheel;\n        total += (v - cur + 5) % 6 + 1;\n        cur = v;\n    }\n    printf(\"%ld\\n\", total);\n    return 0;\n}\n"
@@ -2221,18 +2413,60 @@
        "bytes": 123
       },
       {
+       "entry": "a/JonathanGun/allround.py",
+       "name": "allround",
+       "path": "2026/02/a/JonathanGun/allround.py",
+       "lang": "py",
+       "author": "JonathanGun",
+       "author_url": "https://github.com/JonathanGun",
+       "rank": 10,
+       "in_lang": 1,
+       "value": 482.278,
+       "instructions": 37141103,
+       "memory": 8400896,
+       "bytes": 55
+      },
+      {
        "entry": "a/JonathanGun/golf_bytes.py",
        "name": "golf",
        "path": "2026/02/a/JonathanGun/golf_bytes.py",
        "lang": "py",
        "author": "JonathanGun",
        "author_url": "https://github.com/JonathanGun",
-       "rank": 10,
-       "in_lang": 1,
+       "rank": 11,
+       "in_lang": 2,
        "value": 482.698,
        "instructions": 37219966,
        "memory": 8404992,
        "bytes": 55
+      },
+      {
+       "entry": "a/JonathanGun/fast_instructions.py",
+       "name": "fast",
+       "path": "2026/02/a/JonathanGun/fast_instructions.py",
+       "lang": "py",
+       "author": "JonathanGun",
+       "author_url": "https://github.com/JonathanGun",
+       "rank": 12,
+       "in_lang": 3,
+       "value": 624.845,
+       "instructions": 28777431,
+       "memory": 8208384,
+       "bytes": 158
+      },
+      {
+       "entry": "a/JonathanGun/small_memory.py",
+       "name": "small",
+       "path": "2026/02/a/JonathanGun/small_memory.py",
+       "lang": "py",
+       "author": "JonathanGun",
+       "author_url": "https://github.com/JonathanGun",
+       "rank": 13,
+       "in_lang": 4,
+       "value": 645.471,
+       "instructions": 29427155,
+       "memory": 8081408,
+       "bytes": 173
       },
       {
        "entry": "a/JonathanGun/baseline.py",
@@ -2241,8 +2475,8 @@
        "lang": "py",
        "author": "JonathanGun",
        "author_url": "https://github.com/JonathanGun",
-       "rank": 11,
-       "in_lang": 2,
+       "rank": 14,
+       "in_lang": 5,
        "value": 728.951,
        "instructions": 38054181,
        "memory": 8417280,
@@ -2362,14 +2596,27 @@
        "version": "gcc (Debian 14.2.0-19) 14.2.0"
       },
       {
+       "entry": "b/JonathanGun/fast_instructions.py",
+       "name": "fast",
+       "path": "2026/02/b/JonathanGun/fast_instructions.py",
+       "lang": "py",
+       "author": "JonathanGun",
+       "author_url": "https://github.com/JonathanGun",
+       "rank": 4,
+       "in_lang": 1,
+       "value": 28648016,
+       "wall": 0.005878513,
+       "version": "Python 3.13.5"
+      },
+      {
        "entry": "b/JonathanGun/baseline.py",
        "name": "baseline",
        "path": "2026/02/b/JonathanGun/baseline.py",
        "lang": "py",
        "author": "JonathanGun",
        "author_url": "https://github.com/JonathanGun",
-       "rank": 4,
-       "in_lang": 1,
+       "rank": 5,
+       "in_lang": 2,
        "value": 44794838,
        "wall": 0.007467512,
        "version": "Python 3.13.5"
@@ -2413,14 +2660,26 @@
        "version": "gcc (Debian 14.2.0-19) 14.2.0"
       },
       {
+       "entry": "b/JonathanGun/small_memory.py",
+       "name": "small",
+       "path": "2026/02/b/JonathanGun/small_memory.py",
+       "lang": "py",
+       "author": "JonathanGun",
+       "author_url": "https://github.com/JonathanGun",
+       "rank": 4,
+       "in_lang": 1,
+       "value": 8065024,
+       "version": "Python 3.13.5"
+      },
+      {
        "entry": "b/JonathanGun/baseline.py",
        "name": "baseline",
        "path": "2026/02/b/JonathanGun/baseline.py",
        "lang": "py",
        "author": "JonathanGun",
        "author_url": "https://github.com/JonathanGun",
-       "rank": 4,
-       "in_lang": 1,
+       "rank": 5,
+       "in_lang": 2,
        "value": 8900608,
        "version": "Python 3.13.5"
       }
@@ -2766,14 +3025,42 @@
        "bytes": 50
       },
       {
+       "entry": "b/JonathanGun/fast_instructions.py",
+       "name": "fast",
+       "path": "2026/02/b/JonathanGun/fast_instructions.py",
+       "lang": "py",
+       "author": "JonathanGun",
+       "author_url": "https://github.com/JonathanGun",
+       "rank": 11,
+       "in_lang": 2,
+       "value": 1315.902,
+       "instructions": 28648016,
+       "memory": 8130560,
+       "bytes": 92
+      },
+      {
+       "entry": "b/JonathanGun/small_memory.py",
+       "name": "small",
+       "path": "2026/02/b/JonathanGun/small_memory.py",
+       "lang": "py",
+       "author": "JonathanGun",
+       "author_url": "https://github.com/JonathanGun",
+       "rank": 12,
+       "in_lang": 3,
+       "value": 1344.856,
+       "instructions": 28649607,
+       "memory": 8065024,
+       "bytes": 99
+      },
+      {
        "entry": "b/JonathanGun/baseline.py",
        "name": "baseline",
        "path": "2026/02/b/JonathanGun/baseline.py",
        "lang": "py",
        "author": "JonathanGun",
        "author_url": "https://github.com/JonathanGun",
-       "rank": 11,
-       "in_lang": 2,
+       "rank": 13,
+       "in_lang": 4,
        "value": 2461.989,
        "instructions": 44794838,
        "memory": 8900608,

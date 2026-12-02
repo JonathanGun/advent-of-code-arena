@@ -11,6 +11,16 @@
   "version": "gcc (Debian 14.2.0-19) 14.2.0",
   "wall": 0.000693205
  },
+ "01/a/JonathanGun/allround.py": {
+  "bytes": 90,
+  "image": "aoc-arena:47948fb7796c",
+  "instructions": 40219953,
+  "memory": 8732672,
+  "sha256": "fecdc6f54c54a24875f6e7f2b9b76cbc38c2ad8771d0747b09606ae8de079238",
+  "tests": "689fdd2540e3eac8",
+  "version": "Python 3.13.5",
+  "wall": 0.007106825
+ },
  "01/a/JonathanGun/bare.s": {
   "binary": 1088,
   "bytes": 6090,
@@ -73,15 +83,15 @@
   "tests": "689fdd2540e3eac8",
   "version": "shakespearelang 1.0.0"
  },
- "01/a/JonathanGun/fast_instructions_memory.py": {
-  "bytes": 206,
+ "01/a/JonathanGun/fast_instructions.py": {
+  "bytes": 166,
   "image": "aoc-arena:47948fb7796c",
-  "instructions": 39297712,
-  "memory": 8769536,
-  "sha256": "1bb74ad67d86f36afd588a9c987d8cca62429db0d57f7e8f6cf2a6409e17dd10",
+  "instructions": 30857473,
+  "memory": 8712192,
+  "sha256": "51abcd1a45a7088b3f238c0a3fafd844b41a569b4212d1add6282a31202bf27e",
   "tests": "689fdd2540e3eac8",
   "version": "Python 3.13.5",
-  "wall": 0.005612281
+  "wall": 0.005358505
  },
  "01/a/JonathanGun/golf_bytes.05ab1e": {
   "bytes": 10,
@@ -195,6 +205,16 @@
   "version": "GNU as 2.44",
   "wall": 0.000602646
  },
+ "01/a/JonathanGun/small_memory.py": {
+  "bytes": 326,
+  "image": "aoc-arena:47948fb7796c",
+  "instructions": 33591054,
+  "memory": 8155136,
+  "sha256": "b85731bc750d1bbdad1542cce9bc54e58b228c14ccabb290ef67f110ccfc6514",
+  "tests": "689fdd2540e3eac8",
+  "version": "Python 3.13.5",
+  "wall": 0.004895789
+ },
  "01/a/JonathanGun/stack_memory.cpp": {
   "binary": 1176,
   "bytes": 1711,
@@ -279,6 +299,16 @@
   "version": "gcc (Debian 14.2.0-19) 14.2.0",
   "wall": 0.000667232
  },
+ "01/b/JonathanGun/allround.py": {
+  "bytes": 90,
+  "image": "aoc-arena:47948fb7796c",
+  "instructions": 40219763,
+  "memory": 8732672,
+  "sha256": "1fef47b42da767a4ff82e0ed0bd49d8745221a6093d04f9c1a7a671c94d154b5",
+  "tests": "5e2a89b039e6dc85",
+  "version": "Python 3.13.5",
+  "wall": 0.00647169
+ },
  "01/b/JonathanGun/bare.s": {
   "binary": 1088,
   "bytes": 6267,
@@ -341,15 +371,15 @@
   "tests": "5e2a89b039e6dc85",
   "version": "shakespearelang 1.0.0"
  },
- "01/b/JonathanGun/fast_instructions_memory.py": {
-  "bytes": 192,
+ "01/b/JonathanGun/fast_instructions.py": {
+  "bytes": 165,
   "image": "aoc-arena:47948fb7796c",
-  "instructions": 39281718,
-  "memory": 8769536,
-  "sha256": "b5711778ed62fd7d248d0ceb66de918e8ff0a7b9f1ce822af32a2cce1bca5225",
+  "instructions": 30856839,
+  "memory": 8724480,
+  "sha256": "d17fc9bb8d0b925df4b4150ce29df0ef32f61ba645e1a0a7b6a7d444e7ee8ace",
   "tests": "5e2a89b039e6dc85",
   "version": "Python 3.13.5",
-  "wall": 0.006206514
+  "wall": 0.004633951
  },
  "01/b/JonathanGun/golf_bytes.05ab1e": {
   "bytes": 9,
@@ -463,6 +493,16 @@
   "version": "GNU as 2.44",
   "wall": 0.00063068
  },
+ "01/b/JonathanGun/small_memory.py": {
+  "bytes": 337,
+  "image": "aoc-arena:47948fb7796c",
+  "instructions": 33607506,
+  "memory": 8155136,
+  "sha256": "07f5430b5995831a6ab777cd5e3cc8571767d6e0e158ae326e66b177b8f9ab5c",
+  "tests": "5e2a89b039e6dc85",
+  "version": "Python 3.13.5",
+  "wall": 0.005976181
+ },
  "01/b/JonathanGun/stack_memory.cpp": {
   "binary": 1184,
   "bytes": 1787,
@@ -547,6 +587,16 @@
   "version": "gcc (Debian 14.2.0-19) 14.2.0",
   "wall": 0.000466211
  },
+ "02/a/JonathanGun/allround.py": {
+  "bytes": 55,
+  "image": "aoc-arena:47948fb7796c",
+  "instructions": 37141103,
+  "memory": 8400896,
+  "sha256": "d9254aaffdd21b1185d9347e11b26061c172ad1c18b858e5c2513f1ac01f9bdc",
+  "tests": "6d2ba9ec74476e21",
+  "version": "Python 3.13.5",
+  "wall": 0.005003291
+ },
  "02/a/JonathanGun/baseline.aheui": {
   "sha256": "8ab5e6f3387282ad4245c8696d6b63cbcabaf3526a8386ecf7bb5d193f0ba094",
   "tests": "6d2ba9ec74476e21",
@@ -608,6 +658,16 @@
   "sha256": "d7cc790e83fef44f06543d1d04aa0a2c4f39a463f556cd090db8fe7d5ee6e8b6",
   "tests": "6d2ba9ec74476e21",
   "version": "shakespearelang 1.0.0"
+ },
+ "02/a/JonathanGun/fast_instructions.py": {
+  "bytes": 158,
+  "image": "aoc-arena:47948fb7796c",
+  "instructions": 28777431,
+  "memory": 8208384,
+  "sha256": "3bfe5dd7d87c24e01fed99a6a3e267a648c85bfb0fb05cfec44b69ffa010fd28",
+  "tests": "6d2ba9ec74476e21",
+  "version": "Python 3.13.5",
+  "wall": 0.004630785
  },
  "02/a/JonathanGun/golf_bytes.05ab1e": {
   "bytes": 13,
@@ -723,6 +783,16 @@
   "version": "GNU as 2.44",
   "wall": 0.000658047
  },
+ "02/a/JonathanGun/small_memory.py": {
+  "bytes": 173,
+  "image": "aoc-arena:47948fb7796c",
+  "instructions": 29427155,
+  "memory": 8081408,
+  "sha256": "a8e8ce9a6df0d3a9150b1d888d9c889618a190ceea80ac13657ab5a4accd95ef",
+  "tests": "6d2ba9ec74476e21",
+  "version": "Python 3.13.5",
+  "wall": 0.004859622
+ },
  "02/b/JonathanGun/allround.s": {
   "binary": 712,
   "bytes": 460,
@@ -808,6 +878,16 @@
   "sha256": "6af43274e1c17494bcc87eb9e54a9ad90c17c233c6c5a6171c4cbcab3997f2a3",
   "tests": "26749858e51a5a9c",
   "version": "shakespearelang 1.0.0"
+ },
+ "02/b/JonathanGun/fast_instructions.py": {
+  "bytes": 92,
+  "image": "aoc-arena:47948fb7796c",
+  "instructions": 28648016,
+  "memory": 8130560,
+  "sha256": "02055c2257a5251f66acb96825d6fb3cfefa51630c9107514956e04bc46db9d6",
+  "tests": "26749858e51a5a9c",
+  "version": "Python 3.13.5",
+  "wall": 0.005878513
  },
  "02/b/JonathanGun/golf_bytes.05ab1e": {
   "bytes": 14,
@@ -910,5 +990,15 @@
   "tests": "26749858e51a5a9c",
   "version": "GNU as 2.44",
   "wall": 0.000569421
+ },
+ "02/b/JonathanGun/small_memory.py": {
+  "bytes": 99,
+  "image": "aoc-arena:47948fb7796c",
+  "instructions": 28649607,
+  "memory": 8065024,
+  "sha256": "27a76e7fec6f97b5c2c71bfab6a12718e134e49dbfdf03cc35035b7ff875c330",
+  "tests": "26749858e51a5a9c",
+  "version": "Python 3.13.5",
+  "wall": 0.005163585
  }
 }
