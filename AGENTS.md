@@ -1,6 +1,6 @@
 # advent-of-code-arena
 
-Advent of Code, but I'm bored because AI can just solve it in fraction of seconds. So I invented more metrics to achieve
+Advent of Code, but I'm bored because AI can just solve it in a fraction of a second. So I invented more metrics to achieve.
 
 Every AoC puzzle becomes several competitions, each scored by one number where lower
 wins: instructions, peak memory, source bytes, compiled binary size. Esoteric languages
@@ -10,18 +10,20 @@ contributor (their GitHub username, by pull request), in any language. Boards ar
 day and part, both global and per language.
 The repo works unchanged every year: a new December is a new `<year>/` folder.
 
-**The full design is in `docs/design.md`. Read it before changing anything.** The repo is
-empty apart from these docs. The next step is a build plan made from the design, then
-the runner.
+**The full design is in `docs/design.md`. Read it before changing anything.** The build plan
+and its log are in `docs/plan.md`.
 
 ## Layout
 
 ```
 score.py                 the runner: one file, Python stdlib only
+selftest.py              end-to-end checks for score.py, table-driven
 index.html               the website: static page that renders site/boards.json
 site/boards.json         generated: every year's ranked boards
 site/favicon.*, apple-touch-icon.png, og.png   icons and the link preview image
 .github/CONTRIBUTING.md  how to submit an entry
+docs/                    design, plan, entry rules, measurement research, the Piet write-up
+docs/explain/            annotated pictures of entries, <entry path>.svg, drawn by docs/explain/piet.py
 .nojekyll                GitHub Pages serves files as they are
 <year>/RESULTS.md        generated from results.json, committed
 <year>/results.json      raw measurements, committed

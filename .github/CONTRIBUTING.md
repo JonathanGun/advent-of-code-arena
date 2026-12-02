@@ -41,7 +41,7 @@ instead. The site is static, so it can't run your code: test it on your own inpu
    `python3 2026/01/a/octocat/baseline.py < 2026/01/input`, and the same for each
    `tests/random-*.in` against line 1 (part a) or 2 (part b) of its `.ans`.
 5. Open a pull request that adds only your entry files. Do not commit `input`, `answers`,
-   `results.json`, `RESULTS.md` or `boards.json`.
+   `results.json`, `RESULTS.md` or `site/boards.json`.
 
 ## What happens next
 

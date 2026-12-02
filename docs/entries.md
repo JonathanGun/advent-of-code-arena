@@ -13,13 +13,14 @@ An entry is one file:
 2026/01/a/JonathanGun/baseline.py               part a, my baseline: on every board
 2026/01/b/JonathanGun/golf_bytes.py             part b, "golf", on the Bytes board only
 2026/01/a/JonathanGun/tiny_memory_binary.cpp    part a by an AI, "tiny", on Memory and Binary
-2026/01/a/octocat/baseline.py          part a, contributed by GitHub user octocat
+2026/01/a/octocat/baseline.py                   part a, contributed by GitHub user octocat
 ```
 
 - `part` is `a` or `b`, a folder in the day folder. The two parts are separate entries.
 - `author` is the GitHub username of whoever wrote it, a folder in the part folder. The
-  maintainer's folder, [JonathanGun](https://github.com/JonathanGun), also holds the AI-written entries. Every author gets a profile page on the website
-  with their stats and achievements.
+  maintainer's folder, [JonathanGun](https://github.com/JonathanGun), also holds the
+  AI-written entries. Every author gets a profile page on the website with their stats and
+  achievements.
 - `name` is words separated by `_`. Words that name a board (`instructions`, `memory`,
   `bytes`, `binary`) pick the boards the entry enters; with none, it enters every board that
   applies. The other words are the entry's name on the website, so one author can have
@@ -213,9 +214,9 @@ the `:file.open` + `IO.binread(file, :all)` pair in `lib/reading/reader.ex`.
    unchanged entry is not run again unless the image or the test cases changed. `--force` re-runs
    everything. If you fix a typo in `answers`, use `--force`, because cached records are
    not re-checked.
-4. `RESULTS.md` and `boards.json` are regenerated from `results.json` on every run.
+4. `RESULTS.md` and `site/boards.json` are regenerated from `results.json` on every run.
    [The website](https://jonathangun.github.io/advent-of-code-arena/) is a static
-   `index.html` that reads `boards.json`: pick a season and a day, then one tab per board
+   `index.html` that reads `site/boards.json`: pick a season and a day, then one tab per board
    (each showing its best value) plus the esoteric tab, Part A above Part B. Click a row for
    its details, its code (Source bytes entries under 1000 bytes) and a link to the source. The `lang` column
    header filters by language, each author has a profile (`#@name`) with stats and
