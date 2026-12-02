@@ -16,7 +16,10 @@ December means a new year folder and nothing else.
 
 - Every entry is tagged with author (a GitHub username: `JonathanGun` for the maintainer and the AI, or the
   contributor's), language, day and part.
-- An entry only counts if its output matches the accepted answer.
+- An entry only counts if its output matches the accepted answer. Added 2026-12-02 at the maintainer's
+  request, because golf and speed entries leaned on facts of their one input: it must also pass the
+  day's test cases in `tests/`, the puzzle page's examples (gitignored) and generated inputs
+  (committed, with their `gen.py`).
 - Two tracks (changed 2026-12-01 at the maintainer's request):
   - **Scored track:** Python, C, C++, Rust, Go, Assembly, SQL. Boards per day and part, per metric: one
     global (all languages) and one per language. All authors share the same

@@ -27,6 +27,7 @@ site/favicon.*, apple-touch-icon.png, og.png   icons and the link preview image
 <year>/results.json      raw measurements, committed
 <year>/<DD>/input        gitignored
 <year>/<DD>/answers      gitignored: line 1 = part a, line 2 = part b
+<year>/<DD>/tests/       NAME.in + NAME.ans (answers format, - = none): example-* gitignored, gen.py + random-* committed
 <year>/<DD>/<part>/<author>/<name>.<ext>   one entry, e.g. a/JonathanGun/baseline.py, b/JonathanGun/golf_bytes.rs, a/JonathanGun/baseline.png
                          name words split on _; board words (instructions memory bytes binary)
                          pick the boards, none = baseline on every board, the rest name it
@@ -36,8 +37,12 @@ site/favicon.*, apple-touch-icon.png, og.png   icons and the link preview image
 
 - Entry contract: read the puzzle input on stdin and print only the answer on stdout.
   Part a and part b are separate entries.
-- Never commit `input` or `answers` files. AoC asks players not to share inputs.
-- An entry whose output doesn't match `answers` never appears on a board.
+- Never commit `input`, `answers` or `tests/example-*` files. AoC asks players not to share
+  inputs, and the examples are puzzle text.
+- An entry whose output doesn't match `answers`, or the answer of any test case in its day's
+  `tests/` for its part, never appears on a board. Tests stop entries that only work on my
+  input: after my solve, save the page's examples as `example-*`, then write a seeded
+  `tests/gen.py` answered by my baselines and commit the `random-*` cases it writes.
 - Wall time is recorded in RESULTS.md but kept off the site and never ranked, because it is
   noisy. Speed is ranked by instructions executed (Cachegrind).
 - Measured entries build and run in one pinned arm64 Linux image, defined by `DOCKERFILE` in

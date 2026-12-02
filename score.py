@@ -8,7 +8,7 @@ Python stdlib only. Needs Docker (OrbStack or Docker Desktop): every measured en
 in one pinned arm64 Linux image (DOCKERFILE below), built on first use. Instructions are Valgrind
 Cachegrind's count on a simulated CPU, the same on every run and every machine; memory is the peak
 resident set of a native run in the same container. Bytes-only and esoteric entries run on this
-machine, unmeasured.
+machine, unmeasured. An entry counts only if it also passes every case in its day's tests/ folder.
 """
 import atexit
 import datetime
@@ -682,9 +682,9 @@ def build(src, ext, work):
     return binary, flags
 
 
-def failed(p, err):
+def failed(code, err):
     tail = err.decode(errors="replace").strip().splitlines()[-1:]
-    return EntryError(f"exit code {p.returncode}" + (f": {tail[0]}" if tail else ""))
+    return EntryError(f"exit code {code}" + (f": {tail[0]}" if tail else ""))
 
 
 def run_native(cmd, stdin_path, work, env):
@@ -692,7 +692,7 @@ def run_native(cmd, stdin_path, work, env):
     p = in_box(["peak", *cmd], work, stdin_path, env)
     err, _, report = p.stderr.rpartition(b"\n@@arena ")  # peak writes after the entry has exited
     if p.returncode:
-        raise failed(p, err)
+        raise failed(p.returncode, err)
     kb, ns = map(int, report.split())
     return p.stdout.decode(errors="replace"), {"memory": kb * 1024, "wall": ns / 1e9}
 
@@ -705,7 +705,7 @@ def run_cachegrind(cmd, stdin_path, work, env):
                 ' --log-fd=3 "$@" 3>&2 2>/dev/null', "sh", *cmd], work, stdin_path, env, CG_TIMEOUT)
     m = re.search(rb"I refs:\s+([\d,]+)", p.stderr)
     if p.returncode or not m:  # a crashed run still prints a count: never trust one
-        raise failed(p, p.stderr)
+        raise failed(p.returncode, p.stderr)
     return p.stdout.decode(errors="replace"), {"instructions": int(m[1].replace(b",", b""))}
 
 
@@ -721,8 +721,42 @@ def run_host(cmd, stdin_path, cwd, env=None):
             p.communicate()
             raise EntryError(f"timed out after {TIMEOUT} s")
     if p.returncode:
-        raise failed(p, err)
+        raise failed(p.returncode, err)
     return out.decode(errors="replace")
+
+
+def run_tests_in_box(cmd, tests, work, env):
+    """Run cmd on every test input in one `docker exec`, unmeasured, each with its own TIMEOUT. Returns a
+    function from a test's input path to its stdout, raising as a single run would, for check_tests."""
+    if not tests:
+        return None
+    # A new folder name every time: the container can still see a folder deleted and made again under the same name.
+    t = Path(tempfile.mkdtemp(prefix="tests-", dir=work))
+    try:
+        for _, inp, _ in tests:
+            shutil.copyfile(inp, t / inp.name)
+        in_box(["sh", "-c", f'for f in {t.name}/*.in; do timeout -s KILL {TIMEOUT} "$@" <"$f" >"${{f%.in}}.out"'
+                ' 2>"${f%.in}.err"; echo $? >"${f%.in}.rc"; done', "sh", *cmd],
+               work, env=env, timeout=(TIMEOUT + 1) * len(tests))
+        runs = {}
+        for _, inp, _ in tests:
+            base = t / inp.name
+            rc = base.with_suffix(".rc")  # written last, after .out and .err
+            runs[inp] = (int(rc.read_text()), base.with_suffix(".out").read_bytes(),
+                         base.with_suffix(".err").read_bytes()) if rc.exists() else None
+    finally:
+        shutil.rmtree(t, ignore_errors=True)
+
+    def result(inp):
+        if not runs[inp]:
+            raise EntryError("the test didn't run")
+        code, out, err = runs[inp]
+        if code == 137:  # SIGKILL: the timeout, or out of memory
+            raise EntryError(f"timed out after {TIMEOUT} s")
+        if code:
+            raise failed(code, err)
+        return out.decode(errors="replace")
+    return result
 
 
 def source_bytes(src, ext):
@@ -735,19 +769,39 @@ def source_bytes(src, ext):
     return len(text)
 
 
-def run_entry(src, ext, stdin_path, work):
-    """Copy the entry into work/ and run it from there, so `input` isn't reachable by a relative path."""
+def expect(out, want):
+    got = out.strip()
+    if got != want:
+        raise EntryError(f"wrong answer (got {got[:60]!r}, want {want!r})")
+
+
+def check_tests(tests, run):
+    """Fail on the first test whose output isn't its answer. run(input path) returns the entry's stdout."""
+    for name, inp, want in tests:
+        try:
+            expect(run(inp), want)
+        except EntryError as e:
+            raise EntryError(f"test {name}: {e}") from None
+
+
+def run_entry(src, ext, stdin_path, work, tests=()):
+    """Copy the entry into work/ and run it from there, so `input` isn't reachable by a relative path. It must
+    pass every test first, each run once and unmeasured: [(name, input path, answer)] from load_tests."""
     lang = LANGS[ext]
     if "interp" in lang:  # esoteric: our own interpreter, nothing measured
-        return lang["interp"](src, stdin_path.read_bytes()).decode(errors="replace"), {}
+        run = lambda path: lang["interp"](src, path.read_bytes()).decode(errors="replace")
+        check_tests(tests, run)
+        return run(stdin_path), {}
     work.mkdir(parents=True, exist_ok=True)
     copy = work / src.name
     shutil.copyfile(src, copy)
     if not measured(ext):  # Bytes-only or esoteric: once, on this machine
-        out = run_host(expand(lang["run"], src=copy.name), stdin_path, work, lang.get("env"))
-        return out, ({} if lang.get("free") else {"bytes": source_bytes(src, ext)})
+        run = lambda path: run_host(expand(lang["run"], src=copy.name), path, work, lang.get("env"))
+        check_tests(tests, run)
+        return run(stdin_path), ({} if lang.get("free") else {"bytes": source_bytes(src, ext)})
     binary, flags = build(copy, ext, work) if "build" in lang else (None, None)
     cmd = expand(lang["run"], src=copy.name, bin=binary and "./" + binary.name)
+    check_tests(tests, run_tests_in_box(cmd, tests, work, lang.get("env")))
     runs = [f(cmd, stdin_path, work, lang.get("env")) for f in (run_native, run_cachegrind) for _ in range(RUNS)]
     if len({out for out, _ in runs}) > 1:
         raise EntryError("output differs between runs")
@@ -767,16 +821,40 @@ def summary(rec):
     return " · ".join(parts) or "solved"
 
 
+def load_tests(day_dir):
+    """The day's tests/: NAME.in is the stdin, NAME.ans holds part a's answer on line 1 and part b's on line 2,
+    `-` for none. Returns the cases of each part, ([(name, input path, answer)], [...])."""
+    parts = ([], [])
+    for inp in sorted((day_dir / "tests").glob("*.in")):
+        ans = inp.with_suffix(".ans")
+        if not ans.exists():
+            print(f"{day_dir.name}/tests/{inp.name}  warning: no {ans.name}, so it tests nothing")
+            continue
+        for cases, want in zip(parts, ans.read_text().splitlines()):
+            if want.strip() not in ("", "-"):
+                cases.append((inp.stem, inp, want.strip()))
+    return parts
+
+
+def tests_digest(tests):
+    """A hash of one part's tests, kept in its records so that changing the tests re-checks the entries."""
+    data = [[name, hashlib.sha256(inp.read_bytes()).hexdigest(), want] for name, inp, want in tests]
+    return hashlib.sha256(json.dumps(data).encode()).hexdigest()[:16] if data else None
+
+
 def score_day(year_dir, day, results, force=False, only=None):
     """Score one day folder in place in `results`. Returns False if any entry failed."""
     day_dir = year_dir / day
     answers_path, stdin_path = day_dir / "answers", day_dir / "input"
     answers = [s.strip() for s in answers_path.read_text().splitlines()] if answers_path.exists() else []
+    tests = load_tests(day_dir)
+    digests = [tests_digest(t) for t in tests]
     ok, seen = True, set()
     for src in sorted(p for p in day_dir.rglob("*") if p.is_file()):
         rel = src.relative_to(day_dir)
         name = rel.as_posix()
-        if name in ("input", "answers") or any(s.startswith(".") for s in rel.parts) or name.endswith(".md"):
+        if (name in ("input", "answers") or rel.parts[0] == "tests" or any(s.startswith(".") for s in rel.parts)
+                or name.endswith(".md")):
             continue
         m = ENTRY.match(name)
         if not m or m[4] not in LANGS:
@@ -793,26 +871,27 @@ def score_day(year_dir, day, results, force=False, only=None):
         if only and src.resolve() != only:
             continue
         sha = hashlib.sha256(src.read_bytes()).hexdigest()
+        part = "ab".index(m[1])
         old = results.get(key)
-        if old and old["sha256"] == sha and old.get("image") == (IMAGE if measured(m[4]) else None) and not force:
+        if (old and old["sha256"] == sha and old.get("image") == (IMAGE if measured(m[4]) else None)
+                and old.get("tests") == digests[part] and not force):
             print(f"{key}  cached")
             continue
         results.pop(key, None)  # a changed entry keeps no record unless it passes again
-        part = "ab".index(m[1])
         want = answers[part] if part < len(answers) else ""
         if not want or not stdin_path.exists():
             print(f"{key}  pending (no {'input' if want else 'answer for part ' + m[1]} yet)")
             continue
         try:
-            out, rec = run_entry(src, m[4], stdin_path, year_dir.parent / "build" / year_dir.name / day / m[1] / m[2])
-            got = out.strip()
-            if got != want:
-                raise EntryError(f"wrong answer (got {got[:60]!r}, want {want!r})")
+            work = year_dir.parent / "build" / year_dir.name / day / m[1] / m[2]
+            out, rec = run_entry(src, m[4], stdin_path, work, tests[part])
+            expect(out, want)
         except EntryError as e:
             print(f"{key}  FAIL: {e}")
             ok = False
             continue
-        results[key] = {"sha256": sha, "version": version(m[4]), **({"image": IMAGE} if measured(m[4]) else {}), **rec}
+        results[key] = {"sha256": sha, "version": version(m[4]), **({"image": IMAGE} if measured(m[4]) else {}),
+                        **({"tests": digests[part]} if digests[part] else {}), **rec}
         print(f"{key}  ok  {summary(rec)}")
     if not only:
         for key in [k for k in results if k.startswith(day + "/") and k not in seen]:

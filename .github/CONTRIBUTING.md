@@ -34,9 +34,12 @@ instead. The site is static, so it can't run your code: test it on your own inpu
    python3 score.py 2026/01/a/octocat/baseline.py
    ```
 
+   This also runs the day's test cases in `tests/` (see
+   [docs/entries.md](../docs/entries.md#test-cases)), which your entry must pass too.
    `score.py` needs Docker. It measures in an arm64 Linux image, which an x86 machine runs
    slowly under emulation. Without Docker, check the answer by hand, e.g.
-   `python3 2026/01/a/octocat/baseline.py < 2026/01/input`.
+   `python3 2026/01/a/octocat/baseline.py < 2026/01/input`, and the same for each
+   `tests/random-*.in` against line 1 (part a) or 2 (part b) of its `.ans`.
 5. Open a pull request that adds only your entry files. Do not commit `input`, `answers`,
    `results.json`, `RESULTS.md` or `boards.json`.
 
@@ -46,8 +49,9 @@ instead. The site is static, so it can't run your code: test it on your own inpu
   code is welcome. A PR gets closed for obfuscated code, network access, reading files
   other than stdin, or anything that looks unsafe.
 - **Scoring.** After merging, the maintainer runs `score.py` with his own puzzle input. If
-  your entry produces his accepted answer too, it appears on the boards with your GitHub
-  username linked to your profile. If it doesn't, you'll hear about it in the PR.
+  your entry produces his accepted answer too and passes every test case of its day, it
+  appears on the boards with your GitHub username linked to your profile. If it doesn't,
+  you'll hear about it in the PR.
 - **Numbers.** Every official number is measured on the maintainer's machine, so it won't
   match what your machine reports.
 
@@ -56,7 +60,7 @@ instead. The site is static, so it can't run your code: test it on your own inpu
 - Submit your own work. Only the maintainer adds AI-written entries, under `JonathanGun`, and only
   after their own solve of that part.
 - No hardcoded answers, no network access, no reading files from disk. Your solution should
-  work for any player's input.
+  work for any player's input, which the day's test cases check.
 - A `// build:` line may tune optimisation and linking, but must not run other programs or
   pull in other files (`-B`, `-fplugin`, `-include`, `-C linker=`, `-toolexec` and the
   like).

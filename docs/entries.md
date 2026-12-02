@@ -29,7 +29,8 @@ An entry is one file:
 
 The contract: **read the puzzle input on stdin and print only the answer on stdout.**
 Entries are copied to `build/` and built and run from there, so reading `input` from disk
-(or embedding it at compile time) does not work.
+(or embedding it at compile time) does not work. The entry must work for any valid input, not
+just the maintainer's: the day's [test cases](#test-cases) check that.
 
 ### Build flags
 
@@ -202,11 +203,12 @@ the `:file.open` + `IO.binread(file, :all)` pair in `lib/reading/reader.ex`.
    of each. Python runs with `PYTHONHASHSEED=0` and Perl with `PERL_HASH_SEED=0`, since a
    random hash seed moves the count. Bash and golfing entries run once on the Mac.
 2. The output, stripped of surrounding whitespace, must equal the matching line of
-   `answers` (line 1 is part a, line 2 is part b). An entry that fails, crashes, or runs
-   past 60 seconds (20 minutes under Cachegrind) never appears on a board.
+   `answers` (line 1 is part a, line 2 is part b), and the entry must pass every
+   [test case](#test-cases) of its part. An entry that fails, crashes, or runs past 60
+   seconds (20 minutes under Cachegrind) never appears on a board.
 3. Only passing entries get a record in `results.json`: the file's sha256, the tool
-   version, the scoring image's tag and the numbers. An unchanged entry is not run again
-   unless the image changed. `--force` re-runs
+   version, the scoring image's tag, a hash of its part's test cases and the numbers. An
+   unchanged entry is not run again unless the image or the test cases changed. `--force` re-runs
    everything. If you fix a typo in `answers`, use `--force`, because cached records are
    not re-checked.
 4. `RESULTS.md` and `boards.json` are regenerated from `results.json` on every run.
@@ -221,3 +223,29 @@ the `:file.open` + `IO.binread(file, :all)` pair in `lib/reading/reader.ex`.
 All official numbers come from the scoring image and the maintainer's puzzle input, so every
 entry is measured under the same conditions. Instructions are simulated, so the same image
 counts the same on any machine; memory is measured on the maintainer's Mac.
+
+## Test cases
+
+One input lets an entry lean on facts the puzzle never promises: every ID has three digits,
+no count passes 7, every colour appears. So a day folder can hold `tests/`, and an entry
+counts only if it is right on every case there too.
+
+- `tests/NAME.in` is the exact stdin. `tests/NAME.ans` uses the `answers` format: line 1 is
+  part a's answer, line 2 part b's, and `-` means no expectation for that part.
+- Each case runs once and is never measured: esoteric entries in `score.py`'s interpreters,
+  Bash and golfing entries on the Mac, and the other languages in the scoring image, all in
+  one container call with the binary from the entry's build. A failure names the case, e.g.
+  `FAIL: test random-03: wrong answer (got '12', want '15')`.
+- Each record keeps a hash of its part's cases, so adding or changing a case re-checks that
+  part's entries on the next run.
+
+To add test cases for a day, after the maintainer has solved both parts:
+
+1. Save the puzzle page's examples as `tests/example-1.in` and `tests/example-1.ans`, and so
+   on. They are puzzle text, so `.gitignore` keeps `example-*` out of the repo.
+2. Write `tests/gen.py`, starting from the previous day's: a seeded generator of valid inputs,
+   answered by the maintainer's `baseline.py` of each part, which it first checks on the
+   examples. Aim the cases at what the real input happens to have (widths, lengths, missing
+   values, ties, values past 255), and keep them small: the esoteric interpreters are pure Python.
+3. Run it, e.g. `python3 2026/02/tests/gen.py`, and commit `gen.py` with the `random-*` files
+   it writes.

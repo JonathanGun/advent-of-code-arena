@@ -1,6 +1,8 @@
 # puzzle inputs and accepted answers: AoC asks players not to share them
 input
 answers
+# examples copied from the puzzle pages are puzzle text too
+**/tests/example-*
 
 # build output
 /build/
