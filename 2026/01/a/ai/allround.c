@@ -1,2 +1,2 @@
-#include<stdio.h>
-int c[1000],n,p=1,k,i;int main(){for(;n=(k=getchar_unlocked())<48?!++c[n]:n*10+k-48,~k;);for(k=3;k--;p*=n,c[n]=0)for(i=n=0;++i<1e3;)c[i]>c[n]?n=i:0;printf("%d",p);}
+//build:-std=gnu89 -static -nostdlib -Os -N
+asm("s:mov x8,x3;svc 0;ret");char c[1000],b[900];u,v,w;_start(n,i){for(;n=s(0,b,900,63)+1&~3;)for(;n;n-=4)(c-5328)[b[n-2]+b[n-3]*10+b[n-4]*100]++;for(i=999;i;i--)if((n=c[i]<<10|i)>w)w=n,n>v?w=v,v=n:0,n>u?v=u,u=n:0;u=u%1024*(v%1024)*(w%1024);for(i=20;b[--i]=u%10+48,u/=10;);s(1,b+i,20-i,64);s(0,0,0,93);}
