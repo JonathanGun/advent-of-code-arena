@@ -1,0 +1,21 @@
+{
+ "title": "2026 day 2 part a · JonathanGun/baseline.png",
+ "summary": "Piet. Reads one line of r o y g b v letters, steps forward round that colour wheel to each one in turn, and prints the total distance. The code is a ring that runs clockwise once per letter; at the end of the input a spoke leads to the hub, which prints.",
+ "path": true,
+ "sections": [
+  {"title": "Top: how far short", "at": [1, 0], "rects": [[0, 0, 29, 1]],
+   "text": "The run starts in the white corner. With T (total + 10) below, h = (c // 4) mod 10 is the letter's place on the wheel, negated, less 4, mod 6. Then (T + h) mod 6 is how far the step falls short of a full turn."},
+  {"title": "Right: add the step", "rects": [[30, 0, 31, 29]],
+   "text": "T - that + 6 is the new T, so each step adds 1 to 6. dup keeps a copy, and push 2, not leaves a 0 to mark the end of the input. On the first lap the stack is empty, the commands that need two values are skipped, and what remains sets T = 10."},
+  {"title": "Read a letter", "rects": [[17, 30, 31, 31]],
+   "text": "in(char), then dup, not, pointer. A letter is nonzero and the run goes on round the ring. At the end of the input nothing is read, the 0 underneath turns the pointer, and the run heads up the spoke."},
+  {"title": "Quarter the code", "rects": [[0, 30, 16, 31], [0, 2, 1, 29]],
+   "text": "add folds the marker 0 into the letter, then push 4, divide gives c // 4. The block before each white corner runs no command; the corner turns the run."},
+  {"title": "Spoke: print", "at": [15, 23], "rects": [[15, 19, 16, 29]],
+   "text": "pop drops the marker, push 10 and subtract take the 10 back off T, and out(number) prints it."},
+  {"title": "Hub: stop", "rects": [[14, 14, 17, 17]],
+   "text": "The print lands in the light yellow disc. Black surrounds it, so no exit exists and the program ends."},
+  {"title": "Colour wheel", "at": [7, 7], "idle": true, "rects": [[3, 3, 28, 28]],
+   "text": "Decoration. A black fence keeps the ring and the spoke out of it, so the run never enters."}
+ ]
+}

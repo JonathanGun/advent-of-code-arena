@@ -1,0 +1,27 @@
+{
+ "title": "2026 day 1 part a · JonathanGun/baseline.png",
+ "summary": "Piet. Reads ID numbers, one per line, and prints the product of the three most common. Each possible ID gets a counter on the stack, and one pass over the counters keeps the best three.",
+ "path": true,
+ "sections": [
+  {"title": "Make 1000", "rects": [[0, 1, 7, 1]],
+   "text": "push 10, duplicate twice, multiply twice: 1000, the number of counters."},
+  {"title": "Lay out the counters", "rects": [[8, 1, 20, 1], [8, 2, 8, 3], [9, 3, 20, 3], [20, 2, 20, 2]],
+   "text": "Each lap rolls a 0 under the count and subtracts 1. While the count isn't 0, pointer sends the run back along the white lane below."},
+  {"title": "Count each ID", "rects": [[21, 1, 40, 1], [40, 2, 40, 5], [23, 5, 39, 5], [23, 2, 23, 4]],
+   "text": "For ID v, a roll digs counter v up from under v, adds 1 and rolls it back down. A 0 pushed before each read is left on top when the input runs out, and pointer then lets the run fall through."},
+  {"title": "Set up the scan", "rects": [[0, 5, 22, 5], [2, 9, 11, 9]],
+   "text": "Three 0s for the best three keys and -1000 for the loop count. At the left edge, push 2 and pointer turn the run around onto the next lane, here and on every left turn below."},
+  {"title": "Fetch a counter", "rects": [[12, 9, 25, 9]],
+   "text": "Two rolls park a copy of the loop count under the best three and bring up the next counter. Counters come off in ID order, 0 first."},
+  {"title": "Make its key", "rects": [[26, 9, 35, 9]],
+   "text": "key = 1000·count + loop count. The loop count is ID - 1000, so keys sort by count, then by ID, and key mod 1000 is the ID."},
+  {"title": "Keep the best three", "rects": [[36, 9, 40, 9], [40, 10, 40, 13], [0, 13, 39, 13], [2, 17, 36, 17]],
+   "text": "The key replaces the smallest of the three if it is larger, then two compare-exchanges sort them. A swap is roll with depth 1 + (a > b), so no branch is needed."},
+  {"title": "Next counter", "at": [16, 21], "rects": [[37, 17, 40, 17], [40, 18, 40, 21], [13, 21, 39, 21], [12, 10, 12, 21]],
+   "text": "Bring the loop count back up and add 1. While it isn't 0, pointer turns the run up the white column to fetch the next counter."},
+  {"title": "Print", "rects": [[0, 21, 11, 21], [2, 25, 38, 25]],
+   "text": "Drop the spent loop count, take each key mod 1000 to get its ID, multiply the three and print."},
+  {"title": "Stop", "rects": [[39, 24, 39, 26]],
+   "text": "The print lands in the middle of a 3-codel bar. Every exit the interpreter tries is black or the edge, so the program ends."}
+ ]
+}

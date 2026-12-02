@@ -1,0 +1,21 @@
+{
+ "title": "2026 day 2 part b · JonathanGun/baseline.png",
+ "summary": "Piet. Prints 6 per letter less the place in r v b g y o (0 to 5) of the last of those colours that appears: the same walk with the letters sorted in that order. The ring keeps one number, Z = -(that total so far).",
+ "path": true,
+ "sections": [
+  {"title": "Top: update Z", "at": [1, 0], "rects": [[0, 0, 29, 1]],
+   "text": "The run starts in the white corner. With e = m - i on top (m: the highest place so far, i: this letter's), e // 6 is -1 only when i > m, so Z + e·(e // 6) - 6 takes 6 off Z and, when i > m, also turns Z mod 6 into i."},
+  {"title": "Right: m = Z mod 6", "rects": [[30, 0, 31, 29]],
+   "text": "dup, push 6, mod recovers m from Z itself. push 2, not leaves a 0 to mark the end of the input. On the first lap the stack is empty, the commands that need two values are skipped, and Z starts at 0."},
+  {"title": "Read a letter", "rects": [[17, 30, 31, 31]],
+   "text": "in(char), then dup, not, pointer. A letter is nonzero and the run goes on round the ring. At the end of the input nothing is read, the 0 underneath turns the pointer, and the run heads up the spoke."},
+  {"title": "Letter to place", "rects": [[0, 30, 16, 31], [0, 2, 1, 29]],
+   "text": "add folds the marker 0 into the letter c, then ((c // 4) mod 10 + 4) mod 6 is its place i in r v b g y o, and m - i is left twice for the top side."},
+  {"title": "Spoke: print", "at": [15, 23], "rects": [[15, 19, 16, 29]],
+   "text": "pop drops the marker and m, then Z - 2Z = -Z is printed."},
+  {"title": "Hub: stop", "rects": [[14, 14, 17, 17]],
+   "text": "The print lands in the light yellow disc. Black surrounds it, so no exit exists and the program ends."},
+  {"title": "Colour wheel", "at": [7, 7], "idle": true, "rects": [[3, 3, 28, 28]],
+   "text": "Decoration. A black fence keeps the ring and the spoke out of it, so the run never enters."}
+ ]
+}
