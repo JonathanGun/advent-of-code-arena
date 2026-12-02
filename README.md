@@ -143,6 +143,7 @@ build/               entry copies and binaries (gitignored)
 python3 score.py                   # score every day of the current year
 python3 score.py 2026 1            # score one day
 python3 score.py 2026 --force      # re-measure everything, ignoring the cache
+python3 score.py 2026 --render     # rewrite RESULTS.md and site/boards.json only, nothing runs
 python3 selftest.py                # check score.py itself
 ```
 

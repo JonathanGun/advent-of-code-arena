@@ -3,6 +3,7 @@
 
     python3 score.py [year] [day] [--force]   score a year (default: this year), or one day
     python3 score.py <entry path>             re-measure one entry, e.g. 2026/01/a/JonathanGun/baseline.py
+    python3 score.py [year] --render          rewrite RESULTS.md and site/boards.json from results.json, no runs
 
 Python stdlib only. Needs Docker (OrbStack or Docker Desktop): every measured entry builds and runs
 in one pinned arm64 Linux image (DOCKERFILE below), built on first use. Instructions are Valgrind
@@ -172,7 +173,7 @@ LANGS = {
     # the size in the language's own code page, as golf sites score them.
     # Installed with `uv tool install vyxal`, `uv tool install git+https://github.com/DennisMitchell/jellylanguage.git`
     # and 05AB1E built from source into ~/.local/share/05AB1E (see the README).
-    "vy": {"name": "Vyxal", "boards": ["bytes"], "codepage": VYXAL_CP, "run": ["vyxal", "{src}", "□a"],  # □a: stdin lines as one list
+    "vy": {"name": "Vyxal", "boards": ["bytes"], "codepage": VYXAL_CP, "run": ["vyxal", "{src}", "□aṠ"],  # □a: stdin lines as one list; Ṡ: keep them strings, never eval
            "version": ["sh", "-c", "uv tool list | grep '^vyxal '"], "vfmt": lambda s: s.replace(" v", " ")},
     # Jelly reads its input from an argument and runs eval() on it, so stdin is handed over as a string literal.
     "jelly": {"name": "Jelly", "boards": ["bytes"], "codepage": JELLY_CP,
@@ -1263,8 +1264,8 @@ def site_data(root):
 # ---------------------------------------------------------------- main
 
 def main(argv):
-    force = "--force" in argv
-    args = [a for a in argv if a != "--force"]
+    force, render_only = "--force" in argv, "--render" in argv
+    args = [a for a in argv if a not in ("--force", "--render")]
     only = None
     if len(args) == 1 and Path(args[0]).is_file():
         only = Path(args[0]).resolve()
@@ -1282,10 +1283,8 @@ def main(argv):
             sys.exit(f"no {year_dir.name}/{day}/ folder")
     results_path = year_dir / "results.json"
     results = json.loads(results_path.read_text()) if results_path.exists() else {}
-    if days is None:  # a full run also forgets day folders that are gone
-        days = all_days
-        results = {k: v for k, v in results.items() if k.split("/")[0] in all_days}
-    ok = all([score_day(year_dir, day, results, force, only) for day in days])
+    results = {k: v for k, v in results.items() if (year_dir / k).is_file()}  # forget entries that are gone
+    ok = render_only or all([score_day(year_dir, day, results, force, only) for day in days or all_days])
     results_path.write_text(json.dumps(results, indent=1, sort_keys=True) + "\n")
     (year_dir / "RESULTS.md").write_text(render(year_dir, results))
     site = year_dir.parent / "site" / "boards.json"

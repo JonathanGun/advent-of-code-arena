@@ -164,7 +164,7 @@ so read the first character of a line with `Open your mind` to see whether input
 | `.sql` | SQL on SQLite 3.46 | (not compiled) | `sqlite3 :memory: ".read entry.sql"` |
 | `.sh` | Bash 3.2 (`/bin/bash` on the Mac), may call the macOS command-line tools; Source bytes only | (not compiled) | `bash entry.sh` |
 | `.pl` | Perl 5.40 | (not compiled) | `perl entry.pl` |
-| `.vy` | [Vyxal](https://github.com/Vyxal/Vyxal) 2, golfing; Source bytes only | (not compiled) | `vyxal entry.vy □a` (stdin lines as one list) |
+| `.vy` | [Vyxal](https://github.com/Vyxal/Vyxal) 2, golfing; Source bytes only | (not compiled) | `vyxal entry.vy □aṠ` (stdin lines as one list of strings, never evaluated) |
 | `.jelly` | [Jelly](https://github.com/DennisMitchell/jellylanguage), golfing; Source bytes only | (not compiled) | `jelly fu entry.jelly '<stdin as a string>'` |
 | `.05ab1e` | [05AB1E](https://github.com/Adriandmen/05AB1E), golfing; Source bytes only | (not compiled) | `osabie entry.05ab1e` |
 | `.bf` | Brainfuck, esoteric | (not compiled) | interpreter inside `score.py` |
@@ -214,7 +214,8 @@ the `:file.open` + `IO.binread(file, :all)` pair in `lib/reading/reader.ex`.
    unchanged entry is not run again unless the image or the test cases changed. `--force` re-runs
    everything. If you fix a typo in `answers`, use `--force`, because cached records are
    not re-checked.
-4. `RESULTS.md` and `site/boards.json` are regenerated from `results.json` on every run.
+4. `RESULTS.md` and `site/boards.json` are regenerated from `results.json` on every run, and
+   `--render` regenerates them without running anything. A record whose entry file is gone is dropped.
    [The website](https://jonathangun.github.io/advent-of-code-arena/) is a static
    `index.html` that reads `site/boards.json`: pick a season and a day, then one tab per board
    (each showing its best value) plus the esoteric tab, Part A above Part B. Click a row for

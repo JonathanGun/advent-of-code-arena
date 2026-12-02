@@ -188,7 +188,7 @@ DOUBLE = {
     "sql": "SELECT 2 * CAST(readfile('/dev/stdin') AS INTEGER);\n",  # right only if stdin reads as a file
     "sh": "read n; echo $((2 * n))\n",
     "pl": "print 2 * <>;\n",
-    "vy": "hd",
+    "vy": "h⌊d",  # input lines arrive as strings: ⌊ makes a number
     "jelly": "ŒVḤ",
     "05ab1e": "·",
     "bf": BF_DOUBLE,
