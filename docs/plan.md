@@ -99,7 +99,7 @@ These are the builder's calls. Veto any of them before code starts.
 
 ## Review focus
 
-These failure modes are the most likely to bite and no milestone's main path covers them.
+These failure modes are the most likely to bite, and no milestone's main path covers them.
 Each one has an assertion in the milestone named.
 
 1. An entry that logs to stderr (the old `log.info` style) must not corrupt the
