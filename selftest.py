@@ -302,7 +302,7 @@ check(code == 0 and all(f"07/a/me/baseline.{x}  ok  solved" in out for x in ("b9
 check(set(results()["07/a/me/baseline.spl"]) == {"sha256", "version"}, "Shakespeare runs unmeasured", out)
 
 # ---------------------------------------------------------------- e: GitHub Pages
-site = json.loads((TMP / "boards.json").read_text())
+site = json.loads((TMP / "site" / "boards.json").read_text())
 day3 = site["years"]["2000"]["03"]["a"]
 binary = day3["binary"]
 check([r["rank"] for r in binary] == [1, 2, 3, 4] and [r["in_lang"] for r in binary if r["lang"] == "cpp"] == [1, 2]
@@ -329,7 +329,7 @@ write("06/a/me/long_bytes.py", "print('arena-a-2')\n" + "#" * 1000)
 code, out = score("2000", "6")
 check(code == 0 and "06/a/me/small_binary.py  warning: a Python entry can't enter binary" in out,
       "naming a board the language can't enter warns", out)
-day6 = json.loads((TMP / "boards.json").read_text())["years"]["2000"]["06"]["a"]
+day6 = json.loads((TMP / "site" / "boards.json").read_text())["years"]["2000"]["06"]["a"]
 check([r["name"] for r in day6["bytes"]] == ["golf", "baseline", "long"] and
       [r["entry"] for r in day6["instructions"]] == ["a/me/baseline.py"] and "binary" not in day6,
       "entries appear only on the boards they picked", day6)

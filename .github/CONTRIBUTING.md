@@ -24,7 +24,7 @@ instead. The site is static, so it can't run your code: test it on your own inpu
      every board. The other words name the entry (`golf`, `tiny`, `fast`). Call a plain
      entry `baseline`.
    - `me`, `ai` and `joegun` are reserved author names.
-   - The extension must be one of the languages listed in [docs/entries.md](docs/entries.md#languages).
+   - The extension must be one of the languages listed in [docs/entries.md](../docs/entries.md#languages).
 3. Follow the contract: read the whole puzzle input from **stdin** and print **only the
    answer** on stdout.
 4. Test it on your own puzzle input. Put your `input` and `answers` files in the day
@@ -62,7 +62,7 @@ instead. The site is static, so it can't run your code: test it on your own inpu
   like).
 - Entries are spoilers by nature. Don't open PRs for a puzzle before it unlocks.
 - By contributing, you agree to release your entry under the repository's
-  [MIT License](LICENSE).
+  [MIT License](../LICENSE).
 
 ## Improving the runner
 

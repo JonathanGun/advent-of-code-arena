@@ -1,4 +1,4 @@
-<p align="center"><img src="og.png" alt="Advent of Code Arena" width="720"></p>
+<p align="center"><img src="site/og.png" alt="Advent of Code Arena" width="720"></p>
 
 # advent-of-code-arena
 
@@ -45,7 +45,7 @@ python3 score.py 2026/01/a/me/baseline.py
 ```
 
 `python3 score.py` with no arguments scores every day of the current year and rewrites
-`results.json`, `RESULTS.md` and `boards.json`. To see the site, run `python3 -m http.server`
+`results.json`, `RESULTS.md` and `site/boards.json`. To see the site, run `python3 -m http.server`
 and open http://localhost:8000.
 
 ## Boards
@@ -75,8 +75,8 @@ answer alone doesn't win. The same layout works every December: a new year is a 
 ```
 score.py             the runner: builds, runs, checks and measures every entry
 selftest.py          end-to-end checks for score.py
-index.html           the website, a static page that reads boards.json
-boards.json          generated: every year's boards
+index.html           the website, a static page that reads site/boards.json
+site/                the site's generated boards.json, icons and link preview image
 <year>/
   RESULTS.md         generated boards, committed
   results.json       raw measurements, committed
@@ -118,7 +118,7 @@ GitHub Pages serves the repository as it is on every push to `main`.
 | Document | What it covers |
 |---|---|
 | [docs/entries.md](docs/entries.md) | Writing an entry, build flags, every language and its rules, how scoring works |
-| [CONTRIBUTING.md](CONTRIBUTING.md) | Naming, testing and submitting an entry |
+| [CONTRIBUTING.md](.github/CONTRIBUTING.md) | Naming, testing and submitting an entry |
 | [docs/design.md](docs/design.md) | Why the arena works the way it does |
 | [The boards](https://jonathangun.github.io/advent-of-code-arena/) | The live site |
 
@@ -126,7 +126,7 @@ GitHub Pages serves the repository as it is on every push to `main`.
 
 The easiest useful contribution is an entry in a language a part doesn't have yet. Press
 **submit** on the site and it opens the pull request for you. See
-[CONTRIBUTING.md](CONTRIBUTING.md) for the rest.
+[CONTRIBUTING.md](.github/CONTRIBUTING.md) for the rest.
 
 ## License
 

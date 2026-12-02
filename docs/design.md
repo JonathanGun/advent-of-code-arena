@@ -122,8 +122,8 @@ advent-of-code-arena/
   README.md        what the arena is, the boards and the quick start
   docs/entries.md  rules for each language, how an entry is measured
   score.py         the runner, stdlib only
-  index.html       the website: static, renders boards.json
-  boards.json      generated: every year's ranked boards
+  index.html       the website: static, renders site/boards.json
+  site/boards.json generated: every year's ranked boards
   2026/
     RESULTS.md     generated, committed
     01/

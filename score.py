@@ -1202,7 +1202,9 @@ def main(argv):
     ok = all([score_day(year_dir, day, results, force, only) for day in days])
     results_path.write_text(json.dumps(results, indent=1, sort_keys=True) + "\n")
     (year_dir / "RESULTS.md").write_text(render(year_dir, results))
-    (year_dir.parent / "boards.json").write_text(json.dumps(site_data(year_dir.parent), indent=1) + "\n")
+    site = year_dir.parent / "site" / "boards.json"
+    site.parent.mkdir(exist_ok=True)
+    site.write_text(json.dumps(site_data(year_dir.parent), indent=1) + "\n")
     return 0 if ok else 1
 
 

@@ -18,9 +18,10 @@ the runner.
 
 ```
 score.py                 the runner: one file, Python stdlib only
-index.html               the website: static page that renders boards.json
-favicon.*, apple-touch-icon.png, og.png   icons and the link preview image
-boards.json              generated: every year's ranked boards
+index.html               the website: static page that renders site/boards.json
+site/boards.json         generated: every year's ranked boards
+site/favicon.*, apple-touch-icon.png, og.png   icons and the link preview image
+.github/CONTRIBUTING.md  how to submit an entry
 .nojekyll                GitHub Pages serves files as they are
 <year>/RESULTS.md        generated from results.json, committed
 <year>/results.json      raw measurements, committed

@@ -6,9 +6,9 @@
 <title>Advent of Code Arena · ranked by instructions, memory, bytes</title>
 <meta name="description" content="Advent of Code solutions ranked by CPU instructions, peak memory, source bytes and binary size, in Python, C++, Rust, Go, SQL, Bash, Perl and more.">
 <link rel="canonical" href="https://jonathangun.github.io/advent-of-code-arena/">
-<link rel="icon" href="favicon.png" sizes="32x32">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="site/favicon.png" sizes="32x32">
+<link rel="icon" href="site/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="site/apple-touch-icon.png">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0f0f0f" media="(prefers-color-scheme: dark)">
 <meta property="og:type" content="website">
@@ -16,7 +16,7 @@
 <meta property="og:title" content="Advent of Code Arena">
 <meta property="og:description" content="Advent of Code solutions ranked by instructions, memory, source bytes and binary size. Submit yours.">
 <meta property="og:url" content="https://jonathangun.github.io/advent-of-code-arena/">
-<meta property="og:image" content="https://jonathangun.github.io/advent-of-code-arena/og.png">
+<meta property="og:image" content="https://jonathangun.github.io/advent-of-code-arena/site/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="ARENA in dotted letters: Advent of Code solutions ranked by instructions, memory, source bytes and binary size">
@@ -643,9 +643,9 @@ document.addEventListener("keydown", e => {
 });
 window.addEventListener("hashchange", () => { readHash(); render(); });
 
-fetch("boards.json").then(r => r.json()).then(data => {
+fetch("site/boards.json").then(r => r.json()).then(data => {
   D = data;
-  $("links").innerHTML = `<a href="${D.repo}#readme">readme</a><a href="${D.repo}/blob/main/CONTRIBUTING.md">contribute</a><a href="${D.repo}">github</a>`;
+  $("links").innerHTML = `<a href="${D.repo}#readme">readme</a><a href="${D.repo}/blob/main/.github/CONTRIBUTING.md">contribute</a><a href="${D.repo}">github</a>`;
   readHash();
   render();
 }).catch(() => { $("board").innerHTML = `<p class="empty">Could not load boards.json.</p>`; });
