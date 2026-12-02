@@ -3,13 +3,55 @@
 # advent-of-code-arena
 
 Scores Advent of Code solutions by CPU instructions, peak memory, source bytes and binary size.
+**Live boards: [jonathangun.github.io/advent-of-code-arena](https://jonathangun.github.io/advent-of-code-arena/)**
 
 > Advent of Code, but I'm bored because AI can just solve it in a fraction of a second. So I invented more metrics to achieve.
 
 [![Boards](https://img.shields.io/badge/boards-live-brightgreen)](https://jonathangun.github.io/advent-of-code-arena/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 
-[![The Esoteric tab, where the site opens](docs/screenshots/esoteric.png)](https://jonathangun.github.io/advent-of-code-arena/)
+## One puzzle, many answers
+
+Day 1 of 2026 asks for the product of the three most common IDs in a list.
+
+This is a valid solution (Python, 228 bytes):
+
+```python
+import math
+import sys
+from collections import Counter
+
+N = 3
+
+ids = [int(line) for line in sys.stdin]
+sorted_ids = sorted(Counter(ids).items(), key=lambda x: x[1], reverse=True)
+print(math.prod([x[0] for x in sorted_ids[:N]]))
+```
+
+But this is also a valid solution (Python, 67 bytes):
+
+```python
+*t,=map(int,open(0));*_,a,b,c=sorted({*t},key=t.count);print(a*b*c)
+```
+
+Or this (Bash, 36 bytes):
+
+```sh
+sort|uniq -c|sort -r|dc -e???rR*rR*p
+```
+
+Or even this??! (05AB1E, 10 bytes)
+
+```
+|{γé3.£€нP
+```
+
+Or this one?! (Piet, a program drawn as an image)
+
+<img src="2026/01/a/JonathanGun/baseline.png" alt="Day 1 part a in Piet" width="410">
+
+They all print the same answer. The arena ranks them by what it cost to get there: instructions
+executed, peak memory, source bytes and binary size.
 
 ## What it does
 
@@ -25,15 +67,16 @@ Scores Advent of Code solutions by CPU instructions, peak memory, source bytes a
   - author profiles with achievements
   - a submit button that opens a pull request
 
-| Bytes | All-rounder | Profile |
-|---|---|---|
-| ![Bytes cards](docs/screenshots/bytes.png) | ![All-rounder board](docs/screenshots/all-rounder.png) | ![Author profile](docs/screenshots/profile.png) |
-
 ## Quick start
 
-Requirements: Python 3 and Docker (OrbStack or Docker Desktop on a Mac). `score.py` is one file on
-the standard library. Its first run builds the scoring image, which takes about 5 minutes. Bash and
-the golfing languages run on your machine instead, so they need macOS and their own tools.
+1. Open the boards at [jonathangun.github.io/advent-of-code-arena](https://jonathangun.github.io/advent-of-code-arena/).
+   Pick a day and a board, then click an entry to read its code.
+2. To enter, press **submit** on the site. It names the file from your choices and opens a pull
+   request with your code.
+3. To score entries on your own machine, you need Python 3 and Docker (OrbStack or Docker Desktop on
+   a Mac). `score.py` is one file on the standard library. Its first run builds the scoring image,
+   which takes about 5 minutes. Bash and the golfing languages run on your machine instead, so they
+   need macOS and their own tools.
 
 ```sh
 git clone https://github.com/JonathanGun/advent-of-code-arena && cd advent-of-code-arena
@@ -47,8 +90,8 @@ python3 score.py 2026/01/a/JonathanGun/baseline.py
 ```
 
 `python3 score.py` with no arguments scores every day of the current year and rewrites
-`results.json`, `RESULTS.md` and `site/boards.json`. To see the site, run `python3 -m http.server`
-and open http://localhost:8000.
+`results.json`, `RESULTS.md` and `site/boards.json`. To see the site locally, run
+`python3 -m http.server` and open http://localhost:8000.
 
 ## Boards
 
@@ -69,6 +112,14 @@ play should read well.
 Solving is no longer the interesting part, so each part becomes several races that a correct
 answer alone doesn't win. The same layout works every December: a new year is a new `<year>/` folder.
 
+The idea comes from Zachtronics' [Opus Magnum](https://www.zachtronics.com/opus-magnum/). There,
+building a machine that works only finishes the puzzle. The game then shows your solution on
+histograms of cost, cycles and area against everyone else's, and the fun is in pushing one of those
+numbers down. Here cycles become instructions, area becomes memory, and cost becomes source bytes
+and binary size. [MinMax Arena](https://minmaxarena.com), a machine-verified record book for
+extremal geometry problems, is the other inspiration: records anyone can try to beat, checked by a
+program rather than by trust.
+
 ## Where things live
 
 ```
@@ -82,7 +133,7 @@ site/                the site's generated boards.json, icons and link preview im
   <DD>/
     input            your puzzle input (gitignored)
     answers          line 1 = part a, line 2 = part b (gitignored)
-    <a|b>/<author>/<name>.<ext>   one entry, e.g. a/JonathanGun/baseline.py, b/JonathanGun/golf_bytes.rs
+    <a|b>/<author>/<name>.<ext>   one entry; <author> is a GitHub username, e.g. a/JonathanGun/baseline.py
 build/               entry copies and binaries (gitignored)
 ```
 
