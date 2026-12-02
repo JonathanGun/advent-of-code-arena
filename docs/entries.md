@@ -92,6 +92,8 @@ leaves room:
 - `in(number)` skips whitespace and reads an optionally signed integer. `in(char)` reads
   one character.
 
+[piet.md](piet.md) is a short Piet primer and a walk through each Piet entry, with annotated pictures.
+
 ### 🅿🅸🅴🆃 entries
 
 Piet with one emoji per codel, run by the same interpreter with the same rules. Hearts are
