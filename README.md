@@ -2,7 +2,9 @@
 
 # advent-of-code-arena
 
-Scores Advent of Code solutions by CPU instructions, peak memory, source bytes and binary size. An AI can already solve the puzzle in seconds.
+Scores Advent of Code solutions by CPU instructions, peak memory, source bytes and binary size.
+
+> Advent of Code, but I'm bored because AI can just solve it in a fraction of a second. So I invented more metrics to achieve.
 
 [![Boards](https://img.shields.io/badge/boards-live-brightgreen)](https://jonathangun.github.io/advent-of-code-arena/)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
@@ -63,9 +65,6 @@ only has to print the right answer. A Piet image should also look good, and a Sh
 play should read well.
 
 ## Why
-
-Advent of Code, but I'm bored because AI can just solve it in fraction of seconds. So I
-invented more metrics to achieve.
 
 Solving is no longer the interesting part, so each part becomes several races that a correct
 answer alone doesn't win. The same layout works every December: a new year is a new `<year>/` folder.
