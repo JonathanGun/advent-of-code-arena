@@ -12,6 +12,9 @@
         codels outlined and numbered, the path the run took, and the legend from the spec.
         The image goes in as a data URI, so the SVG stands alone, also inside an <img>.
 
+Name the spec after the entry's whole path, e.g. docs/explain/2026/01/a/JonathanGun/baseline.png.json:
+score.py links docs/explain/<entry path>.svg from the entry on the website.
+
 A spec is {"title", "summary", "path": bool, "sections": [{"title", "text", "rects"}]}. rects are
 [x0, y0, x1, y1] codel rectangles, inclusive; black codels in them are dropped and every colour
 block they touch is taken whole. Optional per section: "at": [x, y] puts its number on that

@@ -69,7 +69,7 @@ that occur most often, and part b the product of the three that occur least ofte
 only IDs that occur at all. Both images are 41 × 27 codels, and they share everything but
 the key in phase 6.
 
-![Day 1 part a, annotated](explain/2026/01/a/JonathanGun/baseline.svg)
+![Day 1 part a, annotated](explain/2026/01/a/JonathanGun/baseline.png.svg)
 
 ### Layout
 
@@ -152,7 +152,7 @@ On my ten-number input the run takes 79,287 commands for part a and 91,287 for p
 nearly all in the two 1000-lap loops: 11 commands per counter to lay them out, and 68 per
 counter to scan them (80 in part b). Each ID read costs 24.
 
-![Day 1 part b, annotated](explain/2026/01/b/JonathanGun/baseline.svg)
+![Day 1 part b, annotated](explain/2026/01/b/JonathanGun/baseline.png.svg)
 
 ## Day 2: walking the colour wheel
 
@@ -173,7 +173,7 @@ command. Inside is a Piet colour wheel for decoration, fenced off by black. A sp
 The phases are numbered in run order. The run starts in the top-left corner, so the top
 side comes first, and a letter read on the bottom side is used on the next lap's top.
 
-![Day 2 part a, annotated](explain/2026/02/a/JonathanGun/baseline.svg)
+![Day 2 part a, annotated](explain/2026/02/a/JonathanGun/baseline.png.svg)
 
 ### Letter to colour in one division and a mod
 
@@ -217,7 +217,7 @@ instead. Going up, the change of colour is `pop`, which drops the 0. The same bl
 The input must not end in a newline, because `in(char)` would read it as one more letter. The
 puzzle input and the test cases in `2026/02/tests` have none.
 
-![Day 2 part b, annotated](explain/2026/02/b/JonathanGun/baseline.svg)
+![Day 2 part b, annotated](explain/2026/02/b/JonathanGun/baseline.png.svg)
 
 ### Part b
 
@@ -249,12 +249,12 @@ and *m* goes 0, 3, 4, 4.
 
 ```sh
 python3 docs/explain/piet.py dump 2026/02/a/JonathanGun/baseline.png <input>
-python3 docs/explain/piet.py svg docs/explain/2026/02/a/JonathanGun/baseline.json 2026/02/a/JonathanGun/baseline.png <input>
+python3 docs/explain/piet.py svg docs/explain/2026/02/a/JonathanGun/baseline.png.json 2026/02/a/JonathanGun/baseline.png <input>
 ```
 
 `dump` lists every block in the order it first ran a command, with the stack after it. A
-short run also lists every command. Write the phases into a JSON file next to where the
-picture goes, in the same layout as the entry's path, and `svg` writes the picture. The
-website links any `docs/explain/<entry path>.svg` from the entry's viewer. Trace a puzzle
-example, and keep the input file outside the repo: puzzle inputs and examples are never
-committed.
+short run also lists every command. Write the phases into a JSON file under `docs/explain/`
+named after the entry's whole path, such as `docs/explain/2026/02/a/JonathanGun/baseline.png.json`,
+and `svg` writes `baseline.png.svg` next to it. The entry's viewer on the website picks up that
+SVG. Trace a puzzle example, and keep the input file outside the repo: puzzle inputs and
+examples are never committed.

@@ -1235,7 +1235,7 @@ def site_data(root):
             def entry(key):
                 _, _, author, ext = parse_key(key)
                 name, url = author_link(author)
-                explain = f"docs/explain/{d.name}/{key[:-len(ext) - 1]}.svg"  # an annotated picture of how it works
+                explain = f"docs/explain/{d.name}/{key}.svg"  # whole file name: baseline.bf and baseline.png share a stem
                 return {"entry": key.split("/", 1)[1], "name": label_of(key), "path": f"{d.name}/{key}", "lang": ext,
                         "author": name, "author_url": url, **({"explain": explain} if (root / explain).exists() else {})}
             boards = {}
