@@ -353,7 +353,7 @@ function render() {
     return `<button type="button" class="tab" role="tab" data-tab="${t}" aria-selected="${t === S.tab}" title="best: part A / part B"><small>${LABEL[t]}</small><b>${best.map(esc).join("<i>/</i>") || "—"}</b></button>`;
   }).join("");
 
-  $("board").innerHTML = (S.tab === "all" ? `<p class="explain"><b>∛(instructions/best × memory/best × bytes/best)</b><br>1.00× = matches the best on all three.</p>` : "") + ["a", "b"].map(p => `<section class="part"><h2>Part ${p.toUpperCase()}</h2>${S.tab === "free" ? free(p) : S.tab === "bytes" ? cards(p) : board(p)}</section>`).join("");
+  $("board").innerHTML = (S.tab === "all" ? `<p class="explain"><b>∛(instructions/best × memory/best × source bytes/best)</b><br>1.00× = matches the best on all three.</p>` : "") + ["a", "b"].map(p => `<section class="part"><h2>Part ${p.toUpperCase()}</h2>${S.tab === "free" ? free(p) : S.tab === "bytes" ? cards(p) : board(p)}</section>`).join("");
   if (S.tab === "free" || S.tab === "bytes") fit();
 }
 
@@ -361,7 +361,7 @@ function board(p) {
   const all = (parts()[p] || {})[S.tab] || [];
   if (!all.length) return `<p class="empty">No entries yet.</p>`;
   const rs = rowsOf(p, S.tab), allr = S.tab === "all", page = S.page[p], pages = Math.ceil(rs.length / PAGE);
-  let head = `<div class="cols"><span>#</span><span>entry</span>${langMenu()}<span class="who">author</span>${allr ? `<span class="num m3">instr</span><span class="num m3">memory</span><span class="num m3">bytes</span>` : ""}<span class="gapc">${gapHead()}</span><span class="num">${allr ? "score" : LABEL[S.tab].toLowerCase()}</span></div>`;
+  let head = `<div class="cols"><span>#</span><span>entry</span>${langMenu()}<span class="who">author</span>${allr ? `<span class="num m3">instr</span><span class="num m3">memory</span><span class="num m3" title="Source file size, not the binary">source</span>` : ""}<span class="gapc">${gapHead()}</span><span class="num">${allr ? "score" : LABEL[S.tab].toLowerCase()}</span></div>`;
   const best = m => Math.min(...all.map(r => r[m])), m3 = (r, m, v) => `<span class="num m3${r[m] === best(m) ? " best" : ""}">${v}</span>`;  // the part's best is the 1.00 of its ratio
   if (!rs.length) return `${head}<p class="empty">No ${esc(D.langs[S.lang].name)} entries on this board.</p>`;
   const items = rs.slice(page * PAGE, page * PAGE + PAGE).map((r, j) => {
