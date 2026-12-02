@@ -148,6 +148,8 @@ figure { margin: 0; }
 .view-meta { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; color: var(--muted); font-size: 12px; }
 .view-body { padding: 16px 20px; overflow: auto; }
 .view-body img { display: block; margin: 0 auto; image-rendering: pixelated; }
+.view-body img.explain { width: min(100%, 600px); image-rendering: auto; border: 1px solid var(--line); border-radius: 4px; }  /* the annotated picture: text in it, so plain scaling */
+.pill[aria-pressed="true"] { background: var(--fg); color: var(--bg); border-color: var(--fg); }
 .view-body .codeblock pre { max-height: calc(100dvh - 220px); font-size: 13px; }
 .view-body .codeblock.grid pre { white-space: pre; overflow-wrap: normal; line-height: 1.2; }
 figcaption { display: flex; align-items: center; gap: 8px; margin-top: 8px; color: var(--muted); font-size: 12px; }
@@ -178,7 +180,7 @@ dialog { width: min(580px, calc(100vw - 32px)); max-height: calc(100dvh - 32px);
 dialog::backdrop { background: rgba(0, 0, 0, .4); backdrop-filter: blur(2px); }
 .dlg-head, .dlg-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 14px 20px; }
 .dlg-head { border-bottom: 1px solid var(--line); }
-.dlg-foot { justify-content: flex-end; border-top: 1px solid var(--line); }
+.dlg-foot { justify-content: flex-end; flex-wrap: wrap; border-top: 1px solid var(--line); }
 .dlg-head b { font-size: 14px; }
 .x { border: 0; background: none; color: var(--muted); font-size: 18px; line-height: 1; cursor: pointer; }
 .dlg-body { display: grid; gap: 14px; padding: 18px 20px; }
@@ -275,7 +277,7 @@ footer nav { display: flex; gap: 16px; }
 <dialog id="view" aria-labelledby="view-title">
   <div class="dlg-head"><div><b id="view-title"></b><div class="view-meta" id="view-meta"></div></div><button type="button" class="x" id="view-x" aria-label="Close">×</button></div>
   <div class="view-body" id="view-body"></div>
-  <div class="dlg-foot"><a class="pill" id="view-src" target="_blank" rel="noopener">source ↗</a></div>
+  <div class="dlg-foot"><button type="button" class="pill" id="view-how" aria-pressed="false" hidden>how it works</button><a class="pill" id="view-doc" target="_blank" rel="noopener" hidden>write-up ↗</a><a class="pill" id="view-src" target="_blank" rel="noopener">source ↗</a></div>
 </dialog>
 
 <script>
@@ -424,13 +426,26 @@ async function openView(r) {
   $("view-title").textContent = r.name;
   $("view-meta").innerHTML = `${icon(r.lang)}<span>${esc(D.langs[r.lang].name)}</span>·<span>${who(r)}</span>${r.value != null && S.tab === "bytes" ? `·<span>${r.value.toLocaleString("en-US")} bytes</span>` : ""}·<span>${esc(r.entry)}</span>`;
   $("view-src").href = src(r);
+  const how = $("view-how");  // an annotated picture of how the entry works, when docs/explain has one
+  how.hidden = $("view-doc").hidden = !r.explain;
+  how.setAttribute("aria-pressed", "false");
+  $("view-doc").href = `${D.repo}/blob/main/docs/piet.md`;
   body.innerHTML = IMG(r.lang) ? `<img src="${esc(r.path)}" alt="${esc(r.entry)}">`
     : `<div class="codeblock${grid ? " grid" : ""}"><pre><code></code></pre><button type="button" class="copy" aria-label="Copy code">copy</button></div>`;
   $("view").showModal();
   const img = body.querySelector("img");
-  if (img) {  // a whole-number scale keeps codels square and crisp
-    const go = () => img.style.width = img.naturalWidth * Math.max(1, Math.floor(Math.min((body.clientWidth - 40) / img.naturalWidth, (innerHeight - 220) / img.naturalHeight))) + "px";
-    img.complete ? go() : img.addEventListener("load", go);
+  if (img) {  // a whole-number scale keeps codels square and crisp; the annotated picture just fits the width
+    const go = () => img.style.width = img.classList.contains("explain") ? ""
+      : img.naturalWidth * Math.max(1, Math.floor(Math.min((body.clientWidth - 40) / img.naturalWidth, (innerHeight - 220) / img.naturalHeight))) + "px";
+    img.addEventListener("load", go);
+    if (img.complete) go();
+    how.onclick = () => {
+      const on = how.getAttribute("aria-pressed") !== "true";
+      how.setAttribute("aria-pressed", on);
+      img.classList.toggle("explain", on);
+      img.alt = on ? `${r.entry}, annotated` : r.entry;
+      img.src = on ? r.explain : r.path;
+    };
   } else body.querySelector("code").textContent = await text(r);
 }
 

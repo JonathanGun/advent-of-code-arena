@@ -1235,8 +1235,9 @@ def site_data(root):
             def entry(key):
                 _, _, author, ext = parse_key(key)
                 name, url = author_link(author)
+                explain = f"docs/explain/{d.name}/{key[:-len(ext) - 1]}.svg"  # an annotated picture of how it works
                 return {"entry": key.split("/", 1)[1], "name": label_of(key), "path": f"{d.name}/{key}", "lang": ext,
-                        "author": name, "author_url": url}
+                        "author": name, "author_url": url, **({"explain": explain} if (root / explain).exists() else {})}
             boards = {}
             for metric, _, extras in METRICS:
                 board = [kr for kr in rows if metric in kr[1] and metric in boards_of(kr[0])]
