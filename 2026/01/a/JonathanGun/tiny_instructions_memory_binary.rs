@@ -4,7 +4,7 @@ use std::io::{Read, Write};
 fn main() {
     let mut input = Vec::new();
     let _ = std::io::stdin().read_to_end(&mut input);
-    let mut cnt = [0u8; 10000];
+    let mut cnt = [0u16; 1000]; // IDs are below 1000, and a count can pass 255
     let mut n = 0;
     for &c in input.iter().chain(b"\n") {
         if c.is_ascii_digit() {

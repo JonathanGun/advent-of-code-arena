@@ -1,2 +1,2 @@
 //build:-std=gnu89 -static -nostdlib -Os -N
-asm("s:mov x8,x3;svc 0;ret");char c[1000],b[900];u,v,w;_start(n,i){for(;n=s(0,b,900,63)+1&~3;)for(;n;n-=4)(c-5328)[b[n-2]+b[n-3]*10+b[n-4]*100]++;for(i=999;i;i--)if((n=c[i]<<10|i)>w)w=n,n>v?w=v,v=n:0,n>u?v=u,u=n:0;u=u%1024*(v%1024)*(w%1024);for(i=20;b[--i]=u%10+48,u/=10;);s(1,b+i,20-i,64);s(0,0,0,93);}
+asm("s:mov x8,x3;svc 0;ret");short c[1000];char b[901]={10};u,v,w;_start(n,i){for(;n=s(0,b+1,900,63);)for(n+=n<900,i=b[3]>47;(i?c-5328:c-1528)[b[n-1]+b[n-2]*10+b[n-3]*100]++,n-=3+i;);for(i=1e3;--i;)if((n=c[i]<<10|i)>w)w=n,n>v?w=v,v=n:0,n>u?v=u,u=n:0;u=u%1024*(v%1024)*(w%1024);for(i=20;b[--i]=u%10+48,u/=10;);s(1,b+i,20-i,64);s(0,0,0,93);}

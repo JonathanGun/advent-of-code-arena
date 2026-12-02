@@ -19,7 +19,7 @@ extern "C" void _start() {
     cnt[n]++;  // a last line without '\n'
     cnt[0] = 0xffff;  // blank lines and the end land here; 0 is never a value, so it marks an empty slot
     int best[3] = {0, 0, 0};
-    for (int v = 999; v >= 100; v--)  // descending, so a count tie goes to the larger value
+    for (int v = 999; v >= 10; v--)  // every ID, two or three digits, descending: a count tie goes to the larger value
         if (cnt[v])
             for (int i = 0; i < 3; i++)
                 if (cnt[v] < cnt[best[i]]) {

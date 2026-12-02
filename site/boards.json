@@ -179,9 +179,9 @@
        "author_url": "https://github.com/JonathanGun",
        "rank": 1,
        "in_lang": 1,
-       "value": 25672,
-       "wall": 0.002412454,
-       "flags": "-static -nostdlib -Wl,-n,--build-id=none",
+       "value": 6858,
+       "wall": 0.000708706,
+       "flags": "-static -nostdlib -Wl,-N,--build-id=none",
        "version": "GNU as 2.44"
       },
       {
@@ -193,8 +193,8 @@
        "author_url": "https://github.com/JonathanGun",
        "rank": 2,
        "in_lang": 1,
-       "value": 28525,
-       "wall": 0.000977984,
+       "value": 30617,
+       "wall": 0.000693205,
        "flags": "-std=gnu89 -static -nostdlib -Os -N",
        "version": "gcc (Debian 14.2.0-19) 14.2.0"
       },
@@ -208,7 +208,7 @@
        "rank": 3,
        "in_lang": 1,
        "value": 96213,
-       "wall": 0.000646999,
+       "wall": 0.000602646,
        "flags": "-std=c++23 -O2 -static -nostdlib -fno-exceptions -fno-asynchronous-unwind-tables -fno-stack-protector -fno-tree-loop-distribute-patterns",
        "version": "g++ (Debian 14.2.0-19) 14.2.0"
       },
@@ -221,8 +221,8 @@
        "author_url": "https://github.com/JonathanGun",
        "rank": 4,
        "in_lang": 2,
-       "value": 254817,
-       "wall": 0.001162456,
+       "value": 254806,
+       "wall": 0.000792903,
        "flags": "-std=c++23 -Os -nostdlib++ -fno-exceptions -fno-asynchronous-unwind-tables -Wl,--gc-sections,-z,max-page-size=4096",
        "version": "g++ (Debian 14.2.0-19) 14.2.0"
       },
@@ -235,8 +235,8 @@
        "author_url": "https://github.com/JonathanGun",
        "rank": 5,
        "in_lang": 1,
-       "value": 442337,
-       "wall": 0.001719606,
+       "value": 383804,
+       "wall": 0.000657649,
        "flags": "--edition 2024 -C opt-level=z -C panic=abort -C lto -C codegen-units=1 -C strip=symbols",
        "version": "rustc 1.85.1 (4eb161250 2025-03-15) (built from a source tarball)"
       },
@@ -249,8 +249,8 @@
        "author_url": "https://github.com/JonathanGun",
        "rank": 6,
        "in_lang": 1,
-       "value": 605394,
-       "wall": 0.001129831,
+       "value": 561008,
+       "wall": 0.000849697,
        "flags": "-trimpath \"-ldflags=-s -w\"",
        "version": "go version go1.24.4 linux/arm64"
       },
@@ -263,8 +263,8 @@
        "author_url": "https://github.com/JonathanGun",
        "rank": 7,
        "in_lang": 1,
-       "value": 8372238,
-       "wall": 0.00261262,
+       "value": 8372252,
+       "wall": 0.001909861,
        "version": "sqlite3 3.46.1"
       },
       {
@@ -276,8 +276,8 @@
        "author_url": "https://github.com/JonathanGun",
        "rank": 8,
        "in_lang": 1,
-       "value": 39297062,
-       "wall": 0.010909021,
+       "value": 39297712,
+       "wall": 0.005612281,
        "version": "Python 3.13.5"
       },
       {
@@ -289,8 +289,8 @@
        "author_url": "https://github.com/JonathanGun",
        "rank": 9,
        "in_lang": 2,
-       "value": 46133464,
-       "wall": 0.013050897,
+       "value": 46142135,
+       "wall": 0.00757325,
        "version": "Python 3.13.5"
       }
      ],
@@ -308,28 +308,28 @@
        "version": "gcc (Debian 14.2.0-19) 14.2.0"
       },
       {
-       "entry": "a/JonathanGun/stack_memory.cpp",
-       "name": "stack",
-       "path": "2026/01/a/JonathanGun/stack_memory.cpp",
-       "lang": "cpp",
-       "author": "JonathanGun",
-       "author_url": "https://github.com/JonathanGun",
-       "rank": 2,
-       "in_lang": 1,
-       "value": 12288,
-       "version": "g++ (Debian 14.2.0-19) 14.2.0"
-      },
-      {
        "entry": "a/JonathanGun/bare.s",
        "name": "bare",
        "path": "2026/01/a/JonathanGun/bare.s",
        "lang": "s",
        "author": "JonathanGun",
        "author_url": "https://github.com/JonathanGun",
-       "rank": 3,
+       "rank": 1,
        "in_lang": 1,
-       "value": 28672,
+       "value": 8192,
        "version": "GNU as 2.44"
+      },
+      {
+       "entry": "a/JonathanGun/stack_memory.cpp",
+       "name": "stack",
+       "path": "2026/01/a/JonathanGun/stack_memory.cpp",
+       "lang": "cpp",
+       "author": "JonathanGun",
+       "author_url": "https://github.com/JonathanGun",
+       "rank": 1,
+       "in_lang": 1,
+       "value": 8192,
+       "version": "g++ (Debian 14.2.0-19) 14.2.0"
       },
       {
        "entry": "a/JonathanGun/tiny_instructions_memory_binary.cpp",
@@ -340,7 +340,7 @@
        "author_url": "https://github.com/JonathanGun",
        "rank": 4,
        "in_lang": 2,
-       "value": 950272,
+       "value": 933888,
        "version": "g++ (Debian 14.2.0-19) 14.2.0"
       },
       {
@@ -352,7 +352,7 @@
        "author_url": "https://github.com/JonathanGun",
        "rank": 5,
        "in_lang": 1,
-       "value": 1503232,
+       "value": 1572864,
        "version": "go version go1.24.4 linux/arm64"
       },
       {
@@ -364,7 +364,7 @@
        "author_url": "https://github.com/JonathanGun",
        "rank": 6,
        "in_lang": 1,
-       "value": 1785856,
+       "value": 1810432,
        "version": "rustc 1.85.1 (4eb161250 2025-03-15) (built from a source tarball)"
       },
       {
@@ -388,7 +388,7 @@
        "author_url": "https://github.com/JonathanGun",
        "rank": 8,
        "in_lang": 1,
-       "value": 8777728,
+       "value": 8769536,
        "version": "Python 3.13.5"
       },
       {
@@ -400,7 +400,7 @@
        "author_url": "https://github.com/JonathanGun",
        "rank": 9,
        "in_lang": 2,
-       "value": 9375744,
+       "value": 9371648,
        "version": "Python 3.13.5"
       }
      ],
@@ -546,8 +546,8 @@
        "author_url": "https://github.com/JonathanGun",
        "rank": 12,
        "in_lang": 1,
-       "value": 347,
-       "code": "//build:-std=gnu89 -static -nostdlib -Os -N\nasm(\"s:mov x8,x3;svc 0;ret\");char c[1000],b[900];u,v,w;_start(n,i){for(;n=s(0,b,900,63)+1&~3;)for(;n;n-=4)(c-5328)[b[n-2]+b[n-3]*10+b[n-4]*100]++;for(i=999;i;i--)if((n=c[i]<<10|i)>w)w=n,n>v?w=v,v=n:0,n>u?v=u,u=n:0;u=u%1024*(v%1024)*(w%1024);for(i=20;b[--i]=u%10+48,u/=10;);s(1,b+i,20-i,64);s(0,0,0,93);}"
+       "value": 383,
+       "code": "//build:-std=gnu89 -static -nostdlib -Os -N\nasm(\"s:mov x8,x3;svc 0;ret\");short c[1000];char b[901]={10};u,v,w;_start(n,i){for(;n=s(0,b+1,900,63);)for(n+=n<900,i=b[3]>47;(i?c-5328:c-1528)[b[n-1]+b[n-2]*10+b[n-3]*100]++,n-=3+i;);for(i=1e3;--i;)if((n=c[i]<<10|i)>w)w=n,n>v?w=v,v=n:0,n>u?v=u,u=n:0;u=u%1024*(v%1024)*(w%1024);for(i=20;b[--i]=u%10+48,u/=10;);s(1,b+i,20-i,64);s(0,0,0,93);}"
       },
       {
        "entry": "a/JonathanGun/bare.s",
@@ -558,7 +558,7 @@
        "author_url": "https://github.com/JonathanGun",
        "rank": 13,
        "in_lang": 1,
-       "value": 3667
+       "value": 6090
       }
      ],
      "binary": [
@@ -571,7 +571,7 @@
        "author_url": "https://github.com/JonathanGun",
        "rank": 1,
        "in_lang": 1,
-       "value": 284,
+       "value": 280,
        "flags": "-static -nostdlib -Wl,-n,-z,nosectionheader,--build-id=none",
        "version": "GNU as 2.44"
       },
@@ -584,8 +584,8 @@
        "author_url": "https://github.com/JonathanGun",
        "rank": 2,
        "in_lang": 2,
-       "value": 736,
-       "flags": "-static -nostdlib -Wl,-n,--build-id=none",
+       "value": 1088,
+       "flags": "-static -nostdlib -Wl,-N,--build-id=none",
        "version": "GNU as 2.44"
       },
       {
@@ -595,7 +595,7 @@
        "lang": "cpp",
        "author": "JonathanGun",
        "author_url": "https://github.com/JonathanGun",
-       "rank": 3,
+       "rank": 2,
        "in_lang": 1,
        "value": 1088,
        "flags": "-std=c++23 -Os -static -nostdlib -fno-exceptions -fno-asynchronous-unwind-tables -fno-stack-protector -fno-tree-loop-distribute-patterns -Wl,-n,--gc-sections,--build-id=none",
@@ -610,7 +610,7 @@
        "author_url": "https://github.com/JonathanGun",
        "rank": 4,
        "in_lang": 1,
-       "value": 1344,
+       "value": 2392,
        "flags": "-std=gnu89 -static -nostdlib -Os -N",
        "version": "gcc (Debian 14.2.0-19) 14.2.0"
       },
@@ -664,38 +664,10 @@
        "author_url": "https://github.com/JonathanGun",
        "rank": 1,
        "in_lang": 1,
-       "value": 1.792,
-       "instructions": 28525,
+       "value": 2.944,
+       "instructions": 30617,
        "memory": 8192,
-       "bytes": 347
-      },
-      {
-       "entry": "a/JonathanGun/stack_memory.cpp",
-       "name": "stack",
-       "path": "2026/01/a/JonathanGun/stack_memory.cpp",
-       "lang": "cpp",
-       "author": "JonathanGun",
-       "author_url": "https://github.com/JonathanGun",
-       "rank": 2,
-       "in_lang": 1,
-       "value": 5.119,
-       "instructions": 91337,
-       "memory": 12288,
-       "bytes": 1684
-      },
-      {
-       "entry": "a/JonathanGun/nosection_binary.s",
-       "name": "nosection",
-       "path": "2026/01/a/JonathanGun/nosection_binary.s",
-       "lang": "s",
-       "author": "JonathanGun",
-       "author_url": "https://github.com/JonathanGun",
-       "rank": 3,
-       "in_lang": 1,
-       "value": 5.172,
-       "instructions": 36195,
-       "memory": 28672,
-       "bytes": 1878
+       "bytes": 383
       },
       {
        "entry": "a/JonathanGun/bare.s",
@@ -704,12 +676,40 @@
        "lang": "s",
        "author": "JonathanGun",
        "author_url": "https://github.com/JonathanGun",
+       "rank": 2,
+       "in_lang": 1,
+       "value": 4.496,
+       "instructions": 6858,
+       "memory": 8192,
+       "bytes": 6090
+      },
+      {
+       "entry": "a/JonathanGun/stack_memory.cpp",
+       "name": "stack",
+       "path": "2026/01/a/JonathanGun/stack_memory.cpp",
+       "lang": "cpp",
+       "author": "JonathanGun",
+       "author_url": "https://github.com/JonathanGun",
+       "rank": 3,
+       "in_lang": 1,
+       "value": 7.017,
+       "instructions": 92777,
+       "memory": 8192,
+       "bytes": 1711
+      },
+      {
+       "entry": "a/JonathanGun/nosection_binary.s",
+       "name": "nosection",
+       "path": "2026/01/a/JonathanGun/nosection_binary.s",
+       "lang": "s",
+       "author": "JonathanGun",
+       "author_url": "https://github.com/JonathanGun",
        "rank": 4,
        "in_lang": 2,
-       "value": 5.765,
-       "instructions": 25672,
-       "memory": 28672,
-       "bytes": 3667
+       "value": 10.432,
+       "instructions": 78509,
+       "memory": 24576,
+       "bytes": 2215
       },
       {
        "entry": "a/JonathanGun/syscall_instructions.cpp",
@@ -720,9 +720,9 @@
        "author_url": "https://github.com/JonathanGun",
        "rank": 5,
        "in_lang": 2,
-       "value": 6.912,
+       "value": 11.298,
        "instructions": 96213,
-       "memory": 24576,
+       "memory": 28672,
        "bytes": 1968
       },
       {
@@ -734,7 +734,7 @@
        "author_url": "https://github.com/JonathanGun",
        "rank": 6,
        "in_lang": 3,
-       "value": 8.13,
+       "value": 12.624,
        "instructions": 162915,
        "memory": 28672,
        "bytes": 1621
@@ -748,9 +748,9 @@
        "author_url": "https://github.com/JonathanGun",
        "rank": 7,
        "in_lang": 4,
-       "value": 25.789,
-       "instructions": 254817,
-       "memory": 950272,
+       "value": 39.81,
+       "instructions": 254806,
+       "memory": 933888,
        "bytes": 998
       },
       {
@@ -762,9 +762,9 @@
        "author_url": "https://github.com/JonathanGun",
        "rank": 8,
        "in_lang": 1,
-       "value": 26.544,
-       "instructions": 533944,
-       "memory": 1855488,
+       "value": 41.251,
+       "instructions": 534150,
+       "memory": 1859584,
        "bytes": 266
       },
       {
@@ -776,9 +776,9 @@
        "author_url": "https://github.com/JonathanGun",
        "rank": 9,
        "in_lang": 1,
-       "value": 36.307,
-       "instructions": 605394,
-       "memory": 1503232,
+       "value": 55.796,
+       "instructions": 561008,
+       "memory": 1572864,
        "bytes": 741
       },
       {
@@ -790,10 +790,10 @@
        "author_url": "https://github.com/JonathanGun",
        "rank": 10,
        "in_lang": 2,
-       "value": 38.876,
-       "instructions": 442337,
-       "memory": 1785856,
-       "bytes": 1048
+       "value": 58.706,
+       "instructions": 383804,
+       "memory": 1810432,
+       "bytes": 1096
       },
       {
        "entry": "a/JonathanGun/golf_bytes.cpp",
@@ -804,9 +804,9 @@
        "author_url": "https://github.com/JonathanGun",
        "rank": 11,
        "in_lang": 5,
-       "value": 57.117,
-       "instructions": 4952672,
-       "memory": 3174400,
+       "value": 88.99,
+       "instructions": 4952685,
+       "memory": 3207168,
        "bytes": 167
       },
       {
@@ -818,8 +818,8 @@
        "author_url": "https://github.com/JonathanGun",
        "rank": 12,
        "in_lang": 1,
-       "value": 62.265,
-       "instructions": 9577827,
+       "value": 96.677,
+       "instructions": 9577559,
        "memory": 5222400,
        "bytes": 68
       },
@@ -832,9 +832,9 @@
        "author_url": "https://github.com/JonathanGun",
        "rank": 13,
        "in_lang": 1,
-       "value": 77.191,
-       "instructions": 8239102,
-       "memory": 3952640,
+       "value": 119.813,
+       "instructions": 8239088,
+       "memory": 3948544,
        "bytes": 199
       },
       {
@@ -846,9 +846,9 @@
        "author_url": "https://github.com/JonathanGun",
        "rank": 14,
        "in_lang": 2,
-       "value": 80.643,
-       "instructions": 13833727,
-       "memory": 2555904,
+       "value": 123.207,
+       "instructions": 13242394,
+       "memory": 2543616,
        "bytes": 209
       },
       {
@@ -860,8 +860,8 @@
        "author_url": "https://github.com/JonathanGun",
        "rank": 15,
        "in_lang": 2,
-       "value": 89.598,
-       "instructions": 8372238,
+       "value": 139.119,
+       "instructions": 8372252,
        "memory": 3969024,
        "bytes": 305
       },
@@ -874,9 +874,9 @@
        "author_url": "https://github.com/JonathanGun",
        "rank": 16,
        "in_lang": 1,
-       "value": 171.486,
-       "instructions": 39297062,
-       "memory": 8777728,
+       "value": 266.185,
+       "instructions": 39297712,
+       "memory": 8769536,
        "bytes": 206
       },
       {
@@ -888,8 +888,8 @@
        "author_url": "https://github.com/JonathanGun",
        "rank": 17,
        "in_lang": 2,
-       "value": 190.638,
-       "instructions": 164459430,
+       "value": 296.005,
+       "instructions": 164462405,
        "memory": 8859648,
        "bytes": 67
       },
@@ -902,9 +902,9 @@
        "author_url": "https://github.com/JonathanGun",
        "rank": 18,
        "in_lang": 3,
-       "value": 191.283,
-       "instructions": 46133464,
-       "memory": 9375744,
+       "value": 296.981,
+       "instructions": 46142135,
+       "memory": 9371648,
        "bytes": 228
       }
      ],
@@ -963,7 +963,8 @@
        "path": "2026/01/a/JonathanGun/baseline.png",
        "lang": "png",
        "author": "JonathanGun",
-       "author_url": "https://github.com/JonathanGun"
+       "author_url": "https://github.com/JonathanGun",
+       "explain": "docs/explain/2026/01/a/JonathanGun/baseline.png.svg"
       },
       {
        "entry": "a/JonathanGun/baseline.spl",
@@ -986,9 +987,9 @@
        "author_url": "https://github.com/JonathanGun",
        "rank": 1,
        "in_lang": 1,
-       "value": 25195,
-       "wall": 0.000936668,
-       "flags": "-static -nostdlib -Wl,-n,--build-id=none",
+       "value": 6883,
+       "wall": 0.000723901,
+       "flags": "-static -nostdlib -Wl,-N,--build-id=none",
        "version": "GNU as 2.44"
       },
       {
@@ -1000,8 +1001,8 @@
        "author_url": "https://github.com/JonathanGun",
        "rank": 2,
        "in_lang": 1,
-       "value": 28553,
-       "wall": 0.000817189,
+       "value": 30654,
+       "wall": 0.000667232,
        "flags": "-std=gnu89 -static -nostdlib -Os -N",
        "version": "gcc (Debian 14.2.0-19) 14.2.0"
       },
@@ -1015,7 +1016,7 @@
        "rank": 3,
        "in_lang": 1,
        "value": 95750,
-       "wall": 0.000909331,
+       "wall": 0.000627305,
        "flags": "-std=c++23 -O2 -static -nostdlib -fno-exceptions -fno-asynchronous-unwind-tables -fno-stack-protector -fno-tree-loop-distribute-patterns",
        "version": "g++ (Debian 14.2.0-19) 14.2.0"
       },
@@ -1028,8 +1029,8 @@
        "author_url": "https://github.com/JonathanGun",
        "rank": 4,
        "in_lang": 2,
-       "value": 261754,
-       "wall": 0.000954086,
+       "value": 261743,
+       "wall": 0.000678681,
        "flags": "-std=c++23 -Os -nostdlib++ -fno-exceptions -fno-asynchronous-unwind-tables -Wl,--gc-sections,-z,max-page-size=4096",
        "version": "g++ (Debian 14.2.0-19) 14.2.0"
       },
@@ -1042,8 +1043,8 @@
        "author_url": "https://github.com/JonathanGun",
        "rank": 5,
        "in_lang": 1,
-       "value": 443881,
-       "wall": 0.001213996,
+       "value": 385348,
+       "wall": 0.000762599,
        "flags": "--edition 2024 -C opt-level=z -C panic=abort -C lto -C codegen-units=1 -C strip=symbols",
        "version": "rustc 1.85.1 (4eb161250 2025-03-15) (built from a source tarball)"
       },
@@ -1056,8 +1057,8 @@
        "author_url": "https://github.com/JonathanGun",
        "rank": 6,
        "in_lang": 1,
-       "value": 591942,
-       "wall": 0.00191284,
+       "value": 576049,
+       "wall": 0.001060022,
        "flags": "-trimpath \"-ldflags=-s -w\"",
        "version": "go version go1.24.4 linux/arm64"
       },
@@ -1070,8 +1071,8 @@
        "author_url": "https://github.com/JonathanGun",
        "rank": 7,
        "in_lang": 1,
-       "value": 8373966,
-       "wall": 0.002767788,
+       "value": 8373980,
+       "wall": 0.002180672,
        "version": "sqlite3 3.46.1"
       },
       {
@@ -1083,8 +1084,8 @@
        "author_url": "https://github.com/JonathanGun",
        "rank": 8,
        "in_lang": 1,
-       "value": 39281179,
-       "wall": 0.009502902,
+       "value": 39281718,
+       "wall": 0.006206514,
        "version": "Python 3.13.5"
       },
       {
@@ -1096,8 +1097,8 @@
        "author_url": "https://github.com/JonathanGun",
        "rank": 9,
        "in_lang": 2,
-       "value": 46131364,
-       "wall": 0.011384404,
+       "value": 46139686,
+       "wall": 0.006773784,
        "version": "Python 3.13.5"
       }
      ],
@@ -1115,28 +1116,28 @@
        "version": "gcc (Debian 14.2.0-19) 14.2.0"
       },
       {
-       "entry": "b/JonathanGun/stack_memory.cpp",
-       "name": "stack",
-       "path": "2026/01/b/JonathanGun/stack_memory.cpp",
-       "lang": "cpp",
-       "author": "JonathanGun",
-       "author_url": "https://github.com/JonathanGun",
-       "rank": 2,
-       "in_lang": 1,
-       "value": 12288,
-       "version": "g++ (Debian 14.2.0-19) 14.2.0"
-      },
-      {
        "entry": "b/JonathanGun/bare.s",
        "name": "bare",
        "path": "2026/01/b/JonathanGun/bare.s",
        "lang": "s",
        "author": "JonathanGun",
        "author_url": "https://github.com/JonathanGun",
+       "rank": 1,
+       "in_lang": 1,
+       "value": 8192,
+       "version": "GNU as 2.44"
+      },
+      {
+       "entry": "b/JonathanGun/stack_memory.cpp",
+       "name": "stack",
+       "path": "2026/01/b/JonathanGun/stack_memory.cpp",
+       "lang": "cpp",
+       "author": "JonathanGun",
+       "author_url": "https://github.com/JonathanGun",
        "rank": 3,
        "in_lang": 1,
-       "value": 28672,
-       "version": "GNU as 2.44"
+       "value": 12288,
+       "version": "g++ (Debian 14.2.0-19) 14.2.0"
       },
       {
        "entry": "b/JonathanGun/tiny_instructions_memory_binary.cpp",
@@ -1147,7 +1148,7 @@
        "author_url": "https://github.com/JonathanGun",
        "rank": 4,
        "in_lang": 2,
-       "value": 929792,
+       "value": 937984,
        "version": "g++ (Debian 14.2.0-19) 14.2.0"
       },
       {
@@ -1159,7 +1160,7 @@
        "author_url": "https://github.com/JonathanGun",
        "rank": 5,
        "in_lang": 1,
-       "value": 1478656,
+       "value": 1581056,
        "version": "go version go1.24.4 linux/arm64"
       },
       {
@@ -1171,7 +1172,7 @@
        "author_url": "https://github.com/JonathanGun",
        "rank": 6,
        "in_lang": 1,
-       "value": 1802240,
+       "value": 1773568,
        "version": "rustc 1.85.1 (4eb161250 2025-03-15) (built from a source tarball)"
       },
       {
@@ -1195,7 +1196,7 @@
        "author_url": "https://github.com/JonathanGun",
        "rank": 8,
        "in_lang": 1,
-       "value": 8773632,
+       "value": 8769536,
        "version": "Python 3.13.5"
       },
       {
@@ -1207,7 +1208,7 @@
        "author_url": "https://github.com/JonathanGun",
        "rank": 9,
        "in_lang": 2,
-       "value": 9367552,
+       "value": 9371648,
        "version": "Python 3.13.5"
       }
      ],
@@ -1269,8 +1270,8 @@
        "author_url": "https://github.com/JonathanGun",
        "rank": 5,
        "in_lang": 1,
-       "value": 64,
-       "code": "*t,=map(int,open(0));a,b,c,*_=sorted(t,key=t.count);print(a*b*c)"
+       "value": 67,
+       "code": "*t,=map(int,open(0));a,b,c,*_=sorted({*t},key=t.count);print(a*b*c)"
       },
       {
        "entry": "b/JonathanGun/golf_bytes.pl",
@@ -1353,8 +1354,8 @@
        "author_url": "https://github.com/JonathanGun",
        "rank": 12,
        "in_lang": 1,
-       "value": 347,
-       "code": "//build:-std=gnu89 -static -nostdlib -Os -N\nasm(\"s:mov x8,x3;svc 0;ret\");char c[1000],b[900];u,v,w;_start(n,i){for(;n=s(0,b,900,63)+1&~3;)for(;n;n-=4)(c-5328)[b[n-2]+b[n-3]*10+b[n-4]*100]--;for(i=999;i;i--)if((n=c[i]<<10|i)>w)w=n,n>v?w=v,v=n:0,n>u?v=u,u=n:0;u=u%1024*(v%1024)*(w%1024);for(i=20;b[--i]=u%10+48,u/=10;);s(1,b+i,20-i,64);s(0,0,0,93);}"
+       "value": 392,
+       "code": "//build:-std=gnu89 -static -nostdlib -Os -N\nasm(\"s:mov x8,x3;svc 0;ret\");short c[1000];char b[901]={10};unsigned u,v,w;_start(n,i){for(;n=s(0,b+1,900,63);)for(n+=n<900,i=b[3]>47;(i?c-5328:c-1528)[b[n-1]+b[n-2]*10+b[n-3]*100]--,n-=3+i;);for(i=1e3;--i;)if((n=c[i]<<10|i)>w)w=n,n>v?w=v,v=n:0,n>u?v=u,u=n:0;u=u%1024*(v%1024)*(w%1024);for(i=20;b[--i]=u%10+48,u/=10;);s(1,b+i,20-i,64);s(0,0,0,93);}"
       },
       {
        "entry": "b/JonathanGun/bare.s",
@@ -1365,7 +1366,7 @@
        "author_url": "https://github.com/JonathanGun",
        "rank": 13,
        "in_lang": 1,
-       "value": 3770
+       "value": 6267
       }
      ],
      "binary": [
@@ -1378,21 +1379,8 @@
        "author_url": "https://github.com/JonathanGun",
        "rank": 1,
        "in_lang": 1,
-       "value": 284,
+       "value": 280,
        "flags": "-static -nostdlib -Wl,-n,-z,nosectionheader,--build-id=none",
-       "version": "GNU as 2.44"
-      },
-      {
-       "entry": "b/JonathanGun/bare.s",
-       "name": "bare",
-       "path": "2026/01/b/JonathanGun/bare.s",
-       "lang": "s",
-       "author": "JonathanGun",
-       "author_url": "https://github.com/JonathanGun",
-       "rank": 2,
-       "in_lang": 2,
-       "value": 744,
-       "flags": "-static -nostdlib -Wl,-n,--build-id=none",
        "version": "GNU as 2.44"
       },
       {
@@ -1402,11 +1390,24 @@
        "lang": "cpp",
        "author": "JonathanGun",
        "author_url": "https://github.com/JonathanGun",
-       "rank": 3,
+       "rank": 2,
        "in_lang": 1,
        "value": 1072,
        "flags": "-std=c++23 -Os -static -nostdlib -fno-exceptions -fno-asynchronous-unwind-tables -fno-stack-protector -fno-tree-loop-distribute-patterns -Wl,-n,--gc-sections,--build-id=none",
        "version": "g++ (Debian 14.2.0-19) 14.2.0"
+      },
+      {
+       "entry": "b/JonathanGun/bare.s",
+       "name": "bare",
+       "path": "2026/01/b/JonathanGun/bare.s",
+       "lang": "s",
+       "author": "JonathanGun",
+       "author_url": "https://github.com/JonathanGun",
+       "rank": 3,
+       "in_lang": 2,
+       "value": 1088,
+       "flags": "-static -nostdlib -Wl,-N,--build-id=none",
+       "version": "GNU as 2.44"
       },
       {
        "entry": "b/JonathanGun/allround.c",
@@ -1417,7 +1418,7 @@
        "author_url": "https://github.com/JonathanGun",
        "rank": 4,
        "in_lang": 1,
-       "value": 1344,
+       "value": 2368,
        "flags": "-std=gnu89 -static -nostdlib -Os -N",
        "version": "gcc (Debian 14.2.0-19) 14.2.0"
       },
@@ -1471,38 +1472,10 @@
        "author_url": "https://github.com/JonathanGun",
        "rank": 1,
        "in_lang": 1,
-       "value": 1.832,
-       "instructions": 28553,
+       "value": 2.965,
+       "instructions": 30654,
        "memory": 8192,
-       "bytes": 347
-      },
-      {
-       "entry": "b/JonathanGun/stack_memory.cpp",
-       "name": "stack",
-       "path": "2026/01/b/JonathanGun/stack_memory.cpp",
-       "lang": "cpp",
-       "author": "JonathanGun",
-       "author_url": "https://github.com/JonathanGun",
-       "rank": 2,
-       "in_lang": 1,
-       "value": 5.231,
-       "instructions": 87449,
-       "memory": 12288,
-       "bytes": 1760
-      },
-      {
-       "entry": "b/JonathanGun/nosection_binary.s",
-       "name": "nosection",
-       "path": "2026/01/b/JonathanGun/nosection_binary.s",
-       "lang": "s",
-       "author": "JonathanGun",
-       "author_url": "https://github.com/JonathanGun",
-       "rank": 3,
-       "in_lang": 1,
-       "value": 5.402,
-       "instructions": 36201,
-       "memory": 28672,
-       "bytes": 2006
+       "bytes": 392
       },
       {
        "entry": "b/JonathanGun/bare.s",
@@ -1511,12 +1484,40 @@
        "lang": "s",
        "author": "JonathanGun",
        "author_url": "https://github.com/JonathanGun",
+       "rank": 2,
+       "in_lang": 1,
+       "value": 4.539,
+       "instructions": 6883,
+       "memory": 8192,
+       "bytes": 6267
+      },
+      {
+       "entry": "b/JonathanGun/stack_memory.cpp",
+       "name": "stack",
+       "path": "2026/01/b/JonathanGun/stack_memory.cpp",
+       "lang": "cpp",
+       "author": "JonathanGun",
+       "author_url": "https://github.com/JonathanGun",
+       "rank": 3,
+       "in_lang": 1,
+       "value": 7.994,
+       "instructions": 87899,
+       "memory": 12288,
+       "bytes": 1787
+      },
+      {
+       "entry": "b/JonathanGun/nosection_binary.s",
+       "name": "nosection",
+       "path": "2026/01/b/JonathanGun/nosection_binary.s",
+       "lang": "s",
+       "author": "JonathanGun",
+       "author_url": "https://github.com/JonathanGun",
        "rank": 4,
        "in_lang": 2,
-       "value": 5.908,
-       "instructions": 25195,
-       "memory": 28672,
-       "bytes": 3770
+       "value": 10.635,
+       "instructions": 78515,
+       "memory": 24576,
+       "bytes": 2355
       },
       {
        "entry": "b/JonathanGun/syscall_instructions.cpp",
@@ -1527,7 +1528,7 @@
        "author_url": "https://github.com/JonathanGun",
        "rank": 5,
        "in_lang": 2,
-       "value": 7.086,
+       "value": 10.755,
        "instructions": 95750,
        "memory": 24576,
        "bytes": 1997
@@ -1541,7 +1542,7 @@
        "author_url": "https://github.com/JonathanGun",
        "rank": 6,
        "in_lang": 3,
-       "value": 8.459,
+       "value": 12.84,
        "instructions": 169852,
        "memory": 28672,
        "bytes": 1642
@@ -1555,9 +1556,9 @@
        "author_url": "https://github.com/JonathanGun",
        "rank": 7,
        "in_lang": 4,
-       "value": 26.578,
-       "instructions": 261754,
-       "memory": 929792,
+       "value": 40.458,
+       "instructions": 261743,
+       "memory": 937984,
        "bytes": 1019
       },
       {
@@ -1569,9 +1570,9 @@
        "author_url": "https://github.com/JonathanGun",
        "rank": 8,
        "in_lang": 1,
-       "value": 27.311,
-       "instructions": 517940,
-       "memory": 1855488,
+       "value": 41.58,
+       "instructions": 518146,
+       "memory": 1871872,
        "bytes": 280
       },
       {
@@ -1583,9 +1584,9 @@
        "author_url": "https://github.com/JonathanGun",
        "rank": 9,
        "in_lang": 1,
-       "value": 36.961,
-       "instructions": 591942,
-       "memory": 1478656,
+       "value": 56.847,
+       "instructions": 576049,
+       "memory": 1581056,
        "bytes": 762
       },
       {
@@ -1597,10 +1598,10 @@
        "author_url": "https://github.com/JonathanGun",
        "rank": 10,
        "in_lang": 2,
-       "value": 40.154,
-       "instructions": 443881,
-       "memory": 1802240,
-       "bytes": 1069
+       "value": 58.682,
+       "instructions": 385348,
+       "memory": 1773568,
+       "bytes": 1117
       },
       {
        "entry": "b/JonathanGun/golf_bytes.cpp",
@@ -1611,9 +1612,9 @@
        "author_url": "https://github.com/JonathanGun",
        "rank": 11,
        "in_lang": 5,
-       "value": 60.134,
-       "instructions": 4952663,
-       "memory": 3186688,
+       "value": 91.35,
+       "instructions": 4952676,
+       "memory": 3194880,
        "bytes": 182
       },
       {
@@ -1625,9 +1626,9 @@
        "author_url": "https://github.com/JonathanGun",
        "rank": 12,
        "in_lang": 1,
-       "value": 63.548,
-       "instructions": 9560714,
-       "memory": 5214208,
+       "value": 96.578,
+       "instructions": 9560446,
+       "memory": 5234688,
        "bytes": 68
       },
       {
@@ -1639,9 +1640,9 @@
        "author_url": "https://github.com/JonathanGun",
        "rank": 13,
        "in_lang": 1,
-       "value": 78.316,
-       "instructions": 8240570,
-       "memory": 3948544,
+       "value": 118.99,
+       "instructions": 8240556,
+       "memory": 3960832,
        "bytes": 195
       },
       {
@@ -1653,9 +1654,9 @@
        "author_url": "https://github.com/JonathanGun",
        "rank": 14,
        "in_lang": 2,
-       "value": 82.362,
-       "instructions": 13395794,
-       "memory": 2527232,
+       "value": 125.306,
+       "instructions": 13382798,
+       "memory": 2547712,
        "bytes": 218
       },
       {
@@ -1667,8 +1668,8 @@
        "author_url": "https://github.com/JonathanGun",
        "rank": 15,
        "in_lang": 2,
-       "value": 91.391,
-       "instructions": 8373966,
+       "value": 138.713,
+       "instructions": 8373980,
        "memory": 3960832,
        "bytes": 304
       },
@@ -1681,24 +1682,10 @@
        "author_url": "https://github.com/JonathanGun",
        "rank": 16,
        "in_lang": 1,
-       "value": 171.104,
-       "instructions": 39281179,
-       "memory": 8773632,
+       "value": 259.662,
+       "instructions": 39281718,
+       "memory": 8769536,
        "bytes": 192
-      },
-      {
-       "entry": "b/JonathanGun/baseline.py",
-       "name": "baseline",
-       "path": "2026/01/b/JonathanGun/baseline.py",
-       "lang": "py",
-       "author": "JonathanGun",
-       "author_url": "https://github.com/JonathanGun",
-       "rank": 17,
-       "in_lang": 2,
-       "value": 195.67,
-       "instructions": 46131364,
-       "memory": 9367552,
-       "bytes": 229
       },
       {
        "entry": "b/JonathanGun/golf_bytes.py",
@@ -1707,12 +1694,26 @@
        "lang": "py",
        "author": "JonathanGun",
        "author_url": "https://github.com/JonathanGun",
+       "rank": 17,
+       "in_lang": 2,
+       "value": 295.555,
+       "instructions": 164462199,
+       "memory": 8851456,
+       "bytes": 67
+      },
+      {
+       "entry": "b/JonathanGun/baseline.py",
+       "name": "baseline",
+       "path": "2026/01/b/JonathanGun/baseline.py",
+       "lang": "py",
+       "author": "JonathanGun",
+       "author_url": "https://github.com/JonathanGun",
        "rank": 18,
        "in_lang": 3,
-       "value": 287.069,
-       "instructions": 549596262,
-       "memory": 8884224,
-       "bytes": 64
+       "value": 297.049,
+       "instructions": 46139686,
+       "memory": 9371648,
+       "bytes": 229
       }
      ],
      "free": [
@@ -1770,7 +1771,8 @@
        "path": "2026/01/b/JonathanGun/baseline.png",
        "lang": "png",
        "author": "JonathanGun",
-       "author_url": "https://github.com/JonathanGun"
+       "author_url": "https://github.com/JonathanGun",
+       "explain": "docs/explain/2026/01/b/JonathanGun/baseline.png.svg"
       },
       {
        "entry": "b/JonathanGun/baseline.spl",

@@ -19,7 +19,7 @@ extern "C" void _start() {
     cnt[n]++;  // a last line without '\n'
     cnt[0] = 0;  // blank lines and the end land here; 0 is never a value
     int best[3] = {0, 0, 0};
-    for (int v = 999; v >= 100; v--)  // descending, so a count tie goes to the larger value
+    for (int v = 999; v >= 10; v--)  // every ID, two or three digits, descending: a count tie goes to the larger value
         for (int i = 0; i < 3; i++)
             if (cnt[v] > cnt[best[i]]) {
                 for (int j = 2; j > i; j--) best[j] = best[j - 1];

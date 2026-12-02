@@ -1,1 +1,1 @@
-*t,=map(int,open(0));a,b,c,*_=sorted(t,key=t.count);print(a*b*c)
+*t,=map(int,open(0));a,b,c,*_=sorted({*t},key=t.count);print(a*b*c)
