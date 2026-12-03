@@ -1000,5 +1000,371 @@
   "tests": "26749858e51a5a9c",
   "version": "Python 3.13.5",
   "wall": 0.005163585
+ },
+ "03/a/JonathanGun/allround.c": {
+  "binary": 1568,
+  "bytes": 459,
+  "flags": "-std=gnu89 -static -nostdlib -O3 -N",
+  "image": "aoc-arena:47948fb7796c",
+  "instructions": 598959,
+  "memory": 12288,
+  "sha256": "5f9da25a355465265c5779cf5545d993d27a0bee3abe8806da6b826c0b5489d3",
+  "tests": "078e7c09db3c6fc6",
+  "version": "gcc (Debian 14.2.0-19) 14.2.0",
+  "wall": 0.000447836
+ },
+ "03/a/JonathanGun/allround.py": {
+  "bytes": 138,
+  "image": "aoc-arena:47948fb7796c",
+  "instructions": 42117867,
+  "memory": 8622080,
+  "sha256": "fd26fa5c67648f72c9cb18ed97a793eaa6108a0c0f978b4b807ca89f8a96f856",
+  "tests": "078e7c09db3c6fc6",
+  "version": "Python 3.13.5",
+  "wall": 0.008642054
+ },
+ "03/a/JonathanGun/baseline.aheui": {
+  "sha256": "1522ba3bc40cfbd6b0c72630d9dd27fcaf24ae43f44cf15a199aef4024d41c2a",
+  "tests": "078e7c09db3c6fc6",
+  "version": "score.py aheui 1"
+ },
+ "03/a/JonathanGun/baseline.b93": {
+  "sha256": "e5c5569888faac6d4bc684316ff2efeae560d9d1a072eddcdfd58802eefa0bf3",
+  "tests": "078e7c09db3c6fc6",
+  "version": "score.py befunge 1"
+ },
+ "03/a/JonathanGun/baseline.bf": {
+  "sha256": "90f774b0ab56cec98eebc677dd3143245303d709fcc97fb6ffc2a7c4d04159e2",
+  "tests": "078e7c09db3c6fc6",
+  "version": "score.py bf 1"
+ },
+ "03/a/JonathanGun/baseline.bl.png": {
+  "sha256": "bfcfb4fa7a37443e183c80e9ae48022f4e4ff5ec0852bc92d804ddd63225c1e3",
+  "tests": "078e7c09db3c6fc6",
+  "version": "score.py brainloller 1"
+ },
+ "03/a/JonathanGun/baseline.c": {
+  "binary": 67608,
+  "bytes": 746,
+  "flags": "-O2",
+  "image": "aoc-arena:47948fb7796c",
+  "instructions": 3660059,
+  "memory": 1413120,
+  "sha256": "de8e7d73cefd6fbae71e2c58af824fdc42d32a503e35fdbdebba8dae8be225c0",
+  "tests": "078e7c09db3c6fc6",
+  "version": "gcc (Debian 14.2.0-19) 14.2.0",
+  "wall": 0.001526218
+ },
+ "03/a/JonathanGun/baseline.chroma.png": {
+  "sha256": "069650f61fc6a01a3f4ee49af35c20ea28a9f30dd9139b5c4301cfcafbc34bd8",
+  "tests": "078e7c09db3c6fc6",
+  "version": "score.py chromacode 1"
+ },
+ "03/a/JonathanGun/baseline.py": {
+  "bytes": 486,
+  "image": "aoc-arena:47948fb7796c",
+  "instructions": 6232197441,
+  "memory": 8388608,
+  "sha256": "e402777a3ff89da018dd442f715b2da543aabffb959d8a82d67ca0c138578594",
+  "tests": "078e7c09db3c6fc6",
+  "version": "Python 3.13.5",
+  "wall": 0.460362356
+ },
+ "03/a/JonathanGun/baseline.spl": {
+  "sha256": "bc6fcf59c5d808a9db1a0a6db6c783821203e0309ba0f30324af5e957ee68acd",
+  "tests": "078e7c09db3c6fc6",
+  "version": "shakespearelang 1.0.0"
+ },
+ "03/a/JonathanGun/fast_instructions.py": {
+  "bytes": 581,
+  "image": "aoc-arena:47948fb7796c",
+  "instructions": 95389091,
+  "memory": 8601600,
+  "sha256": "d09fa1852b78800eeba45af908655f936c77f6daa3295841e3b896d2b80cc997",
+  "tests": "078e7c09db3c6fc6",
+  "version": "Python 3.13.5",
+  "wall": 0.012744372
+ },
+ "03/a/JonathanGun/golf_bytes.05ab1e": {
+  "bytes": 29,
+  "sha256": "8c0cd7bd2542dbe7736d965070756381c3f6d474e5c4f18fb3c17b00b831e134",
+  "tests": "078e7c09db3c6fc6",
+  "version": "05ab1e c31668b"
+ },
+ "03/a/JonathanGun/golf_bytes.cpp": {
+  "binary": 67608,
+  "bytes": 169,
+  "flags": "-std=c++23 -O2",
+  "image": "aoc-arena:47948fb7796c",
+  "instructions": 242009421,
+  "memory": 1536000,
+  "sha256": "5e156219ba9a9d8475bc9d305e8e804212a9c7646db361dbd8a3e11dd17756ae",
+  "tests": "078e7c09db3c6fc6",
+  "version": "g++ (Debian 14.2.0-19) 14.2.0",
+  "wall": 0.056114344
+ },
+ "03/a/JonathanGun/golf_bytes.go": {
+  "binary": 1550168,
+  "bytes": 209,
+  "flags": "-trimpath \"-ldflags=-s -w\"",
+  "image": "aoc-arena:47948fb7796c",
+  "instructions": 503108679,
+  "memory": 2490368,
+  "sha256": "b9b0cee32af5197145b6e29885e1834752aac2c8696e1f050c3b155484f44ea1",
+  "tests": "078e7c09db3c6fc6",
+  "version": "go version go1.24.4 linux/arm64",
+  "wall": 0.071235882
+ },
+ "03/a/JonathanGun/golf_bytes.jelly": {
+  "bytes": 45,
+  "sha256": "a8212e9f0b220e67371b781b959518e906a497a7fb80b62bce25f7ce69112269",
+  "tests": "078e7c09db3c6fc6",
+  "version": "jelly 0.1.31"
+ },
+ "03/a/JonathanGun/golf_bytes.pl": {
+  "bytes": 84,
+  "image": "aoc-arena:47948fb7796c",
+  "instructions": 52918114,
+  "memory": 4894720,
+  "sha256": "69b4aef3af0d2d7624819b59412af3fbb6dfc19a0ec7791778ad0b75ba6bd542",
+  "tests": "078e7c09db3c6fc6",
+  "version": "perl 5.40.1",
+  "wall": 0.005278859
+ },
+ "03/a/JonathanGun/golf_bytes.py": {
+  "bytes": 142,
+  "image": "aoc-arena:47948fb7796c",
+  "instructions": 51814457,
+  "memory": 8654848,
+  "sha256": "3dbf653c4704a620629c96bfa47248035a392073a2f963a2e63e631f4a2b6280",
+  "tests": "078e7c09db3c6fc6",
+  "version": "Python 3.13.5",
+  "wall": 0.009140209
+ },
+ "03/a/JonathanGun/golf_bytes.rs": {
+  "binary": 395616,
+  "bytes": 249,
+  "flags": "--edition 2024 -C opt-level=3",
+  "image": "aoc-arena:47948fb7796c",
+  "instructions": 80462055,
+  "memory": 1875968,
+  "sha256": "9fa96643f57d33f625904f0909b8c23b5293a69c24ac6755f6059a6a2b7f1895",
+  "tests": "078e7c09db3c6fc6",
+  "version": "rustc 1.85.1 (4eb161250 2025-03-15) (built from a source tarball)",
+  "wall": 0.005547562
+ },
+ "03/a/JonathanGun/golf_bytes.sh": {
+  "bytes": 93,
+  "sha256": "d0abc46e64802daafc51c7c5bbeef9fcbcc64bb85dfee212e4879c6bccace71f",
+  "tests": "078e7c09db3c6fc6",
+  "version": "bash 3.2.57"
+ },
+ "03/a/JonathanGun/golf_bytes.sql": {
+  "bytes": 274,
+  "image": "aoc-arena:47948fb7796c",
+  "instructions": 20622882399,
+  "memory": 4186112,
+  "sha256": "a8f7aa680c36c2618cd3c0a1d3def90fe6603cea4526531b9ee9bc752ce38c21",
+  "tests": "078e7c09db3c6fc6",
+  "version": "sqlite3 3.46.1",
+  "wall": 1.474789274
+ },
+ "03/a/JonathanGun/golf_bytes.vy": {
+  "bytes": 25,
+  "sha256": "a21207cfd7e98f82979c6edf34dc37d5487a6283d187522e8b15eb2822621a98",
+  "tests": "078e7c09db3c6fc6",
+  "version": "vyxal 2.22.4.3"
+ },
+ "03/a/JonathanGun/neon_instructions_memory.s": {
+  "binary": 1736,
+  "bytes": 7978,
+  "flags": "-static -nostdlib -N -Wl,--build-id=none",
+  "image": "aoc-arena:47948fb7796c",
+  "instructions": 83787,
+  "memory": 69632,
+  "sha256": "5f33fd51302956069ad1a1a9a3cb9e36c6df8daf03896624a582769a507dc242",
+  "tests": "078e7c09db3c6fc6",
+  "version": "GNU as 2.44",
+  "wall": 0.00035971
+ },
+ "03/a/JonathanGun/nosection_binary.s": {
+  "binary": 268,
+  "bytes": 2367,
+  "flags": "-static -nostdlib -Wl,-n,-z,nosectionheader,--build-id=none",
+  "image": "aoc-arena:47948fb7796c",
+  "instructions": 4560396,
+  "memory": 40960,
+  "sha256": "b94c06d18ce867eb6cea5e740012f85274652eaafb156513b2e92d44a4a02e22",
+  "tests": "078e7c09db3c6fc6",
+  "version": "GNU as 2.44",
+  "wall": 0.000812005
+ },
+ "03/a/JonathanGun/small_memory.py": {
+  "bytes": 182,
+  "image": "aoc-arena:47948fb7796c",
+  "instructions": 62092654,
+  "memory": 8220672,
+  "sha256": "573581b8989f7ac33431a807336b5d5b4c6ef10ef7809a59d6bf0b0e58198266",
+  "tests": "078e7c09db3c6fc6",
+  "version": "Python 3.13.5",
+  "wall": 0.009161807
+ },
+ "03/b/JonathanGun/allround.c": {
+  "binary": 1792,
+  "bytes": 459,
+  "flags": "-std=gnu89 -static -nostdlib -O3 -N",
+  "image": "aoc-arena:47948fb7796c",
+  "instructions": 16853829,
+  "memory": 12288,
+  "sha256": "c77e626f1781690bcb3e9f8bd118d06aa5c7daa43902092cbde9508c64247553",
+  "tests": "c047f7323610d91a",
+  "version": "gcc (Debian 14.2.0-19) 14.2.0",
+  "wall": 0.006203071
+ },
+ "03/b/JonathanGun/allround.py": {
+  "bytes": 170,
+  "image": "aoc-arena:47948fb7796c",
+  "instructions": 334417261,
+  "memory": 8613888,
+  "sha256": "272e2fc628ca76e50b64a11ae1a78ecce4467cda2dd89b9a60b31f5b8ecb0a28",
+  "tests": "c047f7323610d91a",
+  "version": "Python 3.13.5",
+  "wall": 0.034772162
+ },
+ "03/b/JonathanGun/baseline.c": {
+  "binary": 67608,
+  "bytes": 1060,
+  "flags": "-O2",
+  "image": "aoc-arena:47948fb7796c",
+  "instructions": 854737000,
+  "memory": 1425408,
+  "sha256": "6166192d1453a889577917d1dba22c2c33a395e0f4fff6decaa555b4bd594591",
+  "tests": "c047f7323610d91a",
+  "version": "gcc (Debian 14.2.0-19) 14.2.0",
+  "wall": 0.124888514
+ },
+ "03/b/JonathanGun/fast_instructions.py": {
+  "bytes": 637,
+  "image": "aoc-arena:47948fb7796c",
+  "instructions": 2841432947,
+  "memory": 8564736,
+  "sha256": "29b96c7589c540bb016636adad2afa42801659fdad9297da47fabaf45031a00e",
+  "tests": "c047f7323610d91a",
+  "version": "Python 3.13.5",
+  "wall": 0.215196788
+ },
+ "03/b/JonathanGun/golf_bytes.05ab1e": {
+  "bytes": 42,
+  "sha256": "dad9820d873252f03bb1ae5375e6f84f3dd30fe858c9cd009ea3b6ed13953ef6",
+  "tests": "c047f7323610d91a",
+  "version": "05ab1e c31668b"
+ },
+ "03/b/JonathanGun/golf_bytes.cpp": {
+  "binary": 67608,
+  "bytes": 205,
+  "flags": "-std=c++23 -O2",
+  "image": "aoc-arena:47948fb7796c",
+  "instructions": 1427599326,
+  "memory": 1536000,
+  "sha256": "c19b7e71d5aebba41aeb5c8447f19c7e8a38af854eeba372706c8105df77c691",
+  "tests": "c047f7323610d91a",
+  "version": "g++ (Debian 14.2.0-19) 14.2.0",
+  "wall": 0.407380174
+ },
+ "03/b/JonathanGun/golf_bytes.go": {
+  "binary": 1550168,
+  "bytes": 249,
+  "flags": "-trimpath \"-ldflags=-s -w\"",
+  "image": "aoc-arena:47948fb7796c",
+  "instructions": 2745767625,
+  "memory": 2494464,
+  "sha256": "639f3dbee210da0d83982f3b7a9f66b93cec1c72eb3f2d880f581e0a3ee3a1d0",
+  "tests": "c047f7323610d91a",
+  "version": "go version go1.24.4 linux/arm64",
+  "wall": 0.466012505
+ },
+ "03/b/JonathanGun/golf_bytes.jelly": {
+  "bytes": 57,
+  "sha256": "8a203bc16481b6deb6783358ced4714c63f77188f6137618019b6e2e783f9fc7",
+  "tests": "c047f7323610d91a",
+  "version": "jelly 0.1.31"
+ },
+ "03/b/JonathanGun/golf_bytes.pl": {
+  "bytes": 131,
+  "image": "aoc-arena:47948fb7796c",
+  "instructions": 11991477881,
+  "memory": 4988928,
+  "sha256": "398eaeb1da72960bf62fd1468d72c647c1590901a0bdeccf934a7141ea65495e",
+  "tests": "c047f7323610d91a",
+  "version": "perl 5.40.1",
+  "wall": 1.057827591
+ },
+ "03/b/JonathanGun/golf_bytes.py": {
+  "bytes": 167,
+  "image": "aoc-arena:47948fb7796c",
+  "instructions": 1156126406,
+  "memory": 8650752,
+  "sha256": "3f6b1de0c9342bd5addddfd52f50497b6b4b9cd22fa5ab48a3dcbe901503b088",
+  "tests": "c047f7323610d91a",
+  "version": "Python 3.13.5",
+  "wall": 0.101902983
+ },
+ "03/b/JonathanGun/golf_bytes.rs": {
+  "binary": 395616,
+  "bytes": 272,
+  "flags": "--edition 2024 -C opt-level=3",
+  "image": "aoc-arena:47948fb7796c",
+  "instructions": 8278099557,
+  "memory": 1904640,
+  "sha256": "a04e17a53c43acec970b1598405ff0f5941792eb4bc0de2745f96d4e533c2c4f",
+  "tests": "c047f7323610d91a",
+  "version": "rustc 1.85.1 (4eb161250 2025-03-15) (built from a source tarball)",
+  "wall": 0.505921362
+ },
+ "03/b/JonathanGun/golf_bytes.sh": {
+  "bytes": 140,
+  "sha256": "54f41cbb27b0fc5bbbfcf373fa4b701abfa3e662617889efa8d491a7ac196479",
+  "tests": "c047f7323610d91a",
+  "version": "bash 3.2.57"
+ },
+ "03/b/JonathanGun/golf_bytes.vy": {
+  "bytes": 43,
+  "sha256": "6f50a4c442e371115ab757e79b3633eec09d407a1cd2ba5eeeef1ea87391eec8",
+  "tests": "c047f7323610d91a",
+  "version": "vyxal 2.22.4.3"
+ },
+ "03/b/JonathanGun/neon_instructions_memory.s": {
+  "binary": 1784,
+  "bytes": 8441,
+  "flags": "-static -nostdlib -N -Wl,--build-id=none",
+  "image": "aoc-arena:47948fb7796c",
+  "instructions": 2615277,
+  "memory": 69632,
+  "sha256": "4c78c7f1cf13e961933d9d57d9628eca6767439d84c6e26fbabf7f6dd2b82834",
+  "tests": "c047f7323610d91a",
+  "version": "GNU as 2.44",
+  "wall": 0.000684503
+ },
+ "03/b/JonathanGun/nosection_binary.s": {
+  "binary": 292,
+  "bytes": 2966,
+  "flags": "-static -nostdlib -Wl,-n,-z,nosectionheader,--build-id=none",
+  "image": "aoc-arena:47948fb7796c",
+  "instructions": 212912279,
+  "memory": 40960,
+  "sha256": "33b6b1893785278a0215bd64937d853ffc114330e9450f8737d288538088ced7",
+  "tests": "c047f7323610d91a",
+  "version": "GNU as 2.44",
+  "wall": 0.017612165
+ },
+ "03/b/JonathanGun/small_memory.py": {
+  "bytes": 215,
+  "image": "aoc-arena:47948fb7796c",
+  "instructions": 369482576,
+  "memory": 8220672,
+  "sha256": "10fdb8f2dad1d1d072e8e7ff7515a9541c3a24d877c101f2a1eeecc0aef3ae93",
+  "tests": "c047f7323610d91a",
+  "version": "Python 3.13.5",
+  "wall": 0.035586457
  }
 }

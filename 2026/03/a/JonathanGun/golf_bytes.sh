@@ -1,0 +1,1 @@
+perl -e'@g=<>;for$t(1..@g){$c+=(($x=$g[$_]&$g[$_+$t])&substr$x,$t)=~y/#//for 0..@g}print$c+0'

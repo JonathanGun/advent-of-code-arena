@@ -1,0 +1,1 @@
+fn main(){let g:Vec<_>=std::io::stdin().lines().flatten().collect();let n=g.len();let f=|i:usize,j|i<n&&j<n&&g[i].as_bytes()[j]&1>0;let mut c=0;for i in 0..n{for j in 0..n{for s in 0..n{for t in 1..n{c+=(f(i,j)&f(i+s,j+t)&f(i+t,j-s)&f(i+s+t,j+t-s))as u32}}}}print!("{c}")}

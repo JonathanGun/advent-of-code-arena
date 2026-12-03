@@ -375,3 +375,150 @@ defines, on the maintainer's puzzle input.
 | [b/JonathanGun/baseline.piet](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/02/b/JonathanGun/baseline.piet) | [JonathanGun](https://github.com/JonathanGun) | 🅿🅸🅴🆃 |  |
 | [b/JonathanGun/baseline.png](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/02/b/JonathanGun/baseline.png) | [JonathanGun](https://github.com/JonathanGun) | Piet | <img src="02/b/JonathanGun/baseline.png" alt="b/JonathanGun/baseline.png" height="96"> |
 | [b/JonathanGun/baseline.spl](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/02/b/JonathanGun/baseline.spl) | [JonathanGun](https://github.com/JonathanGun) | Shakespeare |  |
+
+## Day 03
+
+### Part a
+
+#### Instructions
+
+| # | in lang | entry | author | lang | instructions | wall | flags | version |
+|--:|--:|---|---|---|--:|--:|---|---|
+| 1 | 1 | [a/JonathanGun/neon_instructions_memory.s](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/03/a/JonathanGun/neon_instructions_memory.s) | [JonathanGun](https://github.com/JonathanGun) | Assembly | 83,787 | 0.00 s | `-static -nostdlib -N -Wl,--build-id=none` | GNU as 2.44 |
+| 2 | 1 | [a/JonathanGun/allround.c](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/03/a/JonathanGun/allround.c) | [JonathanGun](https://github.com/JonathanGun) | C | 598,959 | 0.00 s | `-std=gnu89 -static -nostdlib -O3 -N` | gcc (Debian 14.2.0-19) 14.2.0 |
+| 3 | 2 | [a/JonathanGun/baseline.c](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/03/a/JonathanGun/baseline.c) | [JonathanGun](https://github.com/JonathanGun) | C | 3,660,059 | 0.00 s | `-O2` | gcc (Debian 14.2.0-19) 14.2.0 |
+| 4 | 1 | [a/JonathanGun/allround.py](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/03/a/JonathanGun/allround.py) | [JonathanGun](https://github.com/JonathanGun) | Python | 42,117,867 | 0.01 s |  | Python 3.13.5 |
+| 5 | 2 | [a/JonathanGun/fast_instructions.py](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/03/a/JonathanGun/fast_instructions.py) | [JonathanGun](https://github.com/JonathanGun) | Python | 95,389,091 | 0.01 s |  | Python 3.13.5 |
+| 6 | 3 | [a/JonathanGun/baseline.py](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/03/a/JonathanGun/baseline.py) | [JonathanGun](https://github.com/JonathanGun) | Python | 6,232,197,441 | 0.46 s |  | Python 3.13.5 |
+
+#### Peak memory (bytes)
+
+| # | in lang | entry | author | lang | peak memory | version |
+|--:|--:|---|---|---|--:|---|
+| 1 | 1 | [a/JonathanGun/allround.c](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/03/a/JonathanGun/allround.c) | [JonathanGun](https://github.com/JonathanGun) | C | 12,288 | gcc (Debian 14.2.0-19) 14.2.0 |
+| 2 | 1 | [a/JonathanGun/neon_instructions_memory.s](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/03/a/JonathanGun/neon_instructions_memory.s) | [JonathanGun](https://github.com/JonathanGun) | Assembly | 69,632 | GNU as 2.44 |
+| 3 | 2 | [a/JonathanGun/baseline.c](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/03/a/JonathanGun/baseline.c) | [JonathanGun](https://github.com/JonathanGun) | C | 1,413,120 | gcc (Debian 14.2.0-19) 14.2.0 |
+| 4 | 1 | [a/JonathanGun/small_memory.py](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/03/a/JonathanGun/small_memory.py) | [JonathanGun](https://github.com/JonathanGun) | Python | 8,220,672 | Python 3.13.5 |
+| 5 | 2 | [a/JonathanGun/baseline.py](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/03/a/JonathanGun/baseline.py) | [JonathanGun](https://github.com/JonathanGun) | Python | 8,388,608 | Python 3.13.5 |
+| 6 | 3 | [a/JonathanGun/allround.py](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/03/a/JonathanGun/allround.py) | [JonathanGun](https://github.com/JonathanGun) | Python | 8,622,080 | Python 3.13.5 |
+
+#### Source bytes
+
+| # | in lang | entry | author | lang | source bytes |
+|--:|--:|---|---|---|--:|
+| 1 | 1 | [a/JonathanGun/golf_bytes.vy](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/03/a/JonathanGun/golf_bytes.vy) | [JonathanGun](https://github.com/JonathanGun) | Vyxal | 25 |
+| 2 | 1 | [a/JonathanGun/golf_bytes.05ab1e](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/03/a/JonathanGun/golf_bytes.05ab1e) | [JonathanGun](https://github.com/JonathanGun) | 05AB1E | 29 |
+| 3 | 1 | [a/JonathanGun/golf_bytes.jelly](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/03/a/JonathanGun/golf_bytes.jelly) | [JonathanGun](https://github.com/JonathanGun) | Jelly | 45 |
+| 4 | 1 | [a/JonathanGun/golf_bytes.pl](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/03/a/JonathanGun/golf_bytes.pl) | [JonathanGun](https://github.com/JonathanGun) | Perl | 84 |
+| 5 | 1 | [a/JonathanGun/golf_bytes.sh](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/03/a/JonathanGun/golf_bytes.sh) | [JonathanGun](https://github.com/JonathanGun) | Bash | 93 |
+| 6 | 1 | [a/JonathanGun/allround.py](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/03/a/JonathanGun/allround.py) | [JonathanGun](https://github.com/JonathanGun) | Python | 138 |
+| 7 | 2 | [a/JonathanGun/golf_bytes.py](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/03/a/JonathanGun/golf_bytes.py) | [JonathanGun](https://github.com/JonathanGun) | Python | 142 |
+| 8 | 1 | [a/JonathanGun/golf_bytes.cpp](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/03/a/JonathanGun/golf_bytes.cpp) | [JonathanGun](https://github.com/JonathanGun) | C++ | 169 |
+| 9 | 1 | [a/JonathanGun/golf_bytes.go](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/03/a/JonathanGun/golf_bytes.go) | [JonathanGun](https://github.com/JonathanGun) | Go | 209 |
+| 10 | 1 | [a/JonathanGun/golf_bytes.rs](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/03/a/JonathanGun/golf_bytes.rs) | [JonathanGun](https://github.com/JonathanGun) | Rust | 249 |
+| 11 | 1 | [a/JonathanGun/golf_bytes.sql](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/03/a/JonathanGun/golf_bytes.sql) | [JonathanGun](https://github.com/JonathanGun) | SQL | 274 |
+| 12 | 1 | [a/JonathanGun/allround.c](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/03/a/JonathanGun/allround.c) | [JonathanGun](https://github.com/JonathanGun) | C | 459 |
+| 13 | 3 | [a/JonathanGun/baseline.py](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/03/a/JonathanGun/baseline.py) | [JonathanGun](https://github.com/JonathanGun) | Python | 486 |
+| 14 | 2 | [a/JonathanGun/baseline.c](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/03/a/JonathanGun/baseline.c) | [JonathanGun](https://github.com/JonathanGun) | C | 746 |
+
+#### Binary size (bytes)
+
+| # | in lang | entry | author | lang | binary size | flags | version |
+|--:|--:|---|---|---|--:|---|---|
+| 1 | 1 | [a/JonathanGun/nosection_binary.s](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/03/a/JonathanGun/nosection_binary.s) | [JonathanGun](https://github.com/JonathanGun) | Assembly | 268 | `-static -nostdlib -Wl,-n,-z,nosectionheader,--build-id=none` | GNU as 2.44 |
+| 2 | 1 | [a/JonathanGun/allround.c](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/03/a/JonathanGun/allround.c) | [JonathanGun](https://github.com/JonathanGun) | C | 1,568 | `-std=gnu89 -static -nostdlib -O3 -N` | gcc (Debian 14.2.0-19) 14.2.0 |
+| 3 | 2 | [a/JonathanGun/baseline.c](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/03/a/JonathanGun/baseline.c) | [JonathanGun](https://github.com/JonathanGun) | C | 67,608 | `-O2` | gcc (Debian 14.2.0-19) 14.2.0 |
+
+#### All-rounder (geometric mean of instructions, memory and bytes over the best)
+
+| # | in lang | entry | author | lang | all-rounder |
+|--:|--:|---|---|---|--:|
+| 1 | 1 | [a/JonathanGun/allround.c](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/03/a/JonathanGun/allround.c) | [JonathanGun](https://github.com/JonathanGun) | C | 3.393 |
+| 2 | 1 | [a/JonathanGun/neon_instructions_memory.s](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/03/a/JonathanGun/neon_instructions_memory.s) | [JonathanGun](https://github.com/JonathanGun) | Assembly | 8.134 |
+| 3 | 2 | [a/JonathanGun/nosection_binary.s](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/03/a/JonathanGun/nosection_binary.s) | [JonathanGun](https://github.com/JonathanGun) | Assembly | 17.227 |
+| 4 | 2 | [a/JonathanGun/baseline.c](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/03/a/JonathanGun/baseline.c) | [JonathanGun](https://github.com/JonathanGun) | C | 35.467 |
+| 5 | 1 | [a/JonathanGun/golf_bytes.pl](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/03/a/JonathanGun/golf_bytes.pl) | [JonathanGun](https://github.com/JonathanGun) | Perl | 63.128 |
+| 6 | 1 | [a/JonathanGun/golf_bytes.rs](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/03/a/JonathanGun/golf_bytes.rs) | [JonathanGun](https://github.com/JonathanGun) | Rust | 75.746 |
+| 7 | 1 | [a/JonathanGun/allround.py](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/03/a/JonathanGun/allround.py) | [JonathanGun](https://github.com/JonathanGun) | Python | 83.369 |
+| 8 | 1 | [a/JonathanGun/golf_bytes.cpp](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/03/a/JonathanGun/golf_bytes.cpp) | [JonathanGun](https://github.com/JonathanGun) | C++ | 89.893 |
+| 9 | 2 | [a/JonathanGun/golf_bytes.py](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/03/a/JonathanGun/golf_bytes.py) | [JonathanGun](https://github.com/JonathanGun) | Python | 90.3 |
+| 10 | 3 | [a/JonathanGun/small_memory.py](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/03/a/JonathanGun/small_memory.py) | [JonathanGun](https://github.com/JonathanGun) | Python | 102.414 |
+| 11 | 1 | [a/JonathanGun/golf_bytes.go](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/03/a/JonathanGun/golf_bytes.go) | [JonathanGun](https://github.com/JonathanGun) | Go | 144.67 |
+| 12 | 4 | [a/JonathanGun/fast_instructions.py](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/03/a/JonathanGun/fast_instructions.py) | [JonathanGun](https://github.com/JonathanGun) | Python | 176.647 |
+| 13 | 1 | [a/JonathanGun/golf_bytes.sql](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/03/a/JonathanGun/golf_bytes.sql) | [JonathanGun](https://github.com/JonathanGun) | SQL | 649.119 |
+| 14 | 5 | [a/JonathanGun/baseline.py](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/03/a/JonathanGun/baseline.py) | [JonathanGun](https://github.com/JonathanGun) | Python | 664.778 |
+
+#### Esoteric (solved, not ranked)
+
+| entry | author | lang | preview |
+|---|---|---|---|
+| [a/JonathanGun/baseline.aheui](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/03/a/JonathanGun/baseline.aheui) | [JonathanGun](https://github.com/JonathanGun) | Aheui |  |
+| [a/JonathanGun/baseline.b93](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/03/a/JonathanGun/baseline.b93) | [JonathanGun](https://github.com/JonathanGun) | Befunge |  |
+| [a/JonathanGun/baseline.bf](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/03/a/JonathanGun/baseline.bf) | [JonathanGun](https://github.com/JonathanGun) | Brainfuck |  |
+| [a/JonathanGun/baseline.bl.png](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/03/a/JonathanGun/baseline.bl.png) | [JonathanGun](https://github.com/JonathanGun) | Brainloller | <img src="03/a/JonathanGun/baseline.bl.png" alt="a/JonathanGun/baseline.bl.png" height="96"> |
+| [a/JonathanGun/baseline.chroma.png](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/03/a/JonathanGun/baseline.chroma.png) | [JonathanGun](https://github.com/JonathanGun) | ChromaCode | <img src="03/a/JonathanGun/baseline.chroma.png" alt="a/JonathanGun/baseline.chroma.png" height="96"> |
+| [a/JonathanGun/baseline.spl](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/03/a/JonathanGun/baseline.spl) | [JonathanGun](https://github.com/JonathanGun) | Shakespeare |  |
+
+### Part b
+
+#### Instructions
+
+| # | in lang | entry | author | lang | instructions | wall | flags | version |
+|--:|--:|---|---|---|--:|--:|---|---|
+| 1 | 1 | [b/JonathanGun/neon_instructions_memory.s](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/03/b/JonathanGun/neon_instructions_memory.s) | [JonathanGun](https://github.com/JonathanGun) | Assembly | 2,615,277 | 0.00 s | `-static -nostdlib -N -Wl,--build-id=none` | GNU as 2.44 |
+| 2 | 1 | [b/JonathanGun/allround.c](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/03/b/JonathanGun/allround.c) | [JonathanGun](https://github.com/JonathanGun) | C | 16,853,829 | 0.01 s | `-std=gnu89 -static -nostdlib -O3 -N` | gcc (Debian 14.2.0-19) 14.2.0 |
+| 3 | 1 | [b/JonathanGun/allround.py](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/03/b/JonathanGun/allround.py) | [JonathanGun](https://github.com/JonathanGun) | Python | 334,417,261 | 0.03 s |  | Python 3.13.5 |
+| 4 | 2 | [b/JonathanGun/baseline.c](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/03/b/JonathanGun/baseline.c) | [JonathanGun](https://github.com/JonathanGun) | C | 854,737,000 | 0.12 s | `-O2` | gcc (Debian 14.2.0-19) 14.2.0 |
+| 5 | 2 | [b/JonathanGun/fast_instructions.py](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/03/b/JonathanGun/fast_instructions.py) | [JonathanGun](https://github.com/JonathanGun) | Python | 2,841,432,947 | 0.22 s |  | Python 3.13.5 |
+
+#### Peak memory (bytes)
+
+| # | in lang | entry | author | lang | peak memory | version |
+|--:|--:|---|---|---|--:|---|
+| 1 | 1 | [b/JonathanGun/allround.c](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/03/b/JonathanGun/allround.c) | [JonathanGun](https://github.com/JonathanGun) | C | 12,288 | gcc (Debian 14.2.0-19) 14.2.0 |
+| 2 | 1 | [b/JonathanGun/neon_instructions_memory.s](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/03/b/JonathanGun/neon_instructions_memory.s) | [JonathanGun](https://github.com/JonathanGun) | Assembly | 69,632 | GNU as 2.44 |
+| 3 | 2 | [b/JonathanGun/baseline.c](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/03/b/JonathanGun/baseline.c) | [JonathanGun](https://github.com/JonathanGun) | C | 1,425,408 | gcc (Debian 14.2.0-19) 14.2.0 |
+| 4 | 1 | [b/JonathanGun/small_memory.py](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/03/b/JonathanGun/small_memory.py) | [JonathanGun](https://github.com/JonathanGun) | Python | 8,220,672 | Python 3.13.5 |
+| 5 | 2 | [b/JonathanGun/allround.py](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/03/b/JonathanGun/allround.py) | [JonathanGun](https://github.com/JonathanGun) | Python | 8,613,888 | Python 3.13.5 |
+
+#### Source bytes
+
+| # | in lang | entry | author | lang | source bytes |
+|--:|--:|---|---|---|--:|
+| 1 | 1 | [b/JonathanGun/golf_bytes.05ab1e](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/03/b/JonathanGun/golf_bytes.05ab1e) | [JonathanGun](https://github.com/JonathanGun) | 05AB1E | 42 |
+| 2 | 1 | [b/JonathanGun/golf_bytes.vy](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/03/b/JonathanGun/golf_bytes.vy) | [JonathanGun](https://github.com/JonathanGun) | Vyxal | 43 |
+| 3 | 1 | [b/JonathanGun/golf_bytes.jelly](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/03/b/JonathanGun/golf_bytes.jelly) | [JonathanGun](https://github.com/JonathanGun) | Jelly | 57 |
+| 4 | 1 | [b/JonathanGun/golf_bytes.pl](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/03/b/JonathanGun/golf_bytes.pl) | [JonathanGun](https://github.com/JonathanGun) | Perl | 131 |
+| 5 | 1 | [b/JonathanGun/golf_bytes.sh](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/03/b/JonathanGun/golf_bytes.sh) | [JonathanGun](https://github.com/JonathanGun) | Bash | 140 |
+| 6 | 1 | [b/JonathanGun/golf_bytes.py](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/03/b/JonathanGun/golf_bytes.py) | [JonathanGun](https://github.com/JonathanGun) | Python | 167 |
+| 7 | 2 | [b/JonathanGun/allround.py](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/03/b/JonathanGun/allround.py) | [JonathanGun](https://github.com/JonathanGun) | Python | 170 |
+| 8 | 1 | [b/JonathanGun/golf_bytes.cpp](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/03/b/JonathanGun/golf_bytes.cpp) | [JonathanGun](https://github.com/JonathanGun) | C++ | 205 |
+| 9 | 1 | [b/JonathanGun/golf_bytes.go](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/03/b/JonathanGun/golf_bytes.go) | [JonathanGun](https://github.com/JonathanGun) | Go | 249 |
+| 10 | 1 | [b/JonathanGun/golf_bytes.rs](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/03/b/JonathanGun/golf_bytes.rs) | [JonathanGun](https://github.com/JonathanGun) | Rust | 272 |
+| 11 | 1 | [b/JonathanGun/allround.c](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/03/b/JonathanGun/allround.c) | [JonathanGun](https://github.com/JonathanGun) | C | 459 |
+| 12 | 2 | [b/JonathanGun/baseline.c](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/03/b/JonathanGun/baseline.c) | [JonathanGun](https://github.com/JonathanGun) | C | 1,060 |
+
+#### Binary size (bytes)
+
+| # | in lang | entry | author | lang | binary size | flags | version |
+|--:|--:|---|---|---|--:|---|---|
+| 1 | 1 | [b/JonathanGun/nosection_binary.s](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/03/b/JonathanGun/nosection_binary.s) | [JonathanGun](https://github.com/JonathanGun) | Assembly | 292 | `-static -nostdlib -Wl,-n,-z,nosectionheader,--build-id=none` | GNU as 2.44 |
+| 2 | 1 | [b/JonathanGun/allround.c](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/03/b/JonathanGun/allround.c) | [JonathanGun](https://github.com/JonathanGun) | C | 1,792 | `-std=gnu89 -static -nostdlib -O3 -N` | gcc (Debian 14.2.0-19) 14.2.0 |
+| 3 | 2 | [b/JonathanGun/baseline.c](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/03/b/JonathanGun/baseline.c) | [JonathanGun](https://github.com/JonathanGun) | C | 67,608 | `-O2` | gcc (Debian 14.2.0-19) 14.2.0 |
+
+#### All-rounder (geometric mean of instructions, memory and bytes over the best)
+
+| # | in lang | entry | author | lang | all-rounder |
+|--:|--:|---|---|---|--:|
+| 1 | 1 | [b/JonathanGun/allround.c](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/03/b/JonathanGun/allround.c) | [JonathanGun](https://github.com/JonathanGun) | C | 2.826 |
+| 2 | 1 | [b/JonathanGun/neon_instructions_memory.s](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/03/b/JonathanGun/neon_instructions_memory.s) | [JonathanGun](https://github.com/JonathanGun) | Assembly | 7.147 |
+| 3 | 2 | [b/JonathanGun/nosection_binary.s](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/03/b/JonathanGun/nosection_binary.s) | [JonathanGun](https://github.com/JonathanGun) | Assembly | 18.316 |
+| 4 | 1 | [b/JonathanGun/golf_bytes.cpp](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/03/b/JonathanGun/golf_bytes.cpp) | [JonathanGun](https://github.com/JonathanGun) | C++ | 47.442 |
+| 5 | 1 | [b/JonathanGun/allround.py](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/03/b/JonathanGun/allround.py) | [JonathanGun](https://github.com/JonathanGun) | Python | 48.815 |
+| 6 | 2 | [b/JonathanGun/small_memory.py](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/03/b/JonathanGun/small_memory.py) | [JonathanGun](https://github.com/JonathanGun) | Python | 53.731 |
+| 7 | 2 | [b/JonathanGun/baseline.c](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/03/b/JonathanGun/baseline.c) | [JonathanGun](https://github.com/JonathanGun) | C | 67.443 |
+| 8 | 3 | [b/JonathanGun/golf_bytes.py](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/03/b/JonathanGun/golf_bytes.py) | [JonathanGun](https://github.com/JonathanGun) | Python | 73.48 |
+| 9 | 1 | [b/JonathanGun/golf_bytes.go](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/03/b/JonathanGun/golf_bytes.go) | [JonathanGun](https://github.com/JonathanGun) | Go | 73.993 |
+| 10 | 1 | [b/JonathanGun/golf_bytes.rs](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/03/b/JonathanGun/golf_bytes.rs) | [JonathanGun](https://github.com/JonathanGun) | Rust | 100.619 |
+| 11 | 1 | [b/JonathanGun/golf_bytes.pl](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/03/b/JonathanGun/golf_bytes.pl) | [JonathanGun](https://github.com/JonathanGun) | Perl | 123.016 |
+| 12 | 4 | [b/JonathanGun/fast_instructions.py](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/03/b/JonathanGun/fast_instructions.py) | [JonathanGun](https://github.com/JonathanGun) | Python | 154.421 |

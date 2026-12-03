@@ -1,0 +1,2 @@
+#import<cstdio>
+char g[1<<20];int n,c,i,s,t;int main(){while(~scanf("%s",g+n++*999));for(i=n*999;i--;)if(g[i]&1)for(s=n;s--;)for(t=n;--t;)c+=g[i+s*999+t]&g[i+t*999-s]&g[i+s*999+t*1000-s]&1;printf("%d",c);}

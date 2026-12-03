@@ -1,0 +1,1 @@
+perl -e'@g=<>;for$s(0..@g){for$t(1..@g){@y=map{$g[$_]&substr$g[$_+$s],$t}0..@g;$c+=(substr($y[$_],$s)&$y[$_+$t])=~y/#//for 0..@g}}print$c+0'
