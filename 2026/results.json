@@ -1060,6 +1060,16 @@
   "tests": "078e7c09db3c6fc6",
   "version": "score.py chromacode 1"
  },
+ "03/a/JonathanGun/baseline.piet": {
+  "sha256": "f38accf4978fe6d3e89a70a76ae5a1ef16d74596f19025b3b51637c110d005c7",
+  "tests": "078e7c09db3c6fc6",
+  "version": "score.py piet 1"
+ },
+ "03/a/JonathanGun/baseline.png": {
+  "sha256": "3cc825cb2ab04c6981063a0dc4cb9f699723345e3e6c984261b8afc24cfffb0e",
+  "tests": "078e7c09db3c6fc6",
+  "version": "score.py piet 1"
+ },
  "03/a/JonathanGun/baseline.py": {
   "bytes": 486,
   "image": "aoc-arena:47948fb7796c",

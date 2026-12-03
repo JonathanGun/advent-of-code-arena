@@ -457,6 +457,8 @@ defines, on the maintainer's puzzle input.
 | [a/JonathanGun/baseline.bf](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/03/a/JonathanGun/baseline.bf) | [JonathanGun](https://github.com/JonathanGun) | Brainfuck |  |
 | [a/JonathanGun/baseline.bl.png](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/03/a/JonathanGun/baseline.bl.png) | [JonathanGun](https://github.com/JonathanGun) | Brainloller | <img src="03/a/JonathanGun/baseline.bl.png" alt="a/JonathanGun/baseline.bl.png" height="96"> |
 | [a/JonathanGun/baseline.chroma.png](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/03/a/JonathanGun/baseline.chroma.png) | [JonathanGun](https://github.com/JonathanGun) | ChromaCode | <img src="03/a/JonathanGun/baseline.chroma.png" alt="a/JonathanGun/baseline.chroma.png" height="96"> |
+| [a/JonathanGun/baseline.piet](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/03/a/JonathanGun/baseline.piet) | [JonathanGun](https://github.com/JonathanGun) | 🅿🅸🅴🆃 |  |
+| [a/JonathanGun/baseline.png](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/03/a/JonathanGun/baseline.png) | [JonathanGun](https://github.com/JonathanGun) | Piet | <img src="03/a/JonathanGun/baseline.png" alt="a/JonathanGun/baseline.png" height="96"> |
 | [a/JonathanGun/baseline.spl](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/03/a/JonathanGun/baseline.spl) | [JonathanGun](https://github.com/JonathanGun) | Shakespeare |  |
 
 ### Part b
