@@ -1241,6 +1241,11 @@
   "version": "Python 3.13.5",
   "wall": 0.034772162
  },
+ "03/b/JonathanGun/baseline.b93": {
+  "sha256": "3c94fe8fdce6e20143ccc26d1828cba013fba61a4d3f04287c2525eeb203ced4",
+  "tests": "c047f7323610d91a",
+  "version": "score.py befunge 1"
+ },
  "03/b/JonathanGun/baseline.c": {
   "binary": 67608,
   "bytes": 1060,

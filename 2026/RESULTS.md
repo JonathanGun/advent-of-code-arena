@@ -526,3 +526,9 @@ defines, on the maintainer's puzzle input.
 | 11 | 1 | [b/JonathanGun/golf_bytes.pl](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/03/b/JonathanGun/golf_bytes.pl) | [JonathanGun](https://github.com/JonathanGun) | Perl | 123.016 |
 | 12 | 4 | [b/JonathanGun/fast_instructions.py](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/03/b/JonathanGun/fast_instructions.py) | [JonathanGun](https://github.com/JonathanGun) | Python | 154.421 |
 | 13 | 1 | [b/JonathanGun/golf_bytes.sql](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/03/b/JonathanGun/golf_bytes.sql) | [JonathanGun](https://github.com/JonathanGun) | SQL | 216.835 |
+
+#### Esoteric (solved, not ranked)
+
+| entry | author | lang | preview |
+|---|---|---|---|
+| [b/JonathanGun/baseline.b93](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/03/b/JonathanGun/baseline.b93) | [JonathanGun](https://github.com/JonathanGun) | Befunge |  |
