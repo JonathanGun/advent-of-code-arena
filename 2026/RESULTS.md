@@ -495,8 +495,9 @@ defines, on the maintainer's puzzle input.
 | 8 | 1 | [b/JonathanGun/golf_bytes.cpp](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/03/b/JonathanGun/golf_bytes.cpp) | [JonathanGun](https://github.com/JonathanGun) | C++ | 205 |
 | 9 | 1 | [b/JonathanGun/golf_bytes.go](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/03/b/JonathanGun/golf_bytes.go) | [JonathanGun](https://github.com/JonathanGun) | Go | 249 |
 | 10 | 1 | [b/JonathanGun/golf_bytes.rs](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/03/b/JonathanGun/golf_bytes.rs) | [JonathanGun](https://github.com/JonathanGun) | Rust | 272 |
-| 11 | 1 | [b/JonathanGun/allround.c](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/03/b/JonathanGun/allround.c) | [JonathanGun](https://github.com/JonathanGun) | C | 459 |
-| 12 | 2 | [b/JonathanGun/baseline.c](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/03/b/JonathanGun/baseline.c) | [JonathanGun](https://github.com/JonathanGun) | C | 1,060 |
+| 11 | 1 | [b/JonathanGun/golf_bytes.sql](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/03/b/JonathanGun/golf_bytes.sql) | [JonathanGun](https://github.com/JonathanGun) | SQL | 280 |
+| 12 | 1 | [b/JonathanGun/allround.c](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/03/b/JonathanGun/allround.c) | [JonathanGun](https://github.com/JonathanGun) | C | 459 |
+| 13 | 2 | [b/JonathanGun/baseline.c](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/03/b/JonathanGun/baseline.c) | [JonathanGun](https://github.com/JonathanGun) | C | 1,060 |
 
 #### Binary size (bytes)
 
@@ -522,3 +523,4 @@ defines, on the maintainer's puzzle input.
 | 10 | 1 | [b/JonathanGun/golf_bytes.rs](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/03/b/JonathanGun/golf_bytes.rs) | [JonathanGun](https://github.com/JonathanGun) | Rust | 100.619 |
 | 11 | 1 | [b/JonathanGun/golf_bytes.pl](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/03/b/JonathanGun/golf_bytes.pl) | [JonathanGun](https://github.com/JonathanGun) | Perl | 123.016 |
 | 12 | 4 | [b/JonathanGun/fast_instructions.py](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/03/b/JonathanGun/fast_instructions.py) | [JonathanGun](https://github.com/JonathanGun) | Python | 154.421 |
+| 13 | 1 | [b/JonathanGun/golf_bytes.sql](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/03/b/JonathanGun/golf_bytes.sql) | [JonathanGun](https://github.com/JonathanGun) | SQL | 216.835 |

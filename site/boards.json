@@ -4010,13 +4010,25 @@
        "code": "fn main(){let g:Vec<_>=std::io::stdin().lines().flatten().collect();let n=g.len();let f=|i:usize,j|i<n&&j<n&&g[i].as_bytes()[j]&1>0;let mut c=0;for i in 0..n{for j in 0..n{for s in 0..n{for t in 1..n{c+=(f(i,j)&f(i+s,j+t)&f(i+t,j-s)&f(i+s+t,j+t-s))as u32}}}}print!(\"{c}\")}"
       },
       {
+       "entry": "b/JonathanGun/golf_bytes.sql",
+       "name": "golf",
+       "path": "2026/03/b/JonathanGun/golf_bytes.sql",
+       "lang": "sql",
+       "author": "JonathanGun",
+       "author_url": "https://github.com/JonathanGun",
+       "rank": 11,
+       "in_lang": 1,
+       "value": 280,
+       "code": "with t as(select distinct value/instr(s,'\n')*999+value%instr(s,'\n')k from(select readfile('/dev/fd/0')s),generate_series(1,length(s))where substr(s,value,1)=x'23')select count(*)from t p,t q,t r,t s where q.k>p.k+998 and r.k=p.k+(q.k-p.k)/999-(q.k-p.k)%999*999 and s.k=r.k+q.k-p.k"
+      },
+      {
        "entry": "b/JonathanGun/allround.c",
        "name": "allround",
        "path": "2026/03/b/JonathanGun/allround.c",
        "lang": "c",
        "author": "JonathanGun",
        "author_url": "https://github.com/JonathanGun",
-       "rank": 11,
+       "rank": 12,
        "in_lang": 1,
        "value": 459,
        "code": "//build:-std=gnu89 -static -nostdlib -O3 -N\nasm(\"s:mov x8,x3;svc 0;ret\");char R[4600],c,*p;long t;a,b,h;_start(n,i){for(;s(0,&c,1,63);)c&32?R[b*32+h/8]|=c%2<<h%8,h++:(n=h,h=0,b++);\n#define L(o,s)(*(long*)(p+(o)*32+(s)/8)>>(s)%8)\nfor(a=1;a<n;a++)for(b=0;a+b<n;b++)for(h=0;h<n-a-b;h+=56)for(p=R+b*32;p<R+(n-a)*32;p+=32)t+=__builtin_popcountl(*(long*)(p+h/8)&L(a,b+h)&L(a-b,a+b+h)&L(-b,a+h)&-1UL>>8);for(i=20;R[--i]=t%10+48,t/=10;);s(1,R+i,20-i,64);s(0,0,0,93);}"
@@ -4028,7 +4040,7 @@
        "lang": "c",
        "author": "JonathanGun",
        "author_url": "https://github.com/JonathanGun",
-       "rank": 12,
+       "rank": 13,
        "in_lang": 2,
        "value": 1060
       }
@@ -4242,6 +4254,20 @@
        "instructions": 2841432947,
        "memory": 8564736,
        "bytes": 637
+      },
+      {
+       "entry": "b/JonathanGun/golf_bytes.sql",
+       "name": "golf",
+       "path": "2026/03/b/JonathanGun/golf_bytes.sql",
+       "lang": "sql",
+       "author": "JonathanGun",
+       "author_url": "https://github.com/JonathanGun",
+       "rank": 13,
+       "in_lang": 1,
+       "value": 216.835,
+       "instructions": 36546126565,
+       "memory": 4194304,
+       "bytes": 280
       }
      ]
     }

@@ -1327,6 +1327,16 @@
   "tests": "c047f7323610d91a",
   "version": "bash 3.2.57"
  },
+ "03/b/JonathanGun/golf_bytes.sql": {
+  "bytes": 280,
+  "image": "aoc-arena:47948fb7796c",
+  "instructions": 36546126565,
+  "memory": 4194304,
+  "sha256": "355860d2a0ba104c3fdb64aaa2e3b67b08eda1b702d1ca6b1ffd26efc3456e2b",
+  "tests": "c047f7323610d91a",
+  "version": "sqlite3 3.46.1",
+  "wall": 2.338315389
+ },
  "03/b/JonathanGun/golf_bytes.vy": {
   "bytes": 43,
   "sha256": "6f50a4c442e371115ab757e79b3633eec09d407a1cd2ba5eeeef1ea87391eec8",
