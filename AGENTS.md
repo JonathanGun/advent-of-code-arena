@@ -11,7 +11,7 @@ day and part, both global and per language.
 The repo works unchanged every year: a new December is a new `<year>/` folder.
 
 **The full design is in `docs/design.md`. Read it before changing anything.** The build plan
-and its log are in `docs/plan.md`.
+and its log are in `docs/plan.md`. The steps for each new puzzle day are in `docs/routine.md`.
 
 ## Layout
 
@@ -22,7 +22,7 @@ index.html               the website: static page that renders site/boards.json
 site/boards.json         generated: every year's ranked boards
 site/favicon.*, apple-touch-icon.png, og.png   icons and the link preview image
 .github/CONTRIBUTING.md  how to submit an entry
-docs/                    design, plan, entry rules, measurement research, the Piet write-up
+docs/                    design, plan, daily routine, entry rules, measurement research, the Piet write-up
 docs/explain/            annotated pictures of entries, <entry path>.svg, drawn by docs/explain/piet.py
 .nojekyll                GitHub Pages serves files as they are
 <year>/RESULTS.md        generated from results.json, committed
