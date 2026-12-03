@@ -1056,7 +1056,7 @@
   "wall": 0.001526218
  },
  "03/a/JonathanGun/baseline.chroma.png": {
-  "sha256": "069650f61fc6a01a3f4ee49af35c20ea28a9f30dd9139b5c4301cfcafbc34bd8",
+  "sha256": "d4e7d4f132b38db3e87d227efb1f8295a108286ac62efc443744a6c9f7c23bb4",
   "tests": "078e7c09db3c6fc6",
   "version": "score.py chromacode 1"
  },
