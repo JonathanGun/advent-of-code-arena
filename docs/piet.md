@@ -245,6 +245,102 @@ and *m* goes 0, 3, 4, 4.
    for `gyb`, which is 6·3 less 4 for y.
 6. **Hub: stop** and 7. **Colour wheel**: as in part a.
 
+## Day 3: every pair of trees in one multiplication
+
+The input is a square grid of `#` (a tree) and `.` lines. Part a counts the grid-aligned
+squares with a tree at all four corners. Piet has no arrays and no bitwise AND, but its
+numbers have no size limit, and a multiplication of two big numbers does a lot of work in one
+command. The entry turns each row into a few big numbers, multiplies them so that one product
+lists every pair of trees in the row, then multiplies those lists two rows at a time. There is
+no part b entry: tilted squares need four trees at four different columns of four rows, which
+no product of two row numbers can line up, and checking the 33 million candidate squares of a
+141 × 141 grid one by one takes far more than the 60 seconds `score.py` allows at about 300,000
+commands a second.
+
+![Day 3 part a, annotated](explain/2026/03/a/JonathanGun/baseline.png.svg)
+
+### Layout
+
+The image is 90 × 88 codels, with about 900 colour blocks, so the code is folded into 29 lanes
+one codel high, three rows apart. Even lanes run right and odd lanes run left, and the turns are
+day 1's: a white rail down at the right edge, and `push 2, pointer` into an L-shaped block at the
+left edge. A block bigger than one codel grows up into the row above its lane, never over its
+last codel, so the run always leaves it on the lane.
+
+Every loop is a white column. Its head is a white codel on a right-going lane, and its test ends
+on a later left-going lane, right under the head, with `pointer` into a one-codel block. A 1 turns
+the run from left to up: it slides up the column, crossing the lanes in between on white codels,
+meets black above the head, turns right, and runs the body again. A 0 lets it carry on left. Loops
+nest (the character loop inside the row loop, the step loop inside the pass loop), and each open
+loop keeps its column white on every lane until it closes. Crossing white runs no command, so the
+code after any white codel starts from a fresh block. The layout was found by a small assembler
+that places the blocks and tries each head position for the shortest image; the white stretches
+are where a loop had to wait for the next right-going lane or the next column. Like day 1, the
+program ends in a three-codel bar.
+
+### The numbers
+
+Write *b_j* for the tree bit at column *j* of a row of width *N*, B = T = 144 and MT = B^T, so a
+base-MT digit holds 144 base-B digits. For each row the entry builds
+
+- H = Σ *b_j* MT^j,
+- F1 = Σ *b_j* M1^(143-j) with M1 = MT / B, and F2 = Σ *b_j* M2^(143-j) with M2 = MT·B.
+
+In H·F1, after a division by MT^*N*·M1^(143-*N*), the term for the pair of columns *j* and
+*j + a* sits in base-MT digit *a* - 1, at base-B place 144 - *N* + *j*. In H·F2, after a division
+by MT^(*N*+1)·M2^(143-*N*), it sits in the same digit at place *N* - *j*. So Q and R, cut out of
+the two products, list every pair of trees *a* apart, for every *a*, one *a* per digit, with
+columns running forwards in Q and backwards in R. For an upper row *u* and the row *u + a* below, the
+lag-*a* digits *q* (from row *u*'s Q) and *r* (from row *u + a*'s R) multiply to a number whose
+base-B digit 144, where places 144 - *N* + *j* and *N* - *j* meet, is the sum over *j* of the pairs
+the two rows share: the number of squares
+of side *a* with those rows as top and bottom. B = 144 is more than any such count, so no digit
+carries into the next.
+
+### The stack, phase by phase
+
+1. **Constants.** `push 12, duplicate, multiply` makes B = 144. 12 cubed twice and squared five
+   times makes MT = 12^288 = 144^144, with M1 = MT / B and M2 = MT·B, and MT^144 to start the table.
+2. **Power table.** 144 laps, *j* from 143 down to 0. Each lap buries P = MT^*j*, P1 = M1^(143-*j*)
+   and P2 = M2^(143-*j*) under the loop state, so entry 0 ends on top: `[table, MT, M1, M2, …]`.
+   With the table, reading never multiplies two big numbers; it only adds.
+3. **Set up.** Drop the loop state and push Ri = 1, the row count *n* = 0 and the width *W* = 0:
+   `[table, MT, Ri, n, W]`.
+4. **Start a row.** H, F1, F2 and the column *j* start at 0.
+5. **Read a character.** `in(char)` reads *c*, and *c* // 11 is 3 for `#`, 4 for `.` and 0 for
+   the newline: mod 2 that is *b*, and the 0 ends the loop. `roll` brings the top table entry up
+   from under the values above the table, *b*·P, *b*·P1 and *b*·P2 are added to H, F1 and F2,
+   and a roll as deep as the whole table puts the entry at its bottom, which brings the next entry
+   to the top. *j* goes up by 1. The newline runs the loop too, with *b* = 0, so its entry, for
+   column *N*, ends at the bottom of the table.
+6. **Every pair in one product.** The newline's entry gives P = MT^*N*, P1 and P2 for the
+   divisors. Q = (H·F1 // (P·P1)) mod MT^(*N*-1-*i*) keeps the lags that still have a row *a*
+   below row *i*, and R = (H·F2 // (P·MT·P2)) mod Ri keeps the *i* lags that have a row *a* above.
+   Ri is multiplied by MT, *n* goes up by 1 and *W* = *j* = *N* + 1.
+7. **Realign the table.** Entries go from the top of the table to the bottom until *j* = 144, so
+   entry 0 is back on top.
+8. **Queue the row.** Q and R are rolled down under the table, on top of the rows before. The row
+   loop goes round while *n* < *W* - 1, so it stops after *N* rows without reading past the end:
+   the input must end with a newline.
+9. **Drop the table.** 432 laps of `roll, pop`: `[Q₀, R₀, …, Q_(N-1), R_(N-1), MT, n]`.
+10. **Set up the passes.** `[0, queue, S, MT, B, Dq, Dw, N, k]`: the answer *S* = 0, the depth
+    *Dq* = 2*N* + 7 of the oldest queue item, the depth *Dw* of the oldest window item, and *k* = *N*
+    steps per pass. The 0 under the queue is the window, which holds the last *a* rows' digits *q*.
+11. **One row of one pass.** A roll *Dq* deep digs up the oldest Q. `mod` MT takes its lowest
+    digit *q*, `divide` leaves the rest, which is rolled under the state, on top of the queue.
+    The same for R gives *r*. A roll *Dw* + 2 deep digs up the oldest window item, the *q* of the
+    row *a* above, and `multiply`, `divide` by MT and `mod` B leave its count, which is added to
+    *S*. The new *q* goes into the window. After *N* steps every row has given up one digit, so the
+    next pass sees the next *a*. Rows near the top have no row *a* above: their R digit is 0.
+12. **Next side length.** Pop *k*, roll one more 0 into the window, add 1 to *Dw* and go round
+    while the window is shorter than *N*.
+13. **Print and stop.** `out(number)` prints *S* and moves the run into a three-codel bar.
+
+A row of the 141 × 141 puzzle input costs 103 commands per character, and a step 142, so the run
+takes 5.0 million commands, in about 17 seconds under `score.py`. Most of the time goes to
+interpreting commands; the big numbers, up to about 290,000 bits, take roughly a third of it.
+The grid must be square, at most 142 wide, and end with a newline.
+
 ## Making a picture
 
 ```sh
@@ -252,7 +348,8 @@ python3 docs/explain/piet.py dump 2026/02/a/JonathanGun/baseline.png <input>
 python3 docs/explain/piet.py svg docs/explain/2026/02/a/JonathanGun/baseline.png.json 2026/02/a/JonathanGun/baseline.png <input>
 ```
 
-`dump` lists every block in the order it first ran a command, with the stack after it. A
+`dump` lists every block in the order it first ran a command, with the stack after it. Day 3's
+numbers run to tens of thousands of digits, so dump it with `python3 -X int_max_str_digits=0`. A
 short run also lists every command. Write the phases into a JSON file under `docs/explain/`
 named after the entry's whole path, such as `docs/explain/2026/02/a/JonathanGun/baseline.png.json`,
 and `svg` writes `baseline.png.svg` next to it. The entry's viewer on the website picks up that
