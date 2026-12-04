@@ -1,0 +1,25 @@
+{
+ "title": "2026 day 4 part a · JonathanGun/baseline.png",
+ "summary": "Piet. Reads barcodes of r o y g b v and ? and prints the sum of their shortest periods. Each line becomes two numbers, one product finds every clash at every distance at once, and a short loop picks the smallest period with no clash at any multiple.",
+ "path": true,
+ "sections": [
+  {"title": "Constants", "rects": [[0, 0, 1, 0], [27, 0, 27, 0], [0, 1, 35, 1]],
+   "text": "push 6 and multiplications make y = 6^6 = 46656, the base the positions are written in, and five squarings make W = y^32, which spaces the three lanes. The total T starts at 0, and the first character is read on top of a 0."},
+  {"title": "Start a line", "rects": [[46, 0, 46, 0], [41, 1, 47, 1], [19, 3, 19, 3], [21, 3, 22, 3], [26, 3, 26, 3], [28, 3, 29, 3], [34, 3, 34, 3], [39, 3, 39, 3], [42, 3, 42, 3], [47, 3, 47, 3], [0, 4, 3, 4], [15, 4, 39, 4], [41, 4, 47, 4], [0, 5, 0, 6], [0, 7, 1, 7]],
+   "text": "F = 0, Fr = 0 and P = 1 go under the character and its 0."},
+  {"title": "Read a character", "rects": [[7, 6, 9, 6], [11, 6, 11, 6], [19, 6, 21, 6], [24, 6, 26, 6], [30, 6, 33, 6], [6, 7, 39, 7], [41, 7, 47, 7], [9, 9, 9, 9], [11, 9, 12, 9], [16, 9, 16, 9], [19, 9, 19, 9], [27, 9, 29, 9], [34, 9, 35, 9], [37, 9, 39, 9], [44, 9, 46, 9], [0, 10, 3, 10], [6, 10, 39, 10], [43, 10, 47, 10], [0, 11, 0, 12], [7, 12, 8, 12], [14, 12, 14, 12], [20, 12, 20, 12], [25, 12, 25, 12], [31, 12, 31, 12], [34, 12, 34, 12], [38, 12, 38, 12], [41, 12, 41, 12], [0, 13, 1, 13], [3, 13, 4, 13], [6, 13, 39, 13], [41, 13, 45, 13], [10, 15, 13, 15], [22, 15, 22, 15], [27, 15, 27, 15], [36, 15, 37, 15], [43, 15, 43, 15], [46, 15, 46, 15], [0, 16, 3, 16], [5, 16, 39, 16], [41, 16, 47, 16], [0, 17, 0, 18], [0, 19, 1, 19]],
+   "text": "add folds the 0 into c, and v = c mod 21 is r 9, o 6, y 16, g 19, b 14, v 13 and ? 0. With k = [v != 0], t = v + W·v² + W²·k holds three lanes. F += t·P, Fr = (Fr + t)·y and P = P·y. The next character is read on a 0, and the loop goes round while it is above 10, so a newline or the end of the input stops it."},
+  {"title": "Every clash in one product", "rects": [[5, 18, 5, 18], [10, 18, 10, 18], [17, 18, 18, 18], [20, 18, 20, 18], [25, 18, 26, 18], [42, 18, 43, 18], [45, 18, 45, 18], [3, 19, 37, 19], [41, 19, 47, 19], [18, 21, 19, 21], [24, 21, 24, 21], [26, 21, 27, 21], [37, 21, 38, 21], [47, 21, 47, 21], [0, 22, 3, 22], [5, 22, 39, 22], [43, 22, 47, 22], [0, 23, 0, 24], [0, 25, 1, 25], [3, 25, 9, 25]],
+   "text": "mod and pop clear the newline and its 0, or the lone 0 at the end of the input. X = F·Fr. Lane 3 of X minus twice lane 0 has, at y^(L+d), the sum over the known pairs d apart of (v_a - v_b)², which is 0 only if they all agree. Divided by P, digit d is that clash weight g_d. n = 0 and Yn = 1."},
+  {"title": "Next period", "rects": [[45, 25, 47, 25], [15, 27, 15, 27], [21, 27, 21, 27], [26, 27, 27, 27], [31, 27, 31, 27], [34, 27, 34, 27], [0, 28, 3, 28], [6, 28, 39, 28], [42, 28, 43, 28], [45, 28, 47, 28], [0, 29, 0, 30], [4, 30, 4, 30], [0, 31, 1, 31], [3, 31, 15, 31]],
+   "text": "n + 1, Yn = y^n, and R = G // Yn brings g_n to the bottom digit. acc = 0."},
+  {"title": "Every multiple", "rects": [[18, 30, 20, 30], [22, 30, 23, 30], [28, 30, 30, 30], [36, 30, 36, 30], [17, 31, 39, 31], [41, 31, 43, 31], [45, 31, 46, 31], [31, 33, 31, 33], [37, 33, 37, 33], [16, 34, 17, 34], [22, 34, 39, 34], [41, 34, 43, 34], [45, 34, 47, 34]],
+   "text": "acc += R mod y, then R //= Yn brings up g_2n, g_3n, and so on. Round again while R is not 0."},
+  {"title": "Next n?", "at": [14, 34], "rects": [[0, 34, 3, 34], [13, 34, 15, 34], [0, 35, 0, 36], [0, 37, 1, 37], [44, 40, 45, 40]],
+   "text": "pop R, and round again while acc is not 0: n is the period when no multiple of it clashes."},
+  {"title": "Add it up", "rects": [[24, 39, 24, 39], [29, 39, 29, 39], [33, 39, 33, 39], [36, 39, 36, 39], [0, 40, 3, 40], [13, 40, 39, 40], [41, 40, 43, 40], [0, 41, 0, 42], [0, 43, 1, 43], [40, 46, 41, 46]],
+   "text": "Drop G and Yn, add n to T, read the next line's first character on a 0, and round again if one arrived."},
+  {"title": "Print and stop", "rects": [[36, 45, 36, 45], [36, 46, 39, 46], [36, 47, 36, 47]],
+   "text": "Drop the 0, y and W, and out(number) prints T into the middle of a three-codel bar. Every exit is black, so the program ends."}
+ ]
+}

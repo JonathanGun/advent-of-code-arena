@@ -1,0 +1,23 @@
+{
+ "title": "2026 day 4 part b · JonathanGun/baseline.png",
+ "summary": "Piet. Joins the barcodes into one string of about 24,000 characters and prints its shortest period. Six big numbers, three products, then a scan that checks the multiples of a period only when its own distance has no clash.",
+ "path": true,
+ "sections": [
+  {"title": "Constants", "rects": [[0, 0, 2, 0], [0, 1, 28, 1]],
+   "text": "push 7 and multiplications make y = 7^9. P = 1, and the six lanes A, B, K, Ar, Br and Kr start at 0. The first character is read on top of a 0."},
+  {"title": "Read a character", "rects": [[38, 0, 40, 0], [42, 0, 42, 0], [50, 0, 50, 0], [53, 0, 53, 0], [37, 1, 56, 1], [9, 3, 9, 3], [14, 3, 17, 3], [22, 3, 24, 3], [26, 3, 29, 3], [42, 3, 43, 3], [47, 3, 50, 3], [53, 3, 56, 3], [0, 4, 3, 4], [5, 4, 34, 4], [37, 4, 57, 4], [0, 5, 0, 6], [5, 6, 6, 6], [9, 6, 10, 6], [14, 6, 14, 6], [20, 6, 20, 6], [25, 6, 26, 6], [29, 6, 30, 6], [38, 6, 41, 6], [43, 6, 45, 6], [50, 6, 53, 6], [0, 7, 1, 7], [3, 7, 33, 7], [37, 7, 57, 7], [10, 9, 11, 9], [15, 9, 18, 9], [21, 9, 24, 9], [29, 9, 30, 9], [32, 9, 34, 9], [38, 9, 40, 9], [47, 9, 48, 9], [52, 9, 52, 9], [55, 9, 55, 9], [0, 10, 3, 10], [5, 10, 34, 10], [37, 10, 57, 10], [0, 11, 0, 12], [12, 12, 15, 12], [17, 12, 19, 12], [24, 12, 27, 12], [38, 12, 40, 12], [42, 12, 43, 12], [48, 12, 50, 12], [53, 12, 55, 12], [0, 13, 1, 13], [3, 13, 32, 13], [37, 13, 57, 13], [7, 15, 9, 15], [12, 15, 14, 15], [18, 15, 19, 15], [21, 15, 23, 15], [28, 15, 29, 15], [31, 15, 33, 15], [43, 15, 44, 15], [46, 15, 48, 15], [52, 15, 55, 15], [0, 16, 3, 16], [5, 16, 34, 16], [39, 16, 57, 16], [0, 17, 0, 18], [5, 18, 8, 18], [17, 18, 17, 18], [22, 18, 23, 18], [26, 18, 27, 18], [30, 18, 31, 18], [37, 18, 38, 18], [41, 18, 42, 18], [45, 18, 46, 18], [49, 18, 50, 18], [53, 18, 55, 18], [0, 19, 1, 19], [3, 19, 33, 19], [37, 19, 56, 19], [41, 21, 44, 21], [52, 21, 53, 21], [55, 21, 57, 21], [36, 22, 57, 22]],
+   "text": "add folds the 0 into c, v = c mod 21 and k = [v != 0]. The reverse lanes take Kr = (Kr + k)·y, Ar = (Ar + v)·y and Br = (Br + v²)·y; the forward lanes take K += k·P, B += v²·P and A += v·P; then P = P·y. The next character is read on a 0, and the loop goes round while it is above 10."},
+  {"title": "Next line", "at": [30, 22], "rects": [[0, 22, 3, 22], [26, 22, 34, 22], [0, 23, 0, 24], [0, 25, 1, 25], [35, 28, 36, 28]],
+   "text": "mod and pop clear the newline and its 0. The next line's first character is read on a 0, and the line loop goes round if one arrived. The positions run on across lines, so the lines are joined."},
+  {"title": "Every clash in one product", "rects": [[9, 27, 9, 27], [16, 27, 16, 27], [19, 27, 19, 27], [22, 27, 22, 27], [31, 27, 31, 27], [33, 27, 34, 27], [0, 28, 3, 28], [5, 28, 34, 28], [0, 29, 0, 30], [4, 30, 4, 30], [19, 30, 19, 30], [25, 30, 25, 30], [0, 31, 1, 31], [3, 31, 34, 31]],
+   "text": "G = B·Kr + K·Br - 2·A·Ar has, at y^(N+d), the sum over the known pairs d apart of (v_a - v_b)². Divided by P = y^N, digit d is the clash weight g_d. R = G // y puts g_1 at the bottom; Yn = 1 and n = 0."},
+  {"title": "Next period", "rects": [[55, 31, 56, 31], [7, 33, 8, 33], [17, 33, 19, 33], [23, 33, 24, 33], [27, 33, 28, 33], [34, 33, 34, 33], [40, 33, 41, 33], [46, 33, 46, 33], [48, 33, 49, 33], [0, 34, 3, 34], [5, 34, 53, 34], [55, 34, 57, 34], [0, 35, 0, 36], [3, 36, 4, 36], [7, 36, 8, 36], [12, 36, 14, 36], [24, 36, 24, 36], [29, 36, 30, 36], [33, 36, 34, 36], [38, 36, 40, 36], [45, 36, 45, 36], [48, 36, 48, 36], [0, 37, 1, 37], [3, 37, 51, 37], [19, 39, 19, 39], [21, 39, 22, 39], [26, 39, 26, 39], [28, 39, 29, 39], [33, 39, 33, 39], [35, 39, 36, 39], [39, 39, 39, 39], [42, 39, 42, 39], [51, 39, 52, 39], [15, 40, 53, 40]],
+   "text": "n + 1 and Yn = y^n. X = R mod y is g_n, and R //= y moves on. Z = (G·[X = 0]) // Yn, so only a period whose own distance is clean gets its multiples checked; otherwise Z = 0. acc starts at X."},
+  {"title": "Every multiple", "at": [31, 43], "rects": [[0, 40, 3, 40], [0, 41, 0, 42], [31, 42, 33, 42], [36, 42, 38, 42], [42, 42, 45, 42], [50, 42, 50, 42], [0, 43, 1, 43], [30, 43, 53, 43], [55, 43, 57, 43], [40, 45, 41, 45], [45, 45, 45, 45], [48, 45, 48, 45], [29, 46, 30, 46], [32, 46, 53, 46], [56, 46, 57, 46]],
+   "text": "acc += Z mod y and Z //= Yn, while Z is not 0."},
+  {"title": "Next n?", "at": [27, 46], "rects": [[0, 46, 3, 46], [26, 46, 28, 46], [0, 47, 0, 48], [0, 49, 1, 49], [54, 52, 55, 52]],
+   "text": "pop Z, and round again while acc is not 0."},
+  {"title": "Print and stop", "rects": [[51, 51, 51, 51], [51, 52, 52, 52], [51, 53, 51, 53]],
+   "text": "out(number) prints n into the middle of a three-codel bar, and the program ends."}
+ ]
+}

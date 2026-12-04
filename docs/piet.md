@@ -341,6 +341,102 @@ takes 5.0 million commands, in about 17 seconds under `score.py`. Most of the ti
 interpreting commands; the big numbers, up to about 290,000 bits, take roughly a third of it.
 The grid must be square, at most 142 wide, and end with a newline.
 
+## Day 4: every clash in one product
+
+The input is a list of barcodes, one per line, made of `roygbv` and `?` for a colour that can't be
+read. A barcode's cost is its shortest period: the smallest *n* such that the known colours *n*
+apart, *2n* apart, and so on, all agree. Part a prints the sum of the costs, and part b the cost
+of all the lines joined into one string. Checking only the colours *n* apart isn't enough: in
+`r?g` no two neighbours clash, but `r` and `g` are 2 apart, so period 1 fails.
+
+Both entries rest on one trick. Give each colour a number *v* (`?` gets 0) and a flag *k* = 1 for
+a known colour, and write the barcode three times as numbers in a base *y*, one digit per
+position: A with the *v*s, B with the *v*²s, and K with the *k*s. Then take the same three
+backwards, Ar, Br and Kr. In the product of a forward number and a backward one, the digit for
+distance *d* sums the pairs of positions *d* apart, so
+
+  G = B·Kr + K·Br - 2·A·Ar
+
+has, at distance *d*, the sum over the known pairs *d* apart of *v_a*² + *v_b*² - 2·*v_a*·*v_b* =
+(*v_a* - *v_b*)². That is the clash weight *g_d*: no term is negative, so it is 0 exactly when
+every known pair at that distance agrees, and a `?` adds nothing. *n* is a period when
+*g_n* + *g_2n* + ... = 0. Three multiplications give every *g_d* at once.
+
+Both images come from day 3's assembler and share its layout: lanes one codel high, white rails
+and `push 2, pointer` turns at the ends, loops on white columns, and a three-codel bar at the end.
+Neither input needs to end with a newline.
+
+![Day 4 part a, annotated](explain/2026/04/a/JonathanGun/baseline.png.svg)
+
+### Part a
+
+The image is 49 × 49 codels. A line is at most 15 characters, so all six numbers fit in one pair:
+*t* = *v* + W·*v*² + W²·*k* packs the three values for a character into three lanes, W = *y*^32
+apart, and each line builds just F = Σ *t_i* *y*^*i* and its reverse Fr. In F·Fr, lane 3 holds
+B·Kr + K·Br and lane 0 holds A·Ar, and no other pair of lanes lands on either.
+
+1. **Constants.** `push 6` and three multiplications make *y* = 6^6 = 46656, and five squarings
+   make W = *y*^32. The total T starts at 0, and the first character is read on top of a 0:
+   `[T, W, y, 0, c]`.
+2. **Start a line.** F = 0, Fr = 0 and P = 1 go under the character and its 0.
+3. **Read a character.** `add` folds the 0 into *c*, and `push 7, push 3, multiply, mod` gives
+   *v* = *c* mod 21: r 9, o 6, y 16, g 19, b 14, v 13 and `?` 0. `duplicate, not, not` gives *k*,
+   and two multiplications by W build *t*. Then F += *t*·P, Fr = (Fr + *t*)·*y* and P = P·*y*, so
+   after *L* characters Fr holds *t_j* at *y*^(*L* - *j*). The next character is read on a 0, and
+   `duplicate, push 10, greater` goes round again for anything above 10. A newline, or the 0 left
+   at the end of the input, stops the loop.
+4. **Every clash in one product.** `mod` and `pop` clear what stopped the loop: 0 mod 10 is 0
+   after a newline, and at the end of the input the top is the 0 itself, so the mod by zero is
+   skipped. Both leave `[…, P, 0]`. X = F·Fr, and lane 3 of X less twice lane 0 has *g_d* at
+   *y*^(*L* + *d*), so dividing by P = *y*^*L* leaves G with *g_d* as digit *d*. n = 0 and Yn = 1.
+5. **Next period.** *n* + 1, Yn = *y*^*n*, R = G // Yn puts *g_n* in the bottom digit, and acc = 0.
+6. **Every multiple.** acc += R mod *y*, and R //= Yn brings up *g_2n*, *g_3n*, ... until R is 0.
+7. **Next n?** `pop` drops R, and the loop goes round while acc isn't 0. A line of length *L*
+   has nothing *L* or more apart, so *n* = *L* always passes.
+8. **Add it up.** T += *n*. The next line's first character is read on a 0, and the line loop
+   goes round if one arrived.
+9. **Print and stop.** Three `pop`s leave T, and `out(number)` prints it into the bar.
+
+For `r?gr?g`, with *v* = 9, 0, 19, 9, 0, 19, the weights for *d* = 1 to 5 are 100, 200, 0, 0 and
+100. Period 1 fails on *g_1*, period 2 on *g_2* + *g_4* = 200, and period 3 passes with *g_3* = 0:
+the line costs 3. For `r?g`, *g_1* = 0 but *g_2* = 100, so period 1 fails on the multiple and the
+cost is 2.
+
+A character costs 87 commands and a line about 380 more, so the 4006-line stand-in input takes
+3.6 million commands, about 5.5 seconds under `score.py`.
+
+![Day 4 part b, annotated](explain/2026/04/b/JonathanGun/baseline.png.svg)
+
+### Part b
+
+The joined string is about 24,000 characters, so the six numbers are each about 600,000 bits.
+Packing them into lanes would make every character's update as big as the whole lane block, so
+part b keeps the six as separate numbers. Each update is then a small multiple or a multiply by
+*y*, on a number that grows one digit per character. The image is 59 × 55 codels.
+
+1. **Constants.** *y* = 7^9 = 40353607, big enough for a digit of B·Kr + K·Br on strings up to
+   about 55,000 characters. P = 1, and A, B, K, Ar, Br and Kr start at 0.
+2. **Read a character.** As in part a, *v* = *c* mod 21 and *k*. The reverse numbers take
+   Kr = (Kr + *k*)·*y*, Ar = (Ar + *v*)·*y* and Br = (Br + *v*²)·*y*, the forward ones
+   K += *k*·P, B += *v*²·P and A += *v*·P, and then P = P·*y*.
+3. **Next line.** The same `mod, pop` as part a, then the next line's first character. Nothing
+   resets, so the positions run on and the lines are joined.
+4. **Every clash in one product.** G = B·Kr + K·Br - 2·A·Ar, divided by P = *y*^N, has *g_d* as
+   digit *d*. R = G // *y* puts *g_1* at the bottom, and Yn = 1, *n* = 0.
+5. **Next period.** *n* + 1 and Yn = *y*^*n*. X = R mod *y* is *g_n*, and R //= *y* moves on to
+   the next. Most *n* fail right here, and checking every multiple of each of them would take a
+   big division per multiple, so the multiples are only checked when X is 0: Z = (G·[X = 0]) // Yn,
+   which is 0 straight away otherwise. acc starts at X.
+6. **Every multiple.** acc += Z mod *y* and Z //= Yn, while Z isn't 0. When X wasn't 0, Z is
+   already 0 and this runs once for nothing.
+7. **Next n?** `pop` drops Z, and the scan goes round while acc isn't 0.
+8. **Print and stop.** `out(number)` prints *n* into the bar.
+
+A character costs 143 commands, so reading takes about 3.4 million, and the big-number updates
+add a few seconds of their own. The stand-in input, with period 1009, runs 3.9 million commands
+in about 9.5 seconds. The scan costs about 70 commands per *n*, so a string with no period at
+all, whose answer is its length, runs 6.5 million in about 18 seconds.
+
 ## Making a picture
 
 ```sh
