@@ -1,0 +1,1 @@
+R=range(9);print(sum(min(n for n in R[1:]if all(len({*s[r::n],*'?\n'})<4for r in R))for s in open(0)))

@@ -1,0 +1,1 @@
+tr -d \\n|awk -vFS= '{for(;!n+b;){n++;b=0;for(i=1;!b&&$i;i++)for(j=i;$j;j+=n)b+=$i!=$j&&$i$j!~/\?/}print n}'

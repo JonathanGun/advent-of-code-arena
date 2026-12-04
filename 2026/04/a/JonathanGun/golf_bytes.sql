@@ -1,0 +1,2 @@
+select sum((select min(value)from generate_series(1,l)n where(select 1 from generate_series(1,l)i,generate_series(i.value,l,n.value)j where min(substr(v,i.value,1),substr(v,j.value,1))>'?'and substr(v,i.value,1)<>substr(v,j.value,1))isnull))from(select value v,length(value)l from json_each('["'||replace(readfile('/dev/fd/0'),'
+','","')||'"]'))

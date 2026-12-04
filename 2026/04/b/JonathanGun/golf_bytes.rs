@@ -1,0 +1,1 @@
+use std::io::*;fn main(){let s:Vec<_>=stdin().bytes().flatten().filter(|&c|c>10).collect();print!("{}",(1..).find(|&n|(0..s.len()).all(|i|s[i..].iter().step_by(n).all(|&c|c==s[i]||c&s[i]<64))).unwrap())}

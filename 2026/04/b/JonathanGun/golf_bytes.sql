@@ -1,0 +1,1 @@
+select value from(select unhex(replace(hex(readfile('/dev/fd/0')),'0A',''))s),generate_series(1,99999)n where(select 1 from generate_series(1,length(s))i,generate_series(i.value,length(s),n.value)j where min(substr(s,i.value,1),substr(s,j.value,1))>x'3f'and substr(s,i.value,1)<>substr(s,j.value,1))isnull limit 1

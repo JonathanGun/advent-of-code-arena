@@ -1,0 +1,1 @@
+use std::io::*;fn main(){print!("{}",stdin().lines().flatten().map(|l|{let s=l.as_bytes();(1..).find(|&n|(0..s.len()).all(|i|s[i..].iter().step_by(n).all(|&c|c==s[i]||c&s[i]<64))).unwrap()}).sum::<usize>())}
