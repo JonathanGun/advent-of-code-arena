@@ -1392,6 +1392,16 @@
   "version": "Python 3.13.5",
   "wall": 0.035586457
  },
+ "04/a/JonathanGun/baseline.piet": {
+  "sha256": "4dd53b93b753736b8cfe24b9df2b56fc0c14582d55c043a98dd388071adc5ade",
+  "tests": "b3e3c21e011fb45a",
+  "version": "score.py piet 1"
+ },
+ "04/a/JonathanGun/baseline.png": {
+  "sha256": "8a8cd6b61130b379c97aff7944f69d1dcbef0df8f2d4eb237a0ae42aba992690",
+  "tests": "b3e3c21e011fb45a",
+  "version": "score.py piet 1"
+ },
  "04/a/JonathanGun/baseline.py": {
   "bytes": 1666,
   "image": "aoc-arena:47948fb7796c",
@@ -1411,6 +1421,16 @@
   "tests": "b3e3c21e011fb45a",
   "version": "Python 3.13.5",
   "wall": 0.021300244
+ },
+ "04/b/JonathanGun/baseline.piet": {
+  "sha256": "a019ff5d1a67f0ef7002e0c97db03fb5ea2a16c80cc215cf18aed7d061c1d9b1",
+  "tests": "141ea806ad24805f",
+  "version": "score.py piet 1"
+ },
+ "04/b/JonathanGun/baseline.png": {
+  "sha256": "bbdb5d4896f718e5b9147871ab54b934d2710bf6ba8324d17258b052b9f53c80",
+  "tests": "141ea806ad24805f",
+  "version": "score.py piet 1"
  },
  "04/b/JonathanGun/baseline.py": {
   "bytes": 1697,

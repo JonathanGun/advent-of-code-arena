@@ -563,6 +563,13 @@ defines, on the maintainer's puzzle input.
 | 1 | 1 | [a/JonathanGun/fast_instructions.py](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/04/a/JonathanGun/fast_instructions.py) | [JonathanGun](https://github.com/JonathanGun) | Python | 1.001 |
 | 2 | 2 | [a/JonathanGun/baseline.py](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/04/a/JonathanGun/baseline.py) | [JonathanGun](https://github.com/JonathanGun) | Python | 1.211 |
 
+#### Esoteric (solved, not ranked)
+
+| entry | author | lang | preview |
+|---|---|---|---|
+| [a/JonathanGun/baseline.piet](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/04/a/JonathanGun/baseline.piet) | [JonathanGun](https://github.com/JonathanGun) | 🅿🅸🅴🆃 |  |
+| [a/JonathanGun/baseline.png](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/04/a/JonathanGun/baseline.png) | [JonathanGun](https://github.com/JonathanGun) | Piet | <img src="04/a/JonathanGun/baseline.png" alt="a/JonathanGun/baseline.png" height="96"> |
+
 ### Part b
 
 #### Instructions
@@ -590,3 +597,10 @@ defines, on the maintainer's puzzle input.
 |--:|--:|---|---|---|--:|
 | 1 | 1 | [b/JonathanGun/fast_instructions.py](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/04/b/JonathanGun/fast_instructions.py) | [JonathanGun](https://github.com/JonathanGun) | Python | 1.006 |
 | 2 | 2 | [b/JonathanGun/baseline.py](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/04/b/JonathanGun/baseline.py) | [JonathanGun](https://github.com/JonathanGun) | Python | 2.553 |
+
+#### Esoteric (solved, not ranked)
+
+| entry | author | lang | preview |
+|---|---|---|---|
+| [b/JonathanGun/baseline.piet](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/04/b/JonathanGun/baseline.piet) | [JonathanGun](https://github.com/JonathanGun) | 🅿🅸🅴🆃 |  |
+| [b/JonathanGun/baseline.png](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/04/b/JonathanGun/baseline.png) | [JonathanGun](https://github.com/JonathanGun) | Piet | <img src="04/b/JonathanGun/baseline.png" alt="b/JonathanGun/baseline.png" height="96"> |
