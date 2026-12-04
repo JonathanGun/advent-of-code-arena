@@ -4298,6 +4298,182 @@
       }
      ]
     }
+   },
+   "04": {
+    "a": {
+     "instructions": [
+      {
+       "entry": "a/JonathanGun/fast_instructions.py",
+       "name": "fast",
+       "path": "2026/04/a/JonathanGun/fast_instructions.py",
+       "lang": "py",
+       "author": "JonathanGun",
+       "author_url": "https://github.com/JonathanGun",
+       "rank": 1,
+       "in_lang": 1,
+       "value": 212537613,
+       "wall": 0.021300244,
+       "version": "Python 3.13.5"
+      },
+      {
+       "entry": "a/JonathanGun/baseline.py",
+       "name": "baseline",
+       "path": "2026/04/a/JonathanGun/baseline.py",
+       "lang": "py",
+       "author": "JonathanGun",
+       "author_url": "https://github.com/JonathanGun",
+       "rank": 2,
+       "in_lang": 2,
+       "value": 265616686,
+       "wall": 0.023741008,
+       "version": "Python 3.13.5"
+      }
+     ],
+     "memory": [
+      {
+       "entry": "a/JonathanGun/baseline.py",
+       "name": "baseline",
+       "path": "2026/04/a/JonathanGun/baseline.py",
+       "lang": "py",
+       "author": "JonathanGun",
+       "author_url": "https://github.com/JonathanGun",
+       "rank": 1,
+       "in_lang": 1,
+       "value": 10076160,
+       "version": "Python 3.13.5"
+      }
+     ],
+     "bytes": [
+      {
+       "entry": "a/JonathanGun/baseline.py",
+       "name": "baseline",
+       "path": "2026/04/a/JonathanGun/baseline.py",
+       "lang": "py",
+       "author": "JonathanGun",
+       "author_url": "https://github.com/JonathanGun",
+       "rank": 1,
+       "in_lang": 1,
+       "value": 1666
+      }
+     ],
+     "all": [
+      {
+       "entry": "a/JonathanGun/fast_instructions.py",
+       "name": "fast",
+       "path": "2026/04/a/JonathanGun/fast_instructions.py",
+       "lang": "py",
+       "author": "JonathanGun",
+       "author_url": "https://github.com/JonathanGun",
+       "rank": 1,
+       "in_lang": 1,
+       "value": 1.001,
+       "instructions": 212537613,
+       "memory": 10108928,
+       "bytes": 1172
+      },
+      {
+       "entry": "a/JonathanGun/baseline.py",
+       "name": "baseline",
+       "path": "2026/04/a/JonathanGun/baseline.py",
+       "lang": "py",
+       "author": "JonathanGun",
+       "author_url": "https://github.com/JonathanGun",
+       "rank": 2,
+       "in_lang": 2,
+       "value": 1.211,
+       "instructions": 265616686,
+       "memory": 10076160,
+       "bytes": 1666
+      }
+     ]
+    },
+    "b": {
+     "instructions": [
+      {
+       "entry": "b/JonathanGun/fast_instructions.py",
+       "name": "fast",
+       "path": "2026/04/b/JonathanGun/fast_instructions.py",
+       "lang": "py",
+       "author": "JonathanGun",
+       "author_url": "https://github.com/JonathanGun",
+       "rank": 1,
+       "in_lang": 1,
+       "value": 119710301,
+       "wall": 0.014841914,
+       "version": "Python 3.13.5"
+      },
+      {
+       "entry": "b/JonathanGun/baseline.py",
+       "name": "baseline",
+       "path": "2026/04/b/JonathanGun/baseline.py",
+       "lang": "py",
+       "author": "JonathanGun",
+       "author_url": "https://github.com/JonathanGun",
+       "rank": 2,
+       "in_lang": 2,
+       "value": 1411365460,
+       "wall": 0.088727455,
+       "version": "Python 3.13.5"
+      }
+     ],
+     "memory": [
+      {
+       "entry": "b/JonathanGun/baseline.py",
+       "name": "baseline",
+       "path": "2026/04/b/JonathanGun/baseline.py",
+       "lang": "py",
+       "author": "JonathanGun",
+       "author_url": "https://github.com/JonathanGun",
+       "rank": 1,
+       "in_lang": 1,
+       "value": 10084352,
+       "version": "Python 3.13.5"
+      }
+     ],
+     "bytes": [
+      {
+       "entry": "b/JonathanGun/baseline.py",
+       "name": "baseline",
+       "path": "2026/04/b/JonathanGun/baseline.py",
+       "lang": "py",
+       "author": "JonathanGun",
+       "author_url": "https://github.com/JonathanGun",
+       "rank": 1,
+       "in_lang": 1,
+       "value": 1697
+      }
+     ],
+     "all": [
+      {
+       "entry": "b/JonathanGun/fast_instructions.py",
+       "name": "fast",
+       "path": "2026/04/b/JonathanGun/fast_instructions.py",
+       "lang": "py",
+       "author": "JonathanGun",
+       "author_url": "https://github.com/JonathanGun",
+       "rank": 1,
+       "in_lang": 1,
+       "value": 1.006,
+       "instructions": 119710301,
+       "memory": 10276864,
+       "bytes": 1203
+      },
+      {
+       "entry": "b/JonathanGun/baseline.py",
+       "name": "baseline",
+       "path": "2026/04/b/JonathanGun/baseline.py",
+       "lang": "py",
+       "author": "JonathanGun",
+       "author_url": "https://github.com/JonathanGun",
+       "rank": 2,
+       "in_lang": 2,
+       "value": 2.553,
+       "instructions": 1411365460,
+       "memory": 10084352,
+       "bytes": 1697
+      }
+     ]
+    }
    }
   }
  }

@@ -1391,5 +1391,45 @@
   "tests": "c047f7323610d91a",
   "version": "Python 3.13.5",
   "wall": 0.035586457
+ },
+ "04/a/JonathanGun/baseline.py": {
+  "bytes": 1666,
+  "image": "aoc-arena:47948fb7796c",
+  "instructions": 265616686,
+  "memory": 10076160,
+  "sha256": "75941a06b3ea648245cc8666289a72be687a77245ebc75fb6dc6585d9e5b6550",
+  "tests": "b3e3c21e011fb45a",
+  "version": "Python 3.13.5",
+  "wall": 0.023741008
+ },
+ "04/a/JonathanGun/fast_instructions.py": {
+  "bytes": 1172,
+  "image": "aoc-arena:47948fb7796c",
+  "instructions": 212537613,
+  "memory": 10108928,
+  "sha256": "157149bced321cad10282cf3ee2a2392364adbe14d1b124e672ce7c39596123d",
+  "tests": "b3e3c21e011fb45a",
+  "version": "Python 3.13.5",
+  "wall": 0.021300244
+ },
+ "04/b/JonathanGun/baseline.py": {
+  "bytes": 1697,
+  "image": "aoc-arena:47948fb7796c",
+  "instructions": 1411365460,
+  "memory": 10084352,
+  "sha256": "f4585cc6b7b35852c93c0062a62b9e2841d0230ea2020100144cf179b47b51b8",
+  "tests": "141ea806ad24805f",
+  "version": "Python 3.13.5",
+  "wall": 0.088727455
+ },
+ "04/b/JonathanGun/fast_instructions.py": {
+  "bytes": 1203,
+  "image": "aoc-arena:47948fb7796c",
+  "instructions": 119710301,
+  "memory": 10276864,
+  "sha256": "9f0752b01122e2b0bc572d89f553afd1a1d91c98b4dee88b387be1be148d3dcd",
+  "tests": "141ea806ad24805f",
+  "version": "Python 3.13.5",
+  "wall": 0.014841914
  }
 }
