@@ -1392,6 +1392,40 @@
   "version": "Python 3.13.5",
   "wall": 0.035586457
  },
+ "04/a/JonathanGun/allround.py": {
+  "bytes": 117,
+  "image": "aoc-arena:47948fb7796c",
+  "instructions": 118169049,
+  "memory": 8765440,
+  "sha256": "ff1438808f2cf9ab4630b0f05c2a31d9b251261921a3a2842eb0c2bd4fcd581f",
+  "tests": "b3e3c21e011fb45a",
+  "version": "Python 3.13.5",
+  "wall": 0.011735196
+ },
+ "04/a/JonathanGun/allround.s": {
+  "binary": 1000,
+  "bytes": 1398,
+  "flags": "-static -nostdlib -N",
+  "image": "aoc-arena:47948fb7796c",
+  "instructions": 141226,
+  "memory": 8192,
+  "sha256": "676461c5844d5ecfffd8bb20076d9dcd7d144861c1fb9b8836e13fe4f843378a",
+  "tests": "b3e3c21e011fb45a",
+  "version": "GNU as 2.44",
+  "wall": 0.000412294
+ },
+ "04/a/JonathanGun/baseline.c": {
+  "binary": 67616,
+  "bytes": 1196,
+  "flags": "-O2",
+  "image": "aoc-arena:47948fb7796c",
+  "instructions": 1609817,
+  "memory": 1396736,
+  "sha256": "382fdc522fcdc0b76ddeeabe53faf8146202a1ce751b73f018824a8a66fb5ee6",
+  "tests": "b3e3c21e011fb45a",
+  "version": "gcc (Debian 14.2.0-19) 14.2.0",
+  "wall": 0.000637004
+ },
  "04/a/JonathanGun/baseline.piet": {
   "sha256": "4dd53b93b753736b8cfe24b9df2b56fc0c14582d55c043a98dd388071adc5ade",
   "tests": "b3e3c21e011fb45a",
@@ -1422,6 +1456,74 @@
   "version": "Python 3.13.5",
   "wall": 0.021300244
  },
+ "04/a/JonathanGun/neon_instructions_memory.s": {
+  "binary": 1656,
+  "bytes": 6512,
+  "flags": "-static -nostdlib -N -Wl,--build-id=none",
+  "image": "aoc-arena:47948fb7796c",
+  "instructions": 89162,
+  "memory": 8192,
+  "sha256": "06d3578cc99b094096f6826121ab2f48ad647fc09dd628bb12c40e0783468479",
+  "tests": "b3e3c21e011fb45a",
+  "version": "GNU as 2.44",
+  "wall": 0.000417211
+ },
+ "04/a/JonathanGun/nosection_binary.s": {
+  "binary": 268,
+  "bytes": 2288,
+  "flags": "-static -nostdlib -Wl,-n,-z,nosectionheader,--build-id=none",
+  "image": "aoc-arena:47948fb7796c",
+  "instructions": 408877,
+  "memory": 40960,
+  "sha256": "daa321d25e83e950fc581115244e68c77ff23298af04aa72e856c7639d5fd496",
+  "tests": "b3e3c21e011fb45a",
+  "version": "GNU as 2.44",
+  "wall": 0.000533129
+ },
+ "04/a/JonathanGun/small_memory.py": {
+  "bytes": 158,
+  "image": "aoc-arena:47948fb7796c",
+  "instructions": 118614327,
+  "memory": 8478720,
+  "sha256": "255bb1a7325fc65d86a9441f438c68b8b72b889da67e52e5a5e43463eff3b48a",
+  "tests": "b3e3c21e011fb45a",
+  "version": "Python 3.13.5",
+  "wall": 0.010886567
+ },
+ "04/b/JonathanGun/allround.py": {
+  "bytes": 117,
+  "image": "aoc-arena:47948fb7796c",
+  "instructions": 56588762,
+  "memory": 8777728,
+  "sha256": "504eebb0649d2f20056a441daa93f26af058cf2fe3caee13a1a9cd17b88c36e0",
+  "tests": "141ea806ad24805f",
+  "version": "Python 3.13.5",
+  "wall": 0.007992924
+ },
+ "04/b/JonathanGun/allround.s": {
+  "binary": 976,
+  "bytes": 1391,
+  "flags": "-static -nostdlib -N",
+  "image": "aoc-arena:47948fb7796c",
+  "instructions": 315692,
+  "memory": 36864,
+  "sha256": "8256189d53039280e7b5c83b1d28fd957db70edfc007c68b1485935f374f7e7b",
+  "tests": "141ea806ad24805f",
+  "version": "GNU as 2.44",
+  "wall": 0.000561004
+ },
+ "04/b/JonathanGun/baseline.c": {
+  "binary": 67608,
+  "bytes": 1259,
+  "flags": "-O2",
+  "image": "aoc-arena:47948fb7796c",
+  "instructions": 1647590,
+  "memory": 1425408,
+  "sha256": "54563f0a412be8689b67e235a2b2096fe73db48eb62ebe5c597b9edfc85c909f",
+  "tests": "141ea806ad24805f",
+  "version": "gcc (Debian 14.2.0-19) 14.2.0",
+  "wall": 0.000658629
+ },
  "04/b/JonathanGun/baseline.piet": {
   "sha256": "a019ff5d1a67f0ef7002e0c97db03fb5ea2a16c80cc215cf18aed7d061c1d9b1",
   "tests": "141ea806ad24805f",
@@ -1451,5 +1553,39 @@
   "tests": "141ea806ad24805f",
   "version": "Python 3.13.5",
   "wall": 0.014841914
+ },
+ "04/b/JonathanGun/neon_instructions_memory.s": {
+  "binary": 1288,
+  "bytes": 9764,
+  "flags": "-static -nostdlib -N -Wl,--build-id=none",
+  "image": "aoc-arena:47948fb7796c",
+  "instructions": 64330,
+  "memory": 36864,
+  "sha256": "95aa9cbf72b5f5de2f1f07a7fa042adb4d0d99bdc20dd44bd2221fbd39cc73e7",
+  "tests": "141ea806ad24805f",
+  "version": "GNU as 2.44",
+  "wall": 0.000388794
+ },
+ "04/b/JonathanGun/nosection_binary.s": {
+  "binary": 272,
+  "bytes": 2381,
+  "flags": "-static -nostdlib -Wl,-n,-z,nosectionheader,--build-id=none",
+  "image": "aoc-arena:47948fb7796c",
+  "instructions": 352187,
+  "memory": 73728,
+  "sha256": "d6a25b8baecef34ce76bdca9cdc48d20239058c76d2f2abb9602dcf33227fb95",
+  "tests": "141ea806ad24805f",
+  "version": "GNU as 2.44",
+  "wall": 0.000573462
+ },
+ "04/b/JonathanGun/small_memory.py": {
+  "bytes": 147,
+  "image": "aoc-arena:47948fb7796c",
+  "instructions": 52981817,
+  "memory": 8261632,
+  "sha256": "5913ef3d442e1ef8a60665e82ef6421aacf3ed7e800f43c4a00debaadd7ca375",
+  "tests": "141ea806ad24805f",
+  "version": "Python 3.13.5",
+  "wall": 0.006818708
  }
 }

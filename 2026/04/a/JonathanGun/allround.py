@@ -1,0 +1,1 @@
+print(sum(next(n for n in range(1,99)if all(3>len({*s[i::n],'?'})for i in range(n)))for s in open(0).read().split()))
