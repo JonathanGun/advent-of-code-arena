@@ -1,0 +1,3 @@
+use std::io::*;
+fn f(x:usize,t:&str)->usize{let c=t.as_bytes()[0]as usize;let n=t[1..].parse().unwrap_or(1);if let Some(i)=t.find('-'){return x.to_string().replace(&t[..i],&t[i+2..]).parse().unwrap()}if c>99{return if x>0{f(x/8,t)*10+x%8}else{0}}if c>97{x/10}else if c>47{x*10+c-48}else if c>42{x/n}else{x*n}}
+fn main(){let s=read_to_string(stdin()).unwrap();let b:Vec<_>=s.trim_matches(['[',']','\n']).split("] [").collect();let(mut v,mut q,mut z)=([0;10000],vec![0],0);while let Some(x)=q.pop(){if x<10000&&v[x]<1{v[x]=1;z+=x;for t in&b{q.push(f(x,t))}}}print!("{z}")}

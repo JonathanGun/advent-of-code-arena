@@ -77,7 +77,7 @@ The shortest 05AB1E of each part. Its code page counts one byte per character.
 <!-- gallery:05ab1e -->
 <table>
 <tr><td valign="top"><sub>day 1</sub><br>a <code>|{γé3.£€нP</code> <sub>10 B</sub><br>b <code>|{γé3£€нP</code> <sub>9 B</sub></td><td valign="top"><sub>day 2</sub><br>a <code>Ç4÷T%8š¥6%6αO</code> <sub>13 B</sub><br>b <code>g6*IÇ4÷T%Í6%à-</code> <sub>14 B</sub></td><td valign="top"><sub>day 3</sub><br>a <code>|ÇÉ₁δβRU₁LεXX₁ym*&amp;Dy.$&amp;O₁вO}O</code> <sub>29 B</sub><br>b <code>|ÇÉ₁δβRU₁ÝεV₁LεXXY.$₁ym*&amp;Dy.$₁Ym÷&amp;O₁вO}O}O</code> <sub>42 B</sub></td><td valign="top"><sub>day 4</sub><br>a <code>|εUXgL.ΔXsι€á€ËP}}O</code> <sub>19 B</sub><br>b <code>|JSÐÙá1ª{δQsĀ·Å»*}©*øO{DO‚U®εXDy÷&amp;€OË}1šRRV∞.ΔYsô€нP</code> <sub>52 B</sub></td></tr>
-<tr><td valign="top"><sub>day 5</sub></td><td valign="top"><sub>day 6</sub></td><td valign="top"><sub>day 7</sub></td><td valign="top"><sub>day 8</sub></td></tr>
+<tr><td valign="top"><sub>day 5</sub><br>a <code>|н„[]мð¡εD„-&gt;ð.:žhð«ÃsS{н&quot;*/-cb&quot;sk&quot;* ÷ .: 8B T÷ «ï&quot;#sè«}U0¸3FXvDy.Vs}\)˜}ïÙO</code> <sub>76 B</sub><br>b <code>|н„[]мð¡εD„-&gt;ð.:žhð«ÃsS{н&quot;*/-cb&quot;sk&quot;* ÷ .: 8B T÷ «ï&quot;#sè«}U0¸ΔXvDy.Vs})˜ï{Ôʒ4°‹}}O</code> <sub>80 B</sub></td><td valign="top"><sub>day 6</sub></td><td valign="top"><sub>day 7</sub></td><td valign="top"><sub>day 8</sub></td></tr>
 <tr><td valign="top"><sub>day 9</sub></td><td valign="top"><sub>day 10</sub></td><td valign="top"><sub>day 11</sub></td><td valign="top"><sub>day 12</sub></td></tr>
 </table>
 <!-- /gallery -->

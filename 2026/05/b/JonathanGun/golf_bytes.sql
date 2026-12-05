@@ -1,0 +1,2 @@
+with recursive b(t)as(select value from json_each('["'||replace(trim(readfile('/dev/fd/0'),'[]
+'),'] [','","')||'"]')),r(v)as(select 0 union select 0+case substr(t,1,1)when'*'then v*substr(t,2)when'/'then v/substr(t,2)when'o'then printf('%o',v)when'b'then v/10 else iif(instr(t,'>'),replace(v,t+0,substr(ltrim(t,t+0),3)),v*10+t)end from r,b where v<1e4)select sum(v)from r where v<1e4

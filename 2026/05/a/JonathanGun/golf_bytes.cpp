@@ -1,0 +1,2 @@
+#import<bits/stdc++.h>
+using namespace std;char B[99][9];set<long>S;long z,n;long f(long x,char*t){char*p=strchr(t,45),c=*t;return p?stol(regex_replace(to_string(x),regex(t,p),p+2)):c>99?x?f(x/8,t)*10+x%8:0:c>97?x/10:c>47?x*10+c-48:c>42?x/atol(t+1):x*atol(t+1);}void h(long x,int d){if(!d)z+=S.insert(x).second*x;else for(auto s:B)if(*s)h(f(x,s),d-1);}int main(){for(;~scanf(" [%[^]]]",B[n++]););h(0,3);cout<<z;}
