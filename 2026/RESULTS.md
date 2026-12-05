@@ -773,6 +773,13 @@ defines, on the maintainer's puzzle input.
 | 13 | 4 | [a/JonathanGun/small_memory.py](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/05/a/JonathanGun/small_memory.py) | [JonathanGun](https://github.com/JonathanGun) | Python | 294.025 |
 | 14 | 5 | [a/JonathanGun/baseline.py](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/05/a/JonathanGun/baseline.py) | [JonathanGun](https://github.com/JonathanGun) | Python | 448.214 |
 
+#### Esoteric (solved, not ranked)
+
+| entry | author | lang | preview |
+|---|---|---|---|
+| [a/JonathanGun/baseline.piet](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/05/a/JonathanGun/baseline.piet) | [JonathanGun](https://github.com/JonathanGun) | 🅿🅸🅴🆃 |  |
+| [a/JonathanGun/baseline.png](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/05/a/JonathanGun/baseline.png) | [JonathanGun](https://github.com/JonathanGun) | Piet | <img src="05/a/JonathanGun/baseline.png" alt="a/JonathanGun/baseline.png" height="96"> |
+
 ### Part b
 
 #### Instructions
@@ -842,3 +849,10 @@ defines, on the maintainer's puzzle input.
 | 12 | 3 | [b/JonathanGun/small_memory.py](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/05/b/JonathanGun/small_memory.py) | [JonathanGun](https://github.com/JonathanGun) | Python | 139.441 |
 | 13 | 4 | [b/JonathanGun/baseline.py](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/05/b/JonathanGun/baseline.py) | [JonathanGun](https://github.com/JonathanGun) | Python | 147.057 |
 | 14 | 5 | [b/JonathanGun/golf_bytes.py](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/05/b/JonathanGun/golf_bytes.py) | [JonathanGun](https://github.com/JonathanGun) | Python | 176.984 |
+
+#### Esoteric (solved, not ranked)
+
+| entry | author | lang | preview |
+|---|---|---|---|
+| [b/JonathanGun/baseline.piet](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/05/b/JonathanGun/baseline.piet) | [JonathanGun](https://github.com/JonathanGun) | 🅿🅸🅴🆃 |  |
+| [b/JonathanGun/baseline.png](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/05/b/JonathanGun/baseline.png) | [JonathanGun](https://github.com/JonathanGun) | Piet | <img src="05/b/JonathanGun/baseline.png" alt="b/JonathanGun/baseline.png" height="96"> |

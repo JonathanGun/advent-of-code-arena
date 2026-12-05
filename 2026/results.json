@@ -1862,6 +1862,16 @@
   "version": "gcc (Debian 14.2.0-19) 14.2.0",
   "wall": 0.000457709
  },
+ "05/a/JonathanGun/baseline.piet": {
+  "sha256": "9bdddb78b212ffb9ee4c452601eadae27d62cc257ef35c47d89ce522f6891d54",
+  "tests": "54387a740ab76218",
+  "version": "score.py piet 1"
+ },
+ "05/a/JonathanGun/baseline.png": {
+  "sha256": "812332430802102ee1711233a25c66ac79722c1043fd9cc5d122275430833384",
+  "tests": "54387a740ab76218",
+  "version": "score.py piet 1"
+ },
  "05/a/JonathanGun/baseline.py": {
   "bytes": 1379,
   "image": "aoc-arena:47948fb7796c",
@@ -2039,6 +2049,16 @@
   "tests": "41a51d7a12354625",
   "version": "gcc (Debian 14.2.0-19) 14.2.0",
   "wall": 0.004064884
+ },
+ "05/b/JonathanGun/baseline.piet": {
+  "sha256": "5e1b02d40293daaf6cb18d192ad8ee557feecec130b207b46be0b264a4a2f172",
+  "tests": "41a51d7a12354625",
+  "version": "score.py piet 1"
+ },
+ "05/b/JonathanGun/baseline.png": {
+  "sha256": "4458d58073fc1bcb02b84d95bed9c424aee064445d5d8247bbca81bcfee91822",
+  "tests": "41a51d7a12354625",
+  "version": "score.py piet 1"
  },
  "05/b/JonathanGun/baseline.py": {
   "bytes": 1739,
