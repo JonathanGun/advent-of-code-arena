@@ -6132,6 +6132,46 @@
      ],
      "free": [
       {
+       "entry": "a/JonathanGun/baseline.aheui",
+       "name": "baseline",
+       "path": "2026/05/a/JonathanGun/baseline.aheui",
+       "lang": "aheui",
+       "author": "JonathanGun",
+       "author_url": "https://github.com/JonathanGun"
+      },
+      {
+       "entry": "a/JonathanGun/baseline.b93",
+       "name": "baseline",
+       "path": "2026/05/a/JonathanGun/baseline.b93",
+       "lang": "b93",
+       "author": "JonathanGun",
+       "author_url": "https://github.com/JonathanGun"
+      },
+      {
+       "entry": "a/JonathanGun/baseline.bf",
+       "name": "baseline",
+       "path": "2026/05/a/JonathanGun/baseline.bf",
+       "lang": "bf",
+       "author": "JonathanGun",
+       "author_url": "https://github.com/JonathanGun"
+      },
+      {
+       "entry": "a/JonathanGun/baseline.bl.png",
+       "name": "baseline",
+       "path": "2026/05/a/JonathanGun/baseline.bl.png",
+       "lang": "bl.png",
+       "author": "JonathanGun",
+       "author_url": "https://github.com/JonathanGun"
+      },
+      {
+       "entry": "a/JonathanGun/baseline.chroma.png",
+       "name": "baseline",
+       "path": "2026/05/a/JonathanGun/baseline.chroma.png",
+       "lang": "chroma.png",
+       "author": "JonathanGun",
+       "author_url": "https://github.com/JonathanGun"
+      },
+      {
        "entry": "a/JonathanGun/baseline.piet",
        "name": "baseline",
        "path": "2026/05/a/JonathanGun/baseline.piet",
@@ -6147,6 +6187,14 @@
        "author": "JonathanGun",
        "author_url": "https://github.com/JonathanGun",
        "explain": "docs/explain/2026/05/a/JonathanGun/baseline.png.svg"
+      },
+      {
+       "entry": "a/JonathanGun/baseline.spl",
+       "name": "baseline",
+       "path": "2026/05/a/JonathanGun/baseline.spl",
+       "lang": "spl",
+       "author": "JonathanGun",
+       "author_url": "https://github.com/JonathanGun"
       }
      ]
     },
@@ -6716,6 +6764,46 @@
      ],
      "free": [
       {
+       "entry": "b/JonathanGun/baseline.aheui",
+       "name": "baseline",
+       "path": "2026/05/b/JonathanGun/baseline.aheui",
+       "lang": "aheui",
+       "author": "JonathanGun",
+       "author_url": "https://github.com/JonathanGun"
+      },
+      {
+       "entry": "b/JonathanGun/baseline.b93",
+       "name": "baseline",
+       "path": "2026/05/b/JonathanGun/baseline.b93",
+       "lang": "b93",
+       "author": "JonathanGun",
+       "author_url": "https://github.com/JonathanGun"
+      },
+      {
+       "entry": "b/JonathanGun/baseline.bf",
+       "name": "baseline",
+       "path": "2026/05/b/JonathanGun/baseline.bf",
+       "lang": "bf",
+       "author": "JonathanGun",
+       "author_url": "https://github.com/JonathanGun"
+      },
+      {
+       "entry": "b/JonathanGun/baseline.bl.png",
+       "name": "baseline",
+       "path": "2026/05/b/JonathanGun/baseline.bl.png",
+       "lang": "bl.png",
+       "author": "JonathanGun",
+       "author_url": "https://github.com/JonathanGun"
+      },
+      {
+       "entry": "b/JonathanGun/baseline.chroma.png",
+       "name": "baseline",
+       "path": "2026/05/b/JonathanGun/baseline.chroma.png",
+       "lang": "chroma.png",
+       "author": "JonathanGun",
+       "author_url": "https://github.com/JonathanGun"
+      },
+      {
        "entry": "b/JonathanGun/baseline.piet",
        "name": "baseline",
        "path": "2026/05/b/JonathanGun/baseline.piet",
@@ -6731,6 +6819,14 @@
        "author": "JonathanGun",
        "author_url": "https://github.com/JonathanGun",
        "explain": "docs/explain/2026/05/b/JonathanGun/baseline.png.svg"
+      },
+      {
+       "entry": "b/JonathanGun/baseline.spl",
+       "name": "baseline",
+       "path": "2026/05/b/JonathanGun/baseline.spl",
+       "lang": "spl",
+       "author": "JonathanGun",
+       "author_url": "https://github.com/JonathanGun"
       }
      ]
     }
