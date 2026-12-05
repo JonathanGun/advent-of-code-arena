@@ -437,6 +437,105 @@ add a few seconds of their own. The stand-in input, with period 1009, runs 3.9 m
 in about 9.5 seconds. The scan costs about 70 commands per *n*, so a string with no period at
 all, whose answer is its length, runs 6.5 million in about 18 seconds.
 
+## Day 5: a calculator in lists
+
+The input is one line of calculator buttons, such as `[9] [*9] [/2] [1->9] [oct] [bksp]`. `[d]`
+appends a digit, `[*A]` and `[/A]` multiply and divide (rounding down), `[A->B]` replaces every
+A in the decimal form with B, `[oct]` reads the octal digits of the value as decimal, and
+`[bksp]` drops the last digit. The screen starts at 0. Part a prints the sum of the distinct
+values three presses can show, and part b the sum of every value 0 can reach when a press past
+9999 does nothing.
+
+Piet has no lists, so a list is a number: each button kind is one big number that gains a digit
+per button, over a sentinel 1, and the entries walk it with `mod` and `divide`. Both parts read
+the buttons the same way. A button's number is read a character at a time, and the character
+after it names the kind: mod 10, `]` is 5, `-` 7, `*` 4, `/` 9, `o` 3 and `b` 0. The operand after
+`*`, `/` or `->` is the only place `in(number)` is used, because there a number is certain.
+Backspace is filed as a divide by 10, and a replace as 128·B + A.
+
+### Layout
+
+Both images come from a new assembler in day 3's style, with lanes one codel high and three rows
+apart, loops on white columns, and a three-codel bar at the end. Part a is 200 × 195 codels with
+about 1,500 colour blocks, and part b is 200 × 204 with about 2,200. Three things are new.
+
+- **Skips.** An `if` is a `pointer` into a one-codel block. On a right-going lane a 1 turns the
+  run down; on a left-going lane `push 3, multiply` first makes it a 3. Either way the run slides
+  down a white column past the code it skips, to a white codel on a later left-going lane.
+- **Early turns.** A lane can end short of the edge, so a turn doesn't have to cross a whole
+  lane of white. A right-going lane turns down a three-codel white column at the cursor, and a
+  left-going lane turns into an L-shaped block, and the next lane starts there.
+- **No idle white.** Once everything is placed, a block that runs into white along its lane
+  widens over it, as does a fresh block entered from white whose size isn't pushed, up to the
+  white that columns, rails and loop heads need. The interpreter slides about half a microsecond
+  per white codel, and in part b this cut the white steps by about a sixth.
+
+### Part a
+
+![Day 5 part a, annotated](explain/2026/05/a/JonathanGun/baseline.png.svg)
+
+A layer is one number in base 10^12 with a digit per value, and the third layer, a few thousand
+values with repeats, goes through a hash table of 8191 slots kept on the stack.
+
+1. **Frame.** 8191 zeros make the hash table. On top go the four button lists, the oct flag, the
+   sum S = 0, CUR = 10^12 (the layer holding just 0), NXT = 1 and a layer count of 3.
+2. **Read a button.** The separator before each button is read on a 0, and `pop, pop` drops it.
+   `in(char)` drops the `[`, and a digit loop reads characters while *c* - 48 is a digit, so *n*
+   is the number after the `[` and the first other character is left on top.
+3. **File it.** That character mod 10 names the button, and its number goes into its list as one
+   more digit: base 16 for appends, 1024 for multiply and divide, 65536 for replace. The next
+   separator is read on a 0, and a space goes round again. A newline or the end of the input stops
+   the loop, and `mod, pop` clear either, as on day 4.
+4. **Next value.** *v* = CUR mod 10^12 and CUR //= 10^12, while CUR holds more than its sentinel.
+5. **Append.** *w* = 10*v* + *d* for each digit *d*, onto NXT as one more digit.
+6. **Multiply.** *w* = *v*·A.
+7. **Divide.** *w* = *v* // A.
+8. **Replace.** A = code mod 128 and B = code // 128. *v*'s digits are reversed behind a
+   sentinel 1 and read back from the left. A one-digit A compares each digit and writes B or the
+   digit into the result. A two-digit A keeps a two-digit buffer, which turns into B on a match and
+   restarts, or else passes its older digit on.
+9. **Oct.** *q* = *v*, then *q* //= 8 and acc += *p*·*q* with *p* = 2, 20, 200, ... until *q* is
+   0: *v* + 2·Σ 10^(*k*-1)·(*v* // 8^*k*) is *v*'s octal digits read as decimal.
+10. **Next layer.** CUR = NXT, NXT = 1, and the count goes down, three times.
+11. **Count the distinct values.** For each *w* of the last layer, key = *w* + 1 starts at slot
+    key mod 8191 and walks past other keys. An empty slot takes the key and adds *w* to S, and a
+    slot that already holds the key stops the walk.
+12. **Print and stop.** `out(number)` prints S into the bar.
+
+The 8191 zeros take 82,000 commands. The stand-in input, 14 buttons, runs 750,000 commands in
+about 1.2 seconds, 300,000 of them in the hash table and 200,000 in replacements.
+
+### Part b
+
+![Day 5 part b, annotated](explain/2026/05/b/JonathanGun/baseline.png.svg)
+
+Part b keeps the values still to try in one number too, WL, in base 10000, and the visited set
+in 100 numbers of 100 bits. Piet has no bitwise AND, so a table of the powers of two below it
+gives each bit by a division and a mod. The stand-in input reaches 9480 values.
+
+1. **Powers of two.** 2^297 is halved down to 1, leaving P[*k*] = 2^*k* on the stack.
+2. **Frame.** 100 zeros make the visited table T, and T[0] = 1 marks 0. On top go the lists, the
+   oct flag, S = 0 and WL = 10000, holding the start value 0.
+3. **Read a button** and 4. **File it**, as in part a.
+5. **Next value.** *v* = WL mod 10000 and WL //= 10000. After every button the loop goes round
+   while WL holds more than its sentinel.
+6. **Append.** Only when *v* < 1000, so *w* = 10*v* + *d* stays at most 9999.
+7. **Visit.** Where *w* can pass 9999, it is dropped first. *j* = *w* // 100 and *k* = *w* mod 100
+   pick T[*j*] and P[*k*], copied up with `roll`, and T[*j*] // P[*k*] mod 2 is *w*'s bit. If it is
+   clear, T[*j*] += P[*k*], S += *w* and WL = WL·10000 + *w*.
+8. **Multiply** and 9. **Divide**, each visited.
+10. **Replace mask.** M adds 8^*d* for each of *v*'s four digits and 8^*n* for each of its three
+    two-digit windows *n*, both looked up in P. (M // 8^A) mod 8 is then 0 whenever A is nowhere in
+    *v*, which is most of the time.
+11. **Replace.** Buttons whose A isn't in M are skipped, since they would change nothing. The rest
+    run part a's replacement, and the result is visited.
+12. **Oct.** *v* < 32768, so the closed form *v* + 2·(*q*1 + 10*q*2 + 100*q*3 + 1000*q*4), with
+    *q_k* = *v* // 8^*k*, needs no loop.
+13. **Print and stop.** `pop` drops WL, and `out(number)` prints S into the bar.
+
+A value costs about 1,400 commands, a third of them in visits. The stand-in input runs 13.4
+million commands in about 20 seconds, and the page example 7.1 million in about 11.
+
 ## Making a picture
 
 ```sh
