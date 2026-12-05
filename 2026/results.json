@@ -1827,5 +1827,25 @@
   "tests": "141ea806ad24805f",
   "version": "Python 3.13.5",
   "wall": 0.006818708
+ },
+ "05/a/JonathanGun/baseline.py": {
+  "bytes": 1379,
+  "image": "aoc-arena:47948fb7796c",
+  "instructions": 56394859,
+  "memory": 10022912,
+  "sha256": "7306caaaba38a6f4a0f44d9ef79e0949dfada4fc61923b3bd79204f4c26628a2",
+  "tests": "54387a740ab76218",
+  "version": "Python 3.13.5",
+  "wall": 0.00993352
+ },
+ "05/b/JonathanGun/baseline.py": {
+  "bytes": 1739,
+  "image": "aoc-arena:47948fb7796c",
+  "instructions": 333322430,
+  "memory": 10956800,
+  "sha256": "516bea25c1ad651106f16e3403fbdb82ed46c39d0b8a90a22149d5b7f361d0b2",
+  "tests": "41a51d7a12354625",
+  "version": "Python 3.13.5",
+  "wall": 0.027737638
  }
 }

@@ -700,3 +700,57 @@ defines, on the maintainer's puzzle input.
 | [b/JonathanGun/baseline.piet](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/04/b/JonathanGun/baseline.piet) | [JonathanGun](https://github.com/JonathanGun) | 🅿🅸🅴🆃 |  |
 | [b/JonathanGun/baseline.png](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/04/b/JonathanGun/baseline.png) | [JonathanGun](https://github.com/JonathanGun) | Piet | <img src="04/b/JonathanGun/baseline.png" alt="b/JonathanGun/baseline.png" height="96"> |
 | [b/JonathanGun/baseline.spl](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/04/b/JonathanGun/baseline.spl) | [JonathanGun](https://github.com/JonathanGun) | Shakespeare |  |
+
+## Day 05
+
+### Part a
+
+#### Instructions
+
+| # | in lang | entry | author | lang | instructions | wall | version |
+|--:|--:|---|---|---|--:|--:|---|
+| 1 | 1 | [a/JonathanGun/baseline.py](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/05/a/JonathanGun/baseline.py) | [JonathanGun](https://github.com/JonathanGun) | Python | 56,394,859 | 0.01 s | Python 3.13.5 |
+
+#### Peak memory (bytes)
+
+| # | in lang | entry | author | lang | peak memory | version |
+|--:|--:|---|---|---|--:|---|
+| 1 | 1 | [a/JonathanGun/baseline.py](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/05/a/JonathanGun/baseline.py) | [JonathanGun](https://github.com/JonathanGun) | Python | 10,022,912 | Python 3.13.5 |
+
+#### Source bytes
+
+| # | in lang | entry | author | lang | source bytes |
+|--:|--:|---|---|---|--:|
+| 1 | 1 | [a/JonathanGun/baseline.py](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/05/a/JonathanGun/baseline.py) | [JonathanGun](https://github.com/JonathanGun) | Python | 1,379 |
+
+#### All-rounder (geometric mean of instructions, memory and bytes over the best)
+
+| # | in lang | entry | author | lang | all-rounder |
+|--:|--:|---|---|---|--:|
+| 1 | 1 | [a/JonathanGun/baseline.py](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/05/a/JonathanGun/baseline.py) | [JonathanGun](https://github.com/JonathanGun) | Python | 1.0 |
+
+### Part b
+
+#### Instructions
+
+| # | in lang | entry | author | lang | instructions | wall | version |
+|--:|--:|---|---|---|--:|--:|---|
+| 1 | 1 | [b/JonathanGun/baseline.py](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/05/b/JonathanGun/baseline.py) | [JonathanGun](https://github.com/JonathanGun) | Python | 333,322,430 | 0.03 s | Python 3.13.5 |
+
+#### Peak memory (bytes)
+
+| # | in lang | entry | author | lang | peak memory | version |
+|--:|--:|---|---|---|--:|---|
+| 1 | 1 | [b/JonathanGun/baseline.py](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/05/b/JonathanGun/baseline.py) | [JonathanGun](https://github.com/JonathanGun) | Python | 10,956,800 | Python 3.13.5 |
+
+#### Source bytes
+
+| # | in lang | entry | author | lang | source bytes |
+|--:|--:|---|---|---|--:|
+| 1 | 1 | [b/JonathanGun/baseline.py](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/05/b/JonathanGun/baseline.py) | [JonathanGun](https://github.com/JonathanGun) | Python | 1,739 |
+
+#### All-rounder (geometric mean of instructions, memory and bytes over the best)
+
+| # | in lang | entry | author | lang | all-rounder |
+|--:|--:|---|---|---|--:|
+| 1 | 1 | [b/JonathanGun/baseline.py](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/05/b/JonathanGun/baseline.py) | [JonathanGun](https://github.com/JonathanGun) | Python | 1.0 |
