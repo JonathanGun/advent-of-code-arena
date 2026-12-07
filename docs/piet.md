@@ -536,6 +536,102 @@ gives each bit by a division and a mod. The stand-in input reaches 9480 values.
 A value costs about 1,400 commands, a third of them in visits. The stand-in input runs 13.4
 million commands in about 20 seconds, and the page example 7.1 million in about 11.
 
+## Day 7: following the map
+
+The input is one line per location, saying where it is: `A is at 10606,13707`,
+`B is +17,-161 from A`, or `D is between E and B`, the exact midpoint. Part a prints where SHOVEL
+is, and part b where X is. X can sit on a loop, such as `X is between A and Y` with
+`Y is +3,+4 from X`, so following the lines from X never reaches the bottom. That line pair holds only
+for X = A + (3, 4).
+
+Both images are 130 × 159 codels with about 1,900 colour blocks, laid out by day 5's assembler
+unchanged. The two parts are one program: the frame ends with the target's name, and that constant
+is the only difference.
+
+The program reads every line into one number, a record, and keeps the records at the bottom of the
+stack. Then it works out the target depth first, the way a recursive solution with a memo would.
+PATH, the lines being worked on, is a stack of records, and MEMO holds a value for each name worked
+out so far. Piet has no lists, so both are big numbers in base BE = 2^500, newest entry lowest, as
+on day 5. Searching the records for a name is a loop of rolls: each roll as deep as the whole stack
+brings the bottom record up, and a copy goes back on top of the records. They only turn round, so
+nothing needs to remember where the last search stopped.
+
+A value is carried as a linear expression in one unknown: an entry (A, B, o) means the position
+(A + B·t_o / SK) / SK, where t_o is the unknown position of name o and SK = 2^80. Both coordinates
+share one number, x·2^20 + y, and B is the same for both, since a line weights each coordinate the
+same. A name on PATH has the entry (0, SK, itself), so a line that leads back to it gets an
+expression in it, and when the expression comes back to the name's own line, the line solves for
+it. Midpoints halve A and B, and 80 bits of fraction keep 80 halvings exact; the answer is rounded
+at the end.
+
+![Day 7 part a, annotated](explain/2026/07/a/JonathanGun/baseline.png.svg)
+
+### Reading the lines
+
+1. **Frame.** N = 0 counts the records. The constants are L = 2^20, the field size C = 2^100,
+   the scale SK = 2^80, a bias AB = 2^140, BE = 2^500, the entry DEF for (0, 0, 0) and K0 for a
+   name's start entry. MEMO = 1 and PATH = 1 are empty lists, and the target goes on top, its letter
+   codes read as base-100 digits: 837279866976 for SHOVEL, 88 for X.
+2. **Read a name.** A line's first letter is read on a 0, and each letter makes code = 100·code +
+   *c* while *c* > 64. `mod, pop` clears the character after the name, or at the end of the input
+   the 0 it was read on, as on day 4. `in(char)` drops `is ` and reads the next character *k*.
+3. **Which kind.** `a` (97) is at, `b` (98) between, and a sign (43 or 45) an offset. Each test
+   ends in a pointer that skips its branch on any other *k*, and each branch adds its fields into
+   an accumulator.
+4. **At.** `in(number)` reads x and y on either side of the comma, and P = x·L + y goes in as
+   (P + C)·C³. The newline is read on a 0 and cleared with `mod, pop`.
+5. **Store the line.** The record is F = code + C·R1 + C²·R2 + C³·(P + C), where R1 and R2 are the
+   names the line refers to, 0 for none. A roll as deep as the frame buries F under it, on top of the
+   records, and N counts it. The next line's first letter is read on a 0, and the loop goes round if
+   one arrived.
+6. **Offset.** The sign is already read as *k*, so `in(number)` reads the size of dx and 44 - *k*
+   is its sign. `in(number)` reads dy with its sign. P = dx·L + dy goes in as for at, ` from ` is
+   dropped, and the name after it goes in as C·R1.
+7. **Between.** `etween ` and `and ` are dropped, the names go in as C·R1 and C²·R2, and P = 0
+   adds C^4.
+
+### Working out the target
+
+8. **Find a line.** A roll of depth N + the frame's height, by -1, brings the bottom record up,
+   and a roll as deep as the frame buries a copy on top of the records. The loop goes round until
+   F mod C is the name, and the match, now the top record, is copied up.
+9. **Start the name.** The record goes onto PATH, and the entry (0, SK, name), packed as
+   code + C·o + C²·B + C³·(A + AB), goes onto MEMO.
+10. **Next step.** The record on top of PATH gives R1 and R2. Each is looked up in MEMO, newest entry
+    first, and the first one without an entry is found and started. When both have one, the line is
+    worked out. The loop goes round while PATH holds a record.
+11. **Value of a name.** The record is decoded, and each name starts as t_name, (0, SK, name).
+    The memo entry of its unknown *o* is put in, A += B·A_o / SK, B = B·B_o / SK and o = o_o, and
+    again while that moves *o* to another name. A name on PATH is its own unknown and stays
+    as it is. A name worked out in terms of an unknown whose loop has closed since gets that
+    unknown's value in a second round. A name of 0 finds no entry and gets DEF, which is
+    (0, 0, 0).
+12. **Combine.** A = SK·P + (A1 + A2) / *m* and B = (B1 + B2) / *m*, with *m* = 2 for between and 1
+    otherwise, and *o* is the unknown the names carry.
+13. **Close a loop.** If *o* is the line's own name, the line says t = A + B·t / SK, scaled, so
+    t = A·SK / (SK - B), and the value is exact. Part a never gets here, but the outline starts on the
+    block the skip's pointer runs into.
+14. **Memo it.** The entry goes onto MEMO, where it hides the name's start entry, and the record
+    comes off PATH.
+15. **Print and stop.** The last entry made is the target's. (A + SK/2) / SK is x·L + y:
+    `out(number)` prints x, `out(char)` the comma, and `out(number)` prints y into the bar.
+
+![Day 7 part b, annotated](explain/2026/07/b/JonathanGun/baseline.png.svg)
+
+Part b's picture traces the page example with two lines added, `X is between SHOVEL and Y` and
+`Y is +3,+4 from X`. X goes on PATH as (0, SK, X), and SHOVEL's chain is worked out as in part a.
+Y is then +3,+4 from an expression, (SK·P_d, SK, X). X's own line halves the sum,
+((A_SHOVEL + SK·P_d) / 2, SK/2, X), which names X itself, so phase 13 gives
+t = A_SHOVEL + SK·P_d: SHOVEL moved by (3, 4), 10188,13801.
+
+Reading costs about 265 commands a line, and a search about 30 per record it turns past, half the
+records on average. The stand-in input, 1633 lines, runs 0.95 million commands for part a and 1.08
+million for part b, under 2 seconds each under `score.py`. The program handles any loops that it can
+untangle one name at a time. A line whose two names lead back to two different names still on PATH
+would need two unknowns, and gives a wrong answer. A name that is never defined must not be on the
+target's path, because the search for its line never ends. The answer's coordinates must lie
+between 0 and 2^20.
+
 ## Making a picture
 
 ```sh
