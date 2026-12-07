@@ -1,0 +1,237 @@
+//build:-static -nostdlib -N -Wl,-z,nosectionheader,--build-id=none
+.equ N,40
+adr x19,f
+adr x20,k
+adr x21,c
+adr x22,v
+adr x23,u
+adr x24,r
+adr x25,b
+mov x14,0x4040404040404040
+mov x15,0x6920
+movk x15,0x2073,lsl 16
+mov w13,0x79b1
+movk w13,0x9e37,lsl 16
+movi v31.16b,10
+mov x18,0xf000000000000000
+mov w9,10
+strb w9,[x25,-1]
+strb w9,[x19]
+mov x26,1
+adr x16,t
+bl M
+bl A
+P:mov x0,0
+mov x1,0
+mov x2,0
+mov x8,62
+svc 0
+mov x7,0
+mov x6,0
+C:mov x0,0
+add x1,x25,x7
+mov x2,768
+mov x8,63
+svc 0
+add x5,x1,x0
+cbnz x0,1f
+cbz x7,E
+mov w9,10
+strb w9,[x5],1
+mov x6,1
+1:mov x3,x5
+2:ldrb w9,[x3,-1]!
+cmp w9,10
+b.ne 2b
+add x3,x3,1
+ldr w4,[x3]
+str wzr,[x3]
+sub x1,x25,16
+S:ldr q0,[x1],16
+cmeq v0.16b,v0.16b,v31.16b
+shrn v0.8b,v0.8h,4
+fmov x2,d0
+cbz x2,S
+rbit x2,x2
+L:clz x12,x2
+add x9,x1,x12,lsr 2
+ldur w10,[x9,-15]
+mul w11,w10,w13
+lsr w11,w11,24
+ldrb w11,[x19,x11]
+cbnz w11,H
+K:lsr x12,x18,x12
+bic x2,x2,x12
+cbnz x2,L
+b S
+H:cbz w10,D
+sub x16,x9,15
+bl M
+mov x0,1
+1:cmp x0,x26
+b.eq 3f
+ldr x12,[x20,x0,lsl 3]
+add x0,x0,1
+cmp x12,x9
+b.ne 1b
+sub x17,x0,1
+ldrb w11,[x23,x17]
+cbnz w11,3f
+mov w11,1
+strb w11,[x23,x17]
+sub x27,x27,1
+ldrb w12,[x16,4]!
+cmp w12,98
+b.eq 4f
+cmp w12,97
+cset x8,eq
+add x16,x16,x8,lsl 1
+add x16,x16,x8
+bl U
+mov x29,x0
+add x16,x16,1
+bl U
+add x10,x21,x17,lsl 4
+stp x29,x0,[x10]
+cbnz x8,5f
+add x16,x16,6
+bl M
+bl F
+strb w0,[x24,x17]
+b 6f
+4:add x16,x16,8
+bl M
+bl F
+strb w0,[x24,x17]
+add x16,x16,5
+bl M
+bl F
+6:add x10,x24,N
+strb w0,[x10,x17]
+5:cbz x27,O
+3:clz x12,x2
+b K
+D:str w4,[x3]
+sub x7,x5,x3
+ldp q0,q1,[x3]
+ldp q2,q3,[x3,32]
+stp q0,q1,[x25]
+stp q2,q3,[x25,32]
+cbz x6,C
+E:cbnz x27,P
+O:mov x29,4096
+1:movi v7.16b,0
+sub x0,x26,1
+add x12,x24,N
+2:ldrb w10,[x24,x0]
+ldrb w11,[x12,x0]
+ldr q1,[x22,x10,lsl 4]
+ldr q2,[x22,x11,lsl 4]
+ldr q3,[x21,x0,lsl 4]
+ldr q4,[x22,x0,lsl 4]
+add v1.2d,v1.2d,v2.2d
+sshr v1.2d,v1.2d,1
+add v1.2d,v1.2d,v3.2d
+eor v4.16b,v4.16b,v1.16b
+orr v7.16b,v7.16b,v4.16b
+str q1,[x22,x0,lsl 4]
+subs x0,x0,1
+b.ne 2b
+uqxtn v7.2s,v7.2d
+fmov x9,d7
+cbz x9,3f
+subs x29,x29,1
+b.ne 1b
+3:add x16,x25,64
+mov w9,10
+strb w9,[x16,-1]!
+ldr x0,[x22,24]
+bl Q
+mov w9,44
+strb w9,[x16,-1]!
+ldr x0,[x22,16]
+bl Q
+mov x0,1
+mov x1,x16
+add x2,x25,64
+sub x2,x2,x16
+mov x8,64
+svc 0
+mov x0,0
+mov x8,93
+svc 0
+Q:add x0,x0,0x8000
+asr x0,x0,16
+cmp x0,0
+cneg x11,x0,lt
+mov x12,10
+1:udiv x9,x11,x12
+msub x10,x9,x12,x11
+add w10,w10,48
+strb w10,[x16,-1]!
+mov x11,x9
+cbnz x11,1b
+b.ge 2f
+mov w10,45
+strb w10,[x16,-1]!
+2:ret
+M:ldr x9,[x16]
+sub x11,x9,x14
+bic x11,x11,x9
+and x11,x11,0x8080808080808080
+rbit x11,x11
+clz x11,x11
+sub x11,x11,7
+add x16,x16,x11,lsr 3
+neg x12,x11
+lsl x9,x9,x12
+lsr x9,x9,x12
+lsl x10,x15,x11
+orr x10,x10,x9
+mul w10,w10,w13
+lsr w10,w10,24
+ret
+F:mov x0,1
+1:cmp x0,x26
+b.eq A
+ldr x11,[x20,x0,lsl 3]
+cmp x11,x9
+b.eq 2f
+add x0,x0,1
+b 1b
+2:ret
+A:mov x0,x26
+str x9,[x20,x0,lsl 3]
+add x26,x26,1
+add x27,x27,1
+mov w9,1
+strb w9,[x19,x10]
+ret
+U:ldrb w11,[x16]
+cmp w11,45
+cset x12,eq
+cmp w11,48
+cinc x16,x16,lo
+mov x0,0
+mov x10,10
+1:ldrb w11,[x16]
+sub w11,w11,48
+cmp w11,9
+b.hi 2f
+madd x0,x0,x10,x11
+add x16,x16,1
+b 1b
+2:cmp x12,0
+cneg x0,x0,ne
+lsl x0,x0,16
+ret
+t:.ascii "SHOVEL  "
+.bss
+f:.space 256
+k:.space 8*N
+c:.space 16*N
+v:.space 16*N
+r:.space 2*N
+u:.space N
+.space 16
+b:.space 896
