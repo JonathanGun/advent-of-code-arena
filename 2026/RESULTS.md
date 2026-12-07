@@ -877,13 +877,13 @@ defines, on the maintainer's puzzle input.
 
 | # | in lang | entry | author | lang | instructions | wall | version |
 |--:|--:|---|---|---|--:|--:|---|
-| 1 | 1 | [a/JonathanGun/baseline.py](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/07/a/JonathanGun/baseline.py) | [JonathanGun](https://github.com/JonathanGun) | Python | 1,187,399,013 | 0.11 s | Python 3.13.5 |
+| 1 | 1 | [a/JonathanGun/baseline.py](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/07/a/JonathanGun/baseline.py) | [JonathanGun](https://github.com/JonathanGun) | Python | 1,277,499,672 | 0.12 s | Python 3.13.5 |
 
 #### Peak memory (bytes)
 
 | # | in lang | entry | author | lang | peak memory | version |
 |--:|--:|---|---|---|--:|---|
-| 1 | 1 | [a/JonathanGun/baseline.py](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/07/a/JonathanGun/baseline.py) | [JonathanGun](https://github.com/JonathanGun) | Python | 12,455,936 | Python 3.13.5 |
+| 1 | 1 | [a/JonathanGun/baseline.py](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/07/a/JonathanGun/baseline.py) | [JonathanGun](https://github.com/JonathanGun) | Python | 12,595,200 | Python 3.13.5 |
 
 #### Source bytes
 
@@ -903,13 +903,13 @@ defines, on the maintainer's puzzle input.
 
 | # | in lang | entry | author | lang | instructions | wall | version |
 |--:|--:|---|---|---|--:|--:|---|
-| 1 | 1 | [b/JonathanGun/baseline.py](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/07/b/JonathanGun/baseline.py) | [JonathanGun](https://github.com/JonathanGun) | Python | 1,187,397,098 | 0.11 s | Python 3.13.5 |
+| 1 | 1 | [b/JonathanGun/baseline.py](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/07/b/JonathanGun/baseline.py) | [JonathanGun](https://github.com/JonathanGun) | Python | 1,277,492,907 | 0.12 s | Python 3.13.5 |
 
 #### Peak memory (bytes)
 
 | # | in lang | entry | author | lang | peak memory | version |
 |--:|--:|---|---|---|--:|---|
-| 1 | 1 | [b/JonathanGun/baseline.py](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/07/b/JonathanGun/baseline.py) | [JonathanGun](https://github.com/JonathanGun) | Python | 12,455,936 | Python 3.13.5 |
+| 1 | 1 | [b/JonathanGun/baseline.py](https://github.com/JonathanGun/advent-of-code-arena/blob/main/2026/07/b/JonathanGun/baseline.py) | [JonathanGun](https://github.com/JonathanGun) | Python | 12,595,200 | Python 3.13.5 |
 
 #### Source bytes
 

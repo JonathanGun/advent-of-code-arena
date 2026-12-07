@@ -2267,21 +2267,21 @@
  "07/a/JonathanGun/baseline.py": {
   "bytes": 1569,
   "image": "aoc-arena:47948fb7796c",
-  "instructions": 1187399013,
-  "memory": 12455936,
+  "instructions": 1277499672,
+  "memory": 12595200,
   "sha256": "b7790affe87b317c60c6bf3412fa6394c3908b1dc6ddf42119c07ee2efc2faf8",
-  "tests": "b81d2bd6cec482d6",
+  "tests": "b716eb794fd17100",
   "version": "Python 3.13.5",
-  "wall": 0.108336692
+  "wall": 0.118279451
  },
  "07/b/JonathanGun/baseline.py": {
   "bytes": 1564,
   "image": "aoc-arena:47948fb7796c",
-  "instructions": 1187397098,
-  "memory": 12455936,
+  "instructions": 1277492907,
+  "memory": 12595200,
   "sha256": "ce2bdc47bd3391fbee9d9ca9174346755eb633944695dfe581e12e9e4987ceed",
-  "tests": "b2ff945df6db2ac8",
+  "tests": "07302a3cc8982389",
   "version": "Python 3.13.5",
-  "wall": 0.111259699
+  "wall": 0.120904329
  }
 }

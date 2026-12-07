@@ -6843,8 +6843,8 @@
        "author_url": "https://github.com/JonathanGun",
        "rank": 1,
        "in_lang": 1,
-       "value": 1187399013,
-       "wall": 0.108336692,
+       "value": 1277499672,
+       "wall": 0.118279451,
        "version": "Python 3.13.5"
       }
      ],
@@ -6858,7 +6858,7 @@
        "author_url": "https://github.com/JonathanGun",
        "rank": 1,
        "in_lang": 1,
-       "value": 12455936,
+       "value": 12595200,
        "version": "Python 3.13.5"
       }
      ],
@@ -6886,8 +6886,8 @@
        "rank": 1,
        "in_lang": 1,
        "value": 1.0,
-       "instructions": 1187399013,
-       "memory": 12455936,
+       "instructions": 1277499672,
+       "memory": 12595200,
        "bytes": 1569
       }
      ]
@@ -6903,8 +6903,8 @@
        "author_url": "https://github.com/JonathanGun",
        "rank": 1,
        "in_lang": 1,
-       "value": 1187397098,
-       "wall": 0.111259699,
+       "value": 1277492907,
+       "wall": 0.120904329,
        "version": "Python 3.13.5"
       }
      ],
@@ -6918,7 +6918,7 @@
        "author_url": "https://github.com/JonathanGun",
        "rank": 1,
        "in_lang": 1,
-       "value": 12455936,
+       "value": 12595200,
        "version": "Python 3.13.5"
       }
      ],
@@ -6946,8 +6946,8 @@
        "rank": 1,
        "in_lang": 1,
        "value": 1.0,
-       "instructions": 1187397098,
-       "memory": 12455936,
+       "instructions": 1277492907,
+       "memory": 12595200,
        "bytes": 1564
       }
      ]
