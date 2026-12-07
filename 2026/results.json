@@ -2286,6 +2286,26 @@
   "version": "GNU as 2.44",
   "wall": 0.000405168
  },
+ "07/a/JonathanGun/baseline.aheui": {
+  "sha256": "e97b2d7cd1921e4a40b3624b8676e55056ff56af89f0241d972f3eaa43f27fc1",
+  "tests": "b716eb794fd17100",
+  "version": "score.py aheui 1"
+ },
+ "07/a/JonathanGun/baseline.b93": {
+  "sha256": "34722ae52ae5fe730099efeec62b7e74b6bdc654f58f09d82ac9515e6efa492d",
+  "tests": "b716eb794fd17100",
+  "version": "score.py befunge 1"
+ },
+ "07/a/JonathanGun/baseline.bf": {
+  "sha256": "8173167e7837dba1cc21a572bf369d0a9b4396f9e7e18ceda051a1d04ce3991f",
+  "tests": "b716eb794fd17100",
+  "version": "score.py bf 1"
+ },
+ "07/a/JonathanGun/baseline.bl.png": {
+  "sha256": "817e67a8667d8ad7f40a345eefda42035a9efd55fc546b2975a661356734531a",
+  "tests": "b716eb794fd17100",
+  "version": "score.py brainloller 1"
+ },
  "07/a/JonathanGun/baseline.c": {
   "binary": 67656,
   "bytes": 5092,
@@ -2297,6 +2317,11 @@
   "tests": "b716eb794fd17100",
   "version": "gcc (Debian 14.2.0-19) 14.2.0",
   "wall": 0.000988294
+ },
+ "07/a/JonathanGun/baseline.chroma.png": {
+  "sha256": "f56cd8a31c9fbc2c2e3750c575734a77b39ad12e39999e221f671b73f51696b6",
+  "tests": "b716eb794fd17100",
+  "version": "score.py chromacode 1"
  },
  "07/a/JonathanGun/baseline.piet": {
   "sha256": "aed803285afbb097ca340357805423943742f700bdffa1da2c5987087e39bb2a",
@@ -2317,6 +2342,11 @@
   "tests": "b716eb794fd17100",
   "version": "Python 3.13.5",
   "wall": 0.118279451
+ },
+ "07/a/JonathanGun/baseline.spl": {
+  "sha256": "d5b1947557b701c26b76a6f04ca30cf27673210371b20b7df12781c3b065a551",
+  "tests": "b716eb794fd17100",
+  "version": "shakespearelang 1.0.0"
  },
  "07/a/JonathanGun/fast_instructions.py": {
   "bytes": 648,
@@ -2384,6 +2414,26 @@
   "version": "GNU as 2.44",
   "wall": 0.000391251
  },
+ "07/b/JonathanGun/baseline.aheui": {
+  "sha256": "e93666e7655a8091a111bf772556726daa93ce34e657d161ba7730504f438493",
+  "tests": "07302a3cc8982389",
+  "version": "score.py aheui 1"
+ },
+ "07/b/JonathanGun/baseline.b93": {
+  "sha256": "9c2091084ed0feba1a8798086a0a96ae9baf428c20489eb1fb4e1d02fb46b990",
+  "tests": "07302a3cc8982389",
+  "version": "score.py befunge 1"
+ },
+ "07/b/JonathanGun/baseline.bf": {
+  "sha256": "9228581922743c2ea1b711024a6411d6e6952e0de15298388b421576ef1ad41d",
+  "tests": "07302a3cc8982389",
+  "version": "score.py bf 1"
+ },
+ "07/b/JonathanGun/baseline.bl.png": {
+  "sha256": "207382b067a3f5fd49bbf7f3d451e0230591ad95783b0c3d3ed85f7d66fc3bf5",
+  "tests": "07302a3cc8982389",
+  "version": "score.py brainloller 1"
+ },
  "07/b/JonathanGun/baseline.c": {
   "binary": 67656,
   "bytes": 5036,
@@ -2395,6 +2445,11 @@
   "tests": "07302a3cc8982389",
   "version": "gcc (Debian 14.2.0-19) 14.2.0",
   "wall": 0.00089896
+ },
+ "07/b/JonathanGun/baseline.chroma.png": {
+  "sha256": "b16b4d53059763765c1cea9858079021518a604da015369a96b9239df8054430",
+  "tests": "07302a3cc8982389",
+  "version": "score.py chromacode 1"
  },
  "07/b/JonathanGun/baseline.piet": {
   "sha256": "ac0ab7d115ea079820834dd093b2f8a002cc21fcd0c07a5fb76f0eb5402a6b52",
@@ -2415,6 +2470,11 @@
   "tests": "07302a3cc8982389",
   "version": "Python 3.13.5",
   "wall": 0.120904329
+ },
+ "07/b/JonathanGun/baseline.spl": {
+  "sha256": "a43f15ac9b34d1fe79c6d6e68690e6532291f071520362df48194d4ec4dcb88e",
+  "tests": "07302a3cc8982389",
+  "version": "shakespearelang 1.0.0"
  },
  "07/b/JonathanGun/fast_instructions.py": {
   "bytes": 1173,
