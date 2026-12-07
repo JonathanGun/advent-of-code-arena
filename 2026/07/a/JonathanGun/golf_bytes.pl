@@ -1,0 +1,1 @@
+$/=$,;$_=<>;s/[A-Z]+/\$$&/g;s/is( at)?/=/g;s/from/+/g;s/between/.5*/g;s/and/+.5*/g;s/^/;/mg;$c=$_;$,=',';print map{eval$c=~s/$_//gr x99;$SHOVEL}',\S+','\S+,'

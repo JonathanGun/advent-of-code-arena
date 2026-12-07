@@ -1,0 +1,1 @@
+yes "$(cat)"|awk -F'( at)? |,' '{for(j=2;j--;)V[$1 j]=$3~/b/?(V[$4 j]+V[$6 j])/2:$(3+j)+V[$6 j]}NR>1e6{exit}END{print V["X0"]","V["X1"]}'

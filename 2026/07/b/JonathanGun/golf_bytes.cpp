@@ -1,0 +1,2 @@
+#import<bits/stdc++.h>
+using namespace std;using C=complex<double>;map<string,C>m;vector<function<void()>>F;int main(){for(string n,b,p,q;cin>>n>>b>>b;p=q=""){C c;if(b[0]>97)cin>>p>>b>>q;else(b[0]>96?cin>>b:cin>>p>>p),q=p,c={stod(b),stod(&b[b.find(44)+1])};F.push_back([=]{m[n]=c+(m[p]+m[q])/2.;});}for(int k=99;k--;)for(auto f:F)f();cout<<real(m["X"])<<','<<imag(m["X"]);}

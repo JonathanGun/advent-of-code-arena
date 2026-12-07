@@ -1,0 +1,2 @@
+create table v as select value->>0 n,a,value j,key x from json_each('[["'||replace(replace(replace(readfile('/dev/fd/0'),',','","'),' ','","'),'
+','"],["')||'"]]'),(select 0 a union select 1);create index i on v(n);create table k(i);create trigger t after insert on k begin update v set x=(select iif(v.j->>2>'b',avg(x),v.j->>(2+v.a+(v.j->>2>'a'))+total(x))from v w where w.a=v.a and w.n in(v.j->>3,v.j->>5));end;insert into k select 1 from v limit 99;select group_concat(printf('%.0f',x))from v where n='X'
