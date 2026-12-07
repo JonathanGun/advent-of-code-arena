@@ -8,8 +8,9 @@ Seeded, so a rerun writes the same files. It first checks the solutions on the p
 from A" or "C is between A and B". Part a prints where SHOVEL is, part b where X is, as x,y. Each case is
 built from known positions, so the solutions' answers are also checked against them. The cases cover a
 target given outright, lines in any order, chains through offsets and midpoints, names that differ only
-by a letter, unrelated lines about locations that are never pinned down, and loops (X halfway between A
-and a point defined from X) that only solving the lines together untangles. Answers are whole numbers.
+by a letter, unrelated lines about locations that are never pinned down, and, for X only, loops (X halfway
+between A and a point defined from X) that only solving the lines together untangles. Answers are whole
+numbers.
 """
 import random
 import string
@@ -91,11 +92,12 @@ def build(rng, anchors, steps, noise, loops=0, shuffle=True, x_loop=False):
     m = Map(rng)
     for _ in range(anchors):
         m.at(m.name())
-    for i in range(steps):
+    for _ in range(steps):
         m.step(m.name())
-        if i < loops:
-            m.loop(m.name())
-    m.step("SHOVEL")
+    m.step("SHOVEL")  # part a never needs a loop: SHOVEL follows from lines read one at a time
+    for _ in range(loops):
+        m.loop(m.name())
+        m.step(m.name())
     (m.loop if x_loop else m.step)("X")
     m.noise(noise)
     return m.text(shuffle), m.answers()
